@@ -9,6 +9,7 @@ from sqlalchemy import (
     Float,
     ForeignKey,
     Integer,
+    LargeBinary,
     String,
     Text,
     UniqueConstraint,
@@ -58,6 +59,13 @@ class IntakeBatch(Base):
     exact_repeats: Mapped[int] = mapped_column(Integer)
     quarantined: Mapped[int] = mapped_column(Integer)
     reconciled: Mapped[bool] = mapped_column(Boolean)
+    status: Mapped[str] = mapped_column(String(16), default="completed")
+    source_bytes: Mapped[bytes | None] = mapped_column(LargeBinary, nullable=True, deferred=True)
+    rows_processed: Mapped[int] = mapped_column(Integer, default=0)
+    started_at: Mapped[datetime | None] = mapped_column(TS, nullable=True)
+    completed_at: Mapped[datetime | None] = mapped_column(TS, nullable=True)
+    error_code: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    error_detail: Mapped[str | None] = mapped_column(Text, nullable=True)
 
 
 class IntakeItem(Base):
@@ -94,6 +102,10 @@ class IntakeItem(Base):
     triaged_by: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True)
     triaged_at: Mapped[datetime | None] = mapped_column(TS, nullable=True)
     version: Mapped[int] = mapped_column(Integer, default=1)
+    assignee_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True)
+    assigned_at: Mapped[datetime | None] = mapped_column(TS, nullable=True)
+    recovered_from_quarantine_id: Mapped[int | None] = mapped_column(ForeignKey("intake_quarantine.id"),
+                                                                     nullable=True)
 
 
 class IntakeQuarantine(Base):
@@ -111,6 +123,10 @@ class IntakeQuarantine(Base):
     resolved_by: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True)
     resolved_at: Mapped[datetime | None] = mapped_column(TS, nullable=True)
     created_at: Mapped[datetime] = mapped_column(TS)
+    raw_sha256: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    recovered_item_id: Mapped[int | None] = mapped_column(ForeignKey("intake_items.id"), nullable=True)
+    assignee_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True)
+    assigned_at: Mapped[datetime | None] = mapped_column(TS, nullable=True)
 
 
 class IntakeSourceRepeat(Base):
@@ -167,6 +183,8 @@ class Case(Base):
     created_by: Mapped[int] = mapped_column(ForeignKey("users.id"))
     created_at: Mapped[datetime] = mapped_column(TS)
     updated_at: Mapped[datetime] = mapped_column(TS)
+    assignee_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True)
+    assigned_at: Mapped[datetime | None] = mapped_column(TS, nullable=True)
 
 
 class CaseRevision(Base):
@@ -266,6 +284,7 @@ class Alert(Base):
     escalated_at: Mapped[datetime | None] = mapped_column(TS, nullable=True)
     escalation_reason: Mapped[str | None] = mapped_column(Text, nullable=True)
     resolved_at: Mapped[datetime | None] = mapped_column(TS, nullable=True)
+    assignee_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True)
 
 
 class DuplicateCandidate(Base):
@@ -315,6 +334,10 @@ class ImportAttempt(Base):
     simulator_ack_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
     simulator_response: Mapped[Any] = mapped_column(JSONB, nullable=True)
     simulated: Mapped[bool] = mapped_column(Boolean, default=True)
+    sent_at: Mapped[datetime | None] = mapped_column(TS, nullable=True)
+    not_before: Mapped[datetime | None] = mapped_column(TS, nullable=True)
+    auto_retry: Mapped[bool] = mapped_column(Boolean, default=False)
+    payload_sha256: Mapped[str | None] = mapped_column(String(64), nullable=True)
 
 
 class Signature(Base):

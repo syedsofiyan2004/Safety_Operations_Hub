@@ -78,6 +78,13 @@ const TONES: Record<string, string> = {
   superseded: "muted",
   no_pilot_deadline: "muted",
   resolved: "muted",
+  queued: "info",
+  processing: "info",
+  sending: "info",
+  awaiting_reprocess: "warn",
+  reprocessed: "ok",
+  cancelled: "muted",
+  no_pilot_rule: "muted",
 };
 
 export function Badge({ value, tone }: { value: string | null | undefined; tone?: string }) {
@@ -190,7 +197,43 @@ const MEANING_TEXT: Record<string, string> = {
   export_release: "I release this exact export revision to the SafetyOne import simulator.",
   config_approval: "I independently approve this tested configuration revision.",
   quarantine_disposition: "I authorise disposition or recovery of this quarantined source row.",
+  quarantine_recovery: "I confirm this corrected or matched record faithfully represents the quarantined source row.",
 };
+
+export function Pager({ page, pageSize, total, onPage, testId }: {
+  page: number;
+  pageSize: number;
+  total: number;
+  onPage: (p: number) => void;
+  testId?: string;
+}) {
+  const pages = Math.max(1, Math.ceil(total / pageSize));
+  if (total <= pageSize && page === 1) return <div className="pager small muted">{total} shown</div>;
+  const from = total === 0 ? 0 : (page - 1) * pageSize + 1;
+  return (
+    <div className="pager" data-testid={testId}>
+      <button className="btn-ghost" disabled={page <= 1} onClick={() => onPage(page - 1)}>
+        ‹ Prev
+      </button>
+      <span className="small">
+        {from}–{Math.min(page * pageSize, total)} of {total} · page {page}/{pages}
+      </span>
+      <button className="btn-ghost" disabled={page >= pages} onClick={() => onPage(page + 1)}>
+        Next ›
+      </button>
+    </div>
+  );
+}
+
+export function Progress({ pct, tone }: { pct: number; tone?: string }) {
+  const v = Math.max(0, Math.min(100, Math.round(pct)));
+  return (
+    <div className={`progress ${tone ? `progress-${tone}` : ""}`} role="progressbar" aria-valuenow={v}
+         aria-valuemin={0} aria-valuemax={100}>
+      <div className="progress-bar" style={{ width: `${v}%` }} />
+    </div>
+  );
+}
 
 export function SignatureFields({ meaning, password, setPassword }: {
   meaning: string;

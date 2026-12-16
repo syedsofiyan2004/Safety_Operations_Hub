@@ -62,8 +62,9 @@ rows, then runs local extraction, screening and duplicate ranking for every acce
 | Rows received / accounted for | 12,600 / 12,600 (reconciled) |
 | Accepted items / exact repeats / quarantined | 12,411 / 128 / 61 |
 | Auto-excluded | 0 |
-| Ingest time (3 batches) | 117 s (≈107 rows/s; 35–44 s per 4,200-row batch) |
-| Local extraction + screening + duplicate ranking | 191 s for 12,411 items (≈65 items/s, single worker loop) |
+| Upload acknowledgement (queued) | 0.11–0.15 s per 4,200-row file |
+| Background ingest time (3 batches, 250-row commits) | 173 s (≈73 rows/s; 56–59 s per 4,200-row batch) |
+| Local extraction + screening + duplicate ranking | 163 s for 12,411 items (≈76 items/s, single worker loop) |
 | Duplicate candidates created | 2,003 (random 4-digit synthetic tokens collide often) |
 
 Environment: Docker Desktop on the developer workstation, single worker. Figures are indicative only.
@@ -74,9 +75,11 @@ distribution; UI responsiveness at this volume. No API quota or load test was ru
 **Findings and changes made.** The first run ingested at about 61 rows/s and showed that duplicate
 generation would load up to 2,000 candidates per item. Two changes were made: indexed blocking on
 `(patient)` or `(product, reporter)`, proven lossless at the threshold, and a per-transaction cache of
-the audit hash-chain tail plus a single batched source-ID lookup during import. Uploads are still
-processed synchronously inside the HTTP request; a 4,200-row batch takes about 40 s. The proxy
-timeout is 300 s, but a background import job is the recommended next step.
+the audit hash-chain tail plus a single batched source-ID lookup during import. Uploads are now
+queued and imported by the worker in committed 250-row chunks with a per-row savepoint, so one bad
+row cannot abort a batch and a crash resumes from the last committed row. That isolation costs about
+a third of the earlier synchronous throughput (73 versus 107 rows/s), which is acceptable at the
+projected volume (about 3 minutes per month of intake).
 
 ## Pilot measurements in the product
 

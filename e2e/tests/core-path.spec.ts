@@ -1,23 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
-
-// Passwords are generated at bootstrap into the git-ignored .local folder; never hard-code them.
-const credsPath = process.env.SOH_DEMO_CREDENTIALS ?? resolve(import.meta.dirname, "..", "..", ".local", "demo-credentials.txt");
-const creds = new Map(
-  readFileSync(credsPath, "utf-8")
-    .split(/\r?\n/)
-    .filter((l) => l && !l.startsWith("#"))
-    .map((l) => {
-      const [user, , pw] = l.split("\t");
-      return [user, pw] as const;
-    }),
-);
-const pw = (user: string) => {
-  const v = creds.get(user);
-  if (!v) throw new Error(`no demo credential for ${user}`);
-  return v;
-};
+import { capture, login, logout, openItem, pw, uploadJsonl } from "./helpers";
 
 const run = Date.now().toString(36).toUpperCase();
 const patientNo = String(800 + Math.floor(Math.random() * 199));
@@ -45,33 +27,6 @@ const batch = [
   },
 ];
 
-const shotsDir = resolve(import.meta.dirname, "..", "..", "docs", "screenshots");
-async function capture(page: Page, name: string) {
-  if (process.env.SOH_CAPTURE === "1") await page.screenshot({ path: resolve(shotsDir, `${name}.png`), fullPage: true });
-}
-
-async function login(page: Page, user: string) {
-  await page.goto("/");
-  await page.getByLabel("Username").fill(user);
-  await page.getByLabel("Password").fill(pw(user));
-  await page.getByRole("button", { name: "Sign in" }).click();
-  await expect(page.getByTestId("current-user")).toBeVisible();
-  await expect(page.getByTestId("mode-banner")).toContainText("SYNTHETIC DATA ONLY");
-}
-
-async function logout(page: Page) {
-  await page.getByRole("button", { name: "Sign out" }).click();
-  await expect(page.getByRole("button", { name: "Sign in" })).toBeVisible();
-}
-
-async function openItem(page: Page, sourceId: string) {
-  await page.goto("/intake");
-  await page.getByRole("button", { name: "All items" }).click();
-  const row = page.getByTestId("items-table").locator("tr", { hasText: sourceId });
-  await row.getByRole("link").click();
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("IN-");
-}
-
 async function waitForTriage(page: Page) {
   for (let i = 0; i < 30; i++) {
     if (await page.getByTestId("disposition-form").isVisible()) return;
@@ -82,18 +37,9 @@ async function waitForTriage(page: Page) {
 }
 
 test("intake to simulated SafetyOne ACK, with signatures, RBAC and audit", async ({ page }) => {
-  // 1. Processor imports a batch; every received row is reconciled.
+  // 1. Processor imports a batch; the background worker reconciles every received row.
   await login(page, "proc.anna");
-  await page.goto("/intake");
-  await page.getByTestId("adapter-select").selectOption("envelope_jsonl");
-  await page.getByTestId("upload-file").setInputFiles({
-    name: `e2e-${run}.jsonl`,
-    mimeType: "application/json",
-    buffer: Buffer.from(batch.map((r) => JSON.stringify(r)).join("\n") + "\n"),
-  });
-  await page.getByRole("button", { name: "Import batch" }).click();
-  const batchRow = page.getByTestId("batches-table").locator("tr", { hasText: `e2e-${run}.jsonl` });
-  await expect(batchRow).toContainText("reconciled");
+  await uploadJsonl(page, `e2e-${run}.jsonl`, batch.map((r) => JSON.stringify(r)));
 
   // 2. Unknown receipt is surfaced for urgent review, never dated.
   await openItem(page, `E2E-${run}-2`);

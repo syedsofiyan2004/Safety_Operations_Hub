@@ -22,7 +22,7 @@ from app import cli, config_control
 from app.clock import FixedClock, set_clock
 from app.db import get_sessionmaker
 from app.extraction import service as extraction
-from app.intake.service import import_batch
+from app.intake.service import enqueue_batch, run_import_jobs
 from app.models import DuplicateCandidate, IntakeBatch, IntakeItem, IntakeQuarantine, User
 from app.security import hash_password
 
@@ -106,11 +106,17 @@ def main():
         t0 = time.perf_counter()
         with Maker() as db:
             user = db.execute(select(User).where(User.username == "load.runner")).scalar_one()
-            b = import_batch(db, user, f"load-{n}.jsonl", "envelope_jsonl", data)
+            batch_id = enqueue_batch(db, user, f"load-{n}.jsonl", "envelope_jsonl", data).id
             db.commit()
-            batch_results.append({"batch": b.batch_ref, "rows": b.rows_received, "accepted": b.accepted,
-                                  "exact_repeats": b.exact_repeats, "quarantined": b.quarantined,
-                                  "reconciled": b.reconciled, "bytes": len(data),
+        queued_s = time.perf_counter() - t0
+        while run_import_jobs(Maker, budget_seconds=30.0, chunk_rows=250):
+            pass
+        with Maker() as db:
+            b = db.get(IntakeBatch, batch_id)
+            batch_results.append({"batch": b.batch_ref, "status": b.status, "rows": b.rows_received,
+                                  "accepted": b.accepted, "exact_repeats": b.exact_repeats,
+                                  "quarantined": b.quarantined, "reconciled": b.reconciled, "bytes": len(data),
+                                  "upload_ack_seconds": round(queued_s, 2),
                                   "seconds": round(time.perf_counter() - t0, 2)})
     ingest_s = time.perf_counter() - t_ingest
 
@@ -136,7 +142,8 @@ def main():
         excluded = db.execute(select(func.count()).select_from(IntakeItem).where(IntakeItem.status == "excluded")).scalar()
 
     result = {
-        "scope": "Synthetic local ingestion + reconciliation + local-rules extraction/screening/duplicate ranking",
+        "scope": "Synthetic queued upload + background chunked ingestion (250 rows/commit) + reconciliation + "
+                 "local-rules extraction/screening/duplicate ranking",
         "not_measured": "External/approved LLM throughput, latency or cost; concurrency; arrival distribution",
         "rows_generated": len(rows), "batches": batch_results,
         "totals": {"rows_received": totals[0], "accepted": totals[1], "exact_repeats": totals[2],

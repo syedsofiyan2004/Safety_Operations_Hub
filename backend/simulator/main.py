@@ -5,6 +5,7 @@ business-rule checks, ACK or rejection, idempotent handling of already-accepted 
 fault-injection control for rejection / outage testing. It has no connection to any regulator and its
 acknowledgements are simulated.
 """
+import hashlib
 import os
 import sqlite3
 import uuid
@@ -33,6 +34,9 @@ def db() -> sqlite3.Connection:
     conn = sqlite3.connect(DB_PATH)
     conn.execute("""CREATE TABLE IF NOT EXISTS imports (id INTEGER PRIMARY KEY, received_at TEXT, message_id TEXT,
                     idempotency_key TEXT, status TEXT, ack_id TEXT, errors TEXT)""")
+    cols = {r[1] for r in conn.execute("PRAGMA table_info(imports)")}
+    if "payload_sha256" not in cols:
+        conn.execute("ALTER TABLE imports ADD COLUMN payload_sha256 TEXT")
     conn.execute("CREATE TABLE IF NOT EXISTS control (k TEXT PRIMARY KEY, v TEXT)")
     return conn
 
@@ -46,10 +50,25 @@ def _set_mode(conn, mode: str) -> None:
     conn.execute("INSERT INTO control(k, v) VALUES('mode', ?) ON CONFLICT(k) DO UPDATE SET v=excluded.v", (mode,))
 
 
-def _record(conn, message_id, key, status, ack_id, errors) -> None:
-    conn.execute("INSERT INTO imports(received_at, message_id, idempotency_key, status, ack_id, errors) VALUES (?,?,?,?,?,?)",
-                 (datetime.now(timezone.utc).isoformat(), message_id, key, status, ack_id, "\n".join(errors)))
+def _record(conn, message_id, key, status, ack_id, errors, payload_sha256=None) -> None:
+    conn.execute("INSERT INTO imports(received_at, message_id, idempotency_key, status, ack_id, errors, payload_sha256) "
+                 "VALUES (?,?,?,?,?,?,?)",
+                 (datetime.now(timezone.utc).isoformat(), message_id, key, status, ack_id, "\n".join(errors),
+                  payload_sha256))
     conn.commit()
+
+
+def _reply(status: str, digest: str, *, ack_id=None, message_id=None, errors=None, replayed=False):
+    body = {"status": status, "simulated": True, "notice": DISCLAIMER, "payload_sha256": digest}
+    if ack_id:
+        body["ack_id"] = ack_id
+    if message_id:
+        body["message_id"] = message_id
+    if errors:
+        body["errors"] = errors
+    if replayed:
+        body["replayed"] = True
+    return JSONResponse(body, status_code=422 if status == "rejected" else 200)
 
 
 def _business_rules(doc) -> list[str]:
@@ -77,12 +96,27 @@ async def receive(request: Request):
     if len(body) > MAX_BYTES:
         raise HTTPException(413, "Message too large")
     key = request.headers.get("idempotency-key", "")
+    digest = hashlib.sha256(body).hexdigest()
     with closing(db()) as conn:
+        if key:
+            # Same idempotency key = same delivery retried (e.g. sender crashed before recording the reply).
+            prior = conn.execute(
+                "SELECT status, ack_id, message_id, errors, payload_sha256 FROM imports WHERE idempotency_key=? "
+                "AND status IN ('accepted','duplicate_of_accepted','rejected') ORDER BY id DESC LIMIT 1",
+                (key,)).fetchone()
+            if prior and prior[4] == digest:
+                return _reply(prior[0], digest, ack_id=prior[1], message_id=prior[2],
+                              errors=prior[3].split("\n") if prior[3] else None, replayed=True)
         mode = _mode(conn)
         if mode == "error_next":
             _set_mode(conn, "normal")
-            _record(conn, None, key, "unavailable", None, ["fault injection: service unavailable"])
+            _record(conn, None, key, "unavailable", None, ["fault injection: service unavailable"], digest)
             return JSONResponse({"status": "unavailable", "simulated": True}, status_code=503)
+        claimed = request.headers.get("x-payload-sha256", "")
+        if claimed != digest:
+            errors = ["SIM-INT-001: payload hash header missing or does not match the received message"]
+            _record(conn, None, key, "rejected", None, errors, digest)
+            return _reply("rejected", digest, errors=errors)
         errors = xml_contract.validate(body)
         message_id = None
         if not errors:
@@ -91,29 +125,29 @@ async def receive(request: Request):
             prior = conn.execute("SELECT ack_id FROM imports WHERE message_id=? AND status='accepted'",
                                  (message_id,)).fetchone()
             if prior:
-                _record(conn, message_id, key, "duplicate_of_accepted", prior[0], [])
-                return {"status": "duplicate_of_accepted", "ack_id": prior[0], "simulated": True, "notice": DISCLAIMER}
+                _record(conn, message_id, key, "duplicate_of_accepted", prior[0], [], digest)
+                return _reply("duplicate_of_accepted", digest, ack_id=prior[0], message_id=message_id)
             errors = _business_rules(doc)
             if not errors and mode == "reject_next":
                 _set_mode(conn, "normal")
                 errors = ["SIM-REJ-INJECTED: simulated business-rule rejection (fault injection)"]
         if errors:
-            _record(conn, message_id, key, "rejected", None, errors)
-            return JSONResponse({"status": "rejected", "errors": errors, "simulated": True, "notice": DISCLAIMER},
-                                status_code=422)
+            _record(conn, message_id, key, "rejected", None, errors, digest)
+            return _reply("rejected", digest, errors=errors)
         ack = f"SIM-ACK-{uuid.uuid4().hex[:12].upper()}"
-        _record(conn, message_id, key, "accepted", ack, [])
-        return {"status": "accepted", "ack_id": ack, "message_id": message_id, "simulated": True, "notice": DISCLAIMER}
+        _record(conn, message_id, key, "accepted", ack, [], digest)
+        return _reply("accepted", digest, ack_id=ack, message_id=message_id)
 
 
 @app.get("/imports")
 def list_imports(limit: int = 50):
     with closing(db()) as conn:
-        rows = conn.execute("SELECT id, received_at, message_id, status, ack_id, errors FROM imports ORDER BY id DESC LIMIT ?",
-                            (min(limit, 200),)).fetchall()
+        rows = conn.execute("SELECT id, received_at, message_id, status, ack_id, errors, idempotency_key, payload_sha256 "
+                            "FROM imports ORDER BY id DESC LIMIT ?", (min(limit, 200),)).fetchall()
     return {"simulated": True, "imports": [
         {"id": r[0], "received_at": r[1], "message_id": r[2], "status": r[3], "ack_id": r[4],
-         "errors": r[5].split("\n") if r[5] else []} for r in rows]}
+         "errors": r[5].split("\n") if r[5] else [], "idempotency_key": r[6], "payload_sha256": r[7]}
+        for r in rows]}
 
 
 class Control(BaseModel):

@@ -2,12 +2,13 @@ from typing import Literal
 
 import httpx
 from fastapi import APIRouter, Depends, HTTPException
-from fastapi.responses import Response
+from fastapi import Response
 from pydantic import BaseModel, Field
-from sqlalchemy import case, select
+from sqlalchemy import and_, case, func, or_, select
 from sqlalchemy.orm import Session
 
-from .. import alerts, audit, work
+from .. import alerts, assignments, audit, work
+from ..paging import Page, count
 from ..clock import utcnow
 from ..config import get_settings
 from ..db import get_db
@@ -27,8 +28,12 @@ def overview(_: User = Depends(require("read")), db: Session = Depends(get_db)):
 
 
 @router.get("/ops/queue")
-def queue(_: User = Depends(require("read")), db: Session = Depends(get_db)):
-    return work.queue(db)
+def queue(response: Response, q: str | None = None, risk: str | None = None, kind: str | None = None,
+          assignee: str | None = None, role: str | None = None, page: Page = Depends(),
+          user: User = Depends(require("read")), db: Session = Depends(get_db)):
+    rows = work.filter_queue(work.queue(db), user, q=q, risk=risk, kind=kind, assignee=assignee, role=role)
+    page.headers(response, len(rows))
+    return page.slice(rows)
 
 
 @router.get("/ops/metrics")
@@ -36,15 +41,68 @@ def metrics(_: User = Depends(require("read")), db: Session = Depends(get_db)):
     return work.metrics(db)
 
 
+class AssignIn(BaseModel):
+    kind: Literal["intake", "case", "quarantine"]
+    id: int
+    assignee_id: int | None = None
+    reason: str | None = Field(default=None, max_length=1000)
+
+
+@router.post("/work/assign")
+def assign(body: AssignIn, user: User = Depends(require("work.claim")), db: Session = Depends(get_db)):
+    result = assignments.assign(db, user, body.kind, body.id, body.assignee_id, body.reason)
+    db.commit()
+    return result
+
+
+@router.get("/work/assignees")
+def assignees(kind: Literal["intake", "case", "quarantine"], _: User = Depends(require("read")),
+              db: Session = Depends(get_db)):
+    return [{"id": u.id, "display_name": u.display_name, "role": u.role}
+            for u in db.execute(select(User).where(User.active.is_(True),
+                                                   User.role.in_(assignments.ELIGIBLE[kind])).order_by(User.id)).scalars()]
+
+
+def _mine(user: User):
+    return or_(Alert.assignee_id == user.id, and_(Alert.assignee_id.is_(None), Alert.responsible_role == user.role))
+
+
 @router.get("/alerts")
-def list_alerts(status: str | None = None, _: User = Depends(require("read")), db: Session = Depends(get_db)):
+def list_alerts(response: Response, status: str | None = None, mine: bool = False, escalated: bool | None = None,
+                kind: str | None = None, page: Page = Depends(), user: User = Depends(require("read")),
+                db: Session = Depends(get_db)):
     status_rank = case({"open": 0, "acknowledged": 1}, value=Alert.status, else_=2)
     severity_rank = case({"critical": 0, "high": 1, "warning": 2}, value=Alert.severity, else_=3)
     q = select(Alert).order_by(status_rank, Alert.escalated_at.is_(None), severity_rank,
                                Alert.due_at.asc().nulls_first(), Alert.id.desc())
-    if status:
+    if status == "active":
+        q = q.where(Alert.status != "resolved")
+    elif status:
         q = q.where(Alert.status == status)
-    return [row(a) for a in db.execute(q.limit(500)).scalars()]
+    if mine:
+        q = q.where(_mine(user))
+    if escalated is not None:
+        q = q.where(Alert.escalated_at.is_not(None) if escalated else Alert.escalated_at.is_(None))
+    if kind:
+        q = q.where(Alert.kind == kind)
+    page.headers(response, count(db, q))
+    names = {u.id: u.display_name for u in db.execute(select(User)).scalars()}
+    return [row(a) | {"assignee": names.get(a.assignee_id)}
+            for a in db.execute(q.offset(page.offset).limit(page.page_size)).scalars()]
+
+
+@router.get("/alerts/summary")
+def alert_summary(user: User = Depends(require("read")), db: Session = Depends(get_db)):
+    def n(*conds) -> int:
+        return db.execute(select(func.count()).select_from(Alert).where(*conds)).scalar_one()
+
+    return {
+        "open_for_me": n(Alert.status == "open", _mine(user)),
+        "critical_for_me": n(Alert.status == "open", Alert.severity == "critical", _mine(user)),
+        "escalated_open": n(Alert.status == "open", Alert.escalated_at.is_not(None)),
+        "open_total": n(Alert.status == "open"),
+        "role": user.role,
+    }
 
 
 class AckIn(BaseModel):

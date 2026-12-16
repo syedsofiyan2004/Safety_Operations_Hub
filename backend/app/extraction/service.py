@@ -126,8 +126,38 @@ def process_pending(db: Session, limit: int = 25) -> int:
         .limit(limit).with_for_update(skip_locked=True)
     ).scalars().all()
     for item in items:
-        extract_item(db, item)
+        savepoint = db.begin_nested()
+        try:
+            extract_item(db, item)
+            savepoint.commit()
+        except Exception as exc:
+            # One poisoned record must not block the queue: keep it visible as uncertain for human handling.
+            savepoint.rollback()
+            db.info.pop("audit_tail", None)
+            log.error("extraction item=%s failed: %s", item.item_ref, type(exc).__name__)
+            _record_failure(db, item, type(exc).__name__)
     return len(items)
+
+
+def _record_failure(db: Session, item: IntakeItem, error: str) -> None:
+    now = utcnow()
+    cfg_rev = config_control.active(db, "extraction")
+    run = ExtractionRun(intake_item_id=item.id, config_revision_id=cfg_rev.id, schema_version=SCHEMA_VERSION,
+                        started_at=now, finished_at=now, status="failed", error_code=error[:64],
+                        mode=get_settings().extraction_mode, development_only=False, provider="local",
+                        model=rules.RULES_VERSION, prompt_version="n/a", suggestions=None)
+    db.add(run)
+    db.flush()
+    category, reasons, urgent = screen(item, None, run.status)
+    item.latest_extraction_id = run.id
+    item.extraction_status = "failed"
+    item.screening_category, item.screening_reasons, item.urgent = category, reasons, urgent
+    if item.status == "awaiting_screening":
+        item.status = "in_review"
+    item.version += 1
+    audit.record(db, None, "extraction_completed", "intake_item", item.id, entity_ref=item.item_ref,
+                 after={"run_id": run.id, "status": "failed", "error_code": error[:64], "screening_category": category},
+                 system_actor="extraction-worker")
 
 
 def request_rerun(db: Session, user, item: IntakeItem) -> None:

@@ -1,6 +1,8 @@
-import { NavLink, Navigate, Route, Routes } from "react-router-dom";
+import { Link, NavLink, Navigate, Route, Routes } from "react-router-dom";
+import type { Dict } from "./api";
 import { useAuth } from "./auth";
 import { label } from "./components";
+import { usePolling, useResource } from "./hooks";
 import Login from "./pages/Login";
 import Operations from "./pages/Operations";
 import Intake from "./pages/Intake";
@@ -23,6 +25,26 @@ function Banner() {
       <span className="banner-chip">Gateway: local SafetyOne import simulator (demonstrator contract, not E2B(R3))</span>
       <span className="banner-chip">Prototype — not a validated GxP system</span>
     </div>
+  );
+}
+
+function AlertSummary() {
+  const { me } = useAuth();
+  const summary = useResource<Dict>("/api/alerts/summary");
+  usePolling(() => void summary.reload(), 30000);
+  const s = summary.data;
+  if (!s) return null;
+  const escalated = me?.role === "supervisor" ? s.escalated_open : 0;
+  if (!s.open_for_me && !escalated) {
+    return <span className="alert-chip alert-chip-ok" data-testid="alert-summary">No open alerts for you</span>;
+  }
+  return (
+    <Link to="/" className={`alert-chip ${s.critical_for_me || escalated ? "alert-chip-danger" : "alert-chip-warn"}`}
+          data-testid="alert-summary">
+      {s.open_for_me} open alert{s.open_for_me === 1 ? "" : "s"} for you
+      {s.critical_for_me ? ` (${s.critical_for_me} critical)` : ""}
+      {escalated ? ` · ${escalated} escalated` : ""}
+    </Link>
   );
 }
 
@@ -55,6 +77,7 @@ export default function App() {
           ))}
         </nav>
         <div className="user">
+          <AlertSummary />
           <span data-testid="current-user">
             {me.display_name} <span className="muted">({label(me.role)})</span>
           </span>

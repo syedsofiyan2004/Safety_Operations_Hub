@@ -1,6 +1,8 @@
-from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
+from typing import Literal
+
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Response, UploadFile
 from pydantic import BaseModel, Field
-from sqlalchemy import or_, select
+from sqlalchemy import case, or_, select
 from sqlalchemy.orm import Session
 
 from .. import audit, cases
@@ -22,6 +24,7 @@ from ..models import (
     ReceiptCorrection,
     User,
 )
+from ..paging import Page, count, text_filter
 from ..security import require
 from ..serial import row
 from ..signatures import sign, signatures_for, to_dict
@@ -29,23 +32,36 @@ from ..signatures import sign, signatures_for, to_dict
 router = APIRouter(prefix="/api/intake", tags=["intake"])
 
 
+class ReasonOnlyIn(BaseModel):
+    reason: str = Field(max_length=2000)
+
+
 @router.get("/adapters")
 def adapters(_: User = Depends(require("read"))):
     return sorted(ADAPTERS)
+
+
+def _batch_view(b: IntakeBatch) -> dict:
+    done = b.rows_processed or 0
+    return row(b) | {"progress_pct": round(100 * done / b.rows_received) if b.rows_received else 100,
+                     "rows_remaining": max(b.rows_received - done, 0)}
 
 
 @router.post("/batches")
 async def upload(file: UploadFile = File(...), adapter: str = Form(...), user: User = Depends(require("intake.import")),
                  db: Session = Depends(get_db)):
     data = await file.read()
-    batch = intake.import_batch(db, user, file.filename or "upload", adapter, data)
+    batch = intake.enqueue_batch(db, user, file.filename or "upload", adapter, data)
     db.commit()
-    return row(batch)
+    return _batch_view(batch)
 
 
 @router.get("/batches")
-def batches(_: User = Depends(require("read")), db: Session = Depends(get_db)):
-    return [row(b) for b in db.execute(select(IntakeBatch).order_by(IntakeBatch.id.desc())).scalars()]
+def batches(response: Response, page: Page = Depends(), _: User = Depends(require("read")),
+            db: Session = Depends(get_db)):
+    q = select(IntakeBatch).order_by(IntakeBatch.id.desc())
+    page.headers(response, count(db, q))
+    return [_batch_view(b) for b in db.execute(q.offset(page.offset).limit(page.page_size)).scalars()]
 
 
 @router.get("/batches/{batch_id}")
@@ -55,26 +71,67 @@ def batch_detail(batch_id: int, _: User = Depends(require("read")), db: Session 
         raise HTTPException(404, "Batch not found")
     items = db.execute(select(IntakeItem).where(IntakeItem.batch_id == b.id).order_by(IntakeItem.row_number)).scalars()
     return {
-        "batch": row(b),
+        "batch": _batch_view(b),
         "items": [row(i, {"raw_record", "narrative"}) for i in items],
-        "repeats": [row(r) for r in db.execute(select(IntakeSourceRepeat).where(IntakeSourceRepeat.batch_id == b.id))
-                    .scalars()],
-        "quarantine": [row(q) for q in db.execute(select(IntakeQuarantine).where(IntakeQuarantine.batch_id == b.id))
-                       .scalars()],
+        "repeats": [row(r) for r in db.execute(select(IntakeSourceRepeat).where(IntakeSourceRepeat.batch_id == b.id)
+                                               .order_by(IntakeSourceRepeat.row_number)).scalars()],
+        "quarantine": [row(q) for q in db.execute(select(IntakeQuarantine).where(IntakeQuarantine.batch_id == b.id)
+                                                  .order_by(IntakeQuarantine.row_number)).scalars()],
     }
 
 
+@router.post("/batches/{batch_id}/retry")
+def retry_batch(batch_id: int, body: ReasonOnlyIn, user: User = Depends(require("intake.retry")),
+                db: Session = Depends(get_db)):
+    b = intake.retry_batch(db, user, batch_id, body.reason)
+    db.commit()
+    return _batch_view(b)
+
+
+def _users(db: Session) -> dict[int, str]:
+    return {u.id: u.display_name for u in db.execute(select(User)).scalars()}
+
+
+def assignee_filter(column, assignee: str | None, user: User):
+    if not assignee:
+        return None
+    if assignee == "me":
+        return column == user.id
+    if assignee == "unassigned":
+        return column.is_(None)
+    if assignee.isdigit():
+        return column == int(assignee)
+    raise HTTPException(422, "assignee must be me, unassigned or a user id")
+
+
 @router.get("/items")
-def items(status: str | None = None, category: str | None = None, pending: bool = False,
-          _: User = Depends(require("read")), db: Session = Depends(get_db)):
-    q = select(IntakeItem).order_by(IntakeItem.urgent.desc(), IntakeItem.id)
+def items(response: Response, status: str | None = None, category: str | None = None, pending: bool = False,
+          channel: str | None = None, language: str | None = None, q: str | None = None,
+          assignee: str | None = None, urgent: bool | None = None, batch_id: int | None = None,
+          page: Page = Depends(), user: User = Depends(require("read")), db: Session = Depends(get_db)):
+    stmt = select(IntakeItem).order_by(IntakeItem.urgent.desc(), IntakeItem.id)
     if pending:
-        q = q.where(IntakeItem.status.in_(("awaiting_screening", "in_review", "info_requested")))
+        stmt = stmt.where(IntakeItem.status.in_(("awaiting_screening", "in_review", "info_requested")))
     if status:
-        q = q.where(IntakeItem.status == status)
+        stmt = stmt.where(IntakeItem.status == status)
     if category:
-        q = q.where(IntakeItem.screening_category == category)
-    return [row(i, {"raw_record", "narrative"}) for i in db.execute(q.limit(1000)).scalars()]
+        stmt = stmt.where(IntakeItem.screening_category == category)
+    if channel:
+        stmt = stmt.where(IntakeItem.channel == channel)
+    if language:
+        stmt = stmt.where(IntakeItem.language == language)
+    if urgent is not None:
+        stmt = stmt.where(IntakeItem.urgent.is_(urgent))
+    if batch_id is not None:
+        stmt = stmt.where(IntakeItem.batch_id == batch_id)
+    for cond in (text_filter((IntakeItem.item_ref, IntakeItem.source_id, IntakeItem.narrative), q),
+                 assignee_filter(IntakeItem.assignee_id, assignee, user)):
+        if cond is not None:
+            stmt = stmt.where(cond)
+    page.headers(response, count(db, stmt))
+    names = _users(db)
+    return [row(i, {"raw_record", "narrative"}) | {"assignee": names.get(i.assignee_id)}
+            for i in db.execute(stmt.offset(page.offset).limit(page.page_size)).scalars()]
 
 
 @router.get("/items/{item_id}")
@@ -89,8 +146,10 @@ def item_detail(item_id: int, _: User = Depends(require("read")), db: Session = 
     case = db.get(Case, item.case_id) if item.case_id else None
     events = db.execute(select(AuditEvent).where(AuditEvent.entity_type == "intake_item", AuditEvent.entity_id == item.id)
                         .order_by(AuditEvent.id)).scalars()
+    recovered = db.get(IntakeQuarantine, item.recovered_from_quarantine_id) if item.recovered_from_quarantine_id else None
     return {
-        "item": row(item),
+        "item": row(item) | {"assignee": _users(db).get(item.assignee_id)},
+        "recovered_from": row(recovered) if recovered else None,
         "latest_extraction": row(runs[0]) if runs else None,
         "extraction_history": [row(r, {"suggestions"}) for r in runs],
         "duplicate_candidates": [_dup_view(db, d) for d in dups],
@@ -245,9 +304,28 @@ def rerun(item_id: int, body: VersionIn, user: User = Depends(require("intake.re
 
 
 @router.get("/quarantine")
-def quarantine(_: User = Depends(require("read")), db: Session = Depends(get_db)):
-    return [row(q) for q in db.execute(select(IntakeQuarantine).order_by(IntakeQuarantine.status.desc(),
-                                                                         IntakeQuarantine.id)).scalars()]
+def quarantine(response: Response, status: str | None = None, open_only: bool = False, q: str | None = None,
+               assignee: str | None = None, page: Page = Depends(), user: User = Depends(require("read")),
+               db: Session = Depends(get_db)):
+    open_first = case((IntakeQuarantine.status.in_(intake.OPEN_QUARANTINE), 0), else_=1)
+    stmt = select(IntakeQuarantine).order_by(open_first, IntakeQuarantine.id)
+    if open_only:
+        stmt = stmt.where(IntakeQuarantine.status.in_(intake.OPEN_QUARANTINE))
+    if status:
+        stmt = stmt.where(IntakeQuarantine.status == status)
+    for cond in (text_filter((IntakeQuarantine.error_code, IntakeQuarantine.raw_record), q),
+                 assignee_filter(IntakeQuarantine.assignee_id, assignee, user)):
+        if cond is not None:
+            stmt = stmt.where(cond)
+    page.headers(response, count(db, stmt))
+    names = _users(db)
+    rows = db.execute(stmt.offset(page.offset).limit(page.page_size)).scalars().all()
+    refs = {i.id: i.item_ref for i in db.execute(select(IntakeItem).where(
+        IntakeItem.id.in_([r.recovered_item_id for r in rows if r.recovered_item_id]))).scalars()}
+    batches = {b.id: b.batch_ref for b in db.execute(select(IntakeBatch).where(
+        IntakeBatch.id.in_({r.batch_id for r in rows}))).scalars()}
+    return [row(r) | {"assignee": names.get(r.assignee_id), "recovered_item_ref": refs.get(r.recovered_item_id),
+                      "batch_ref": batches.get(r.batch_id)} for r in rows]
 
 
 class ResolveIn(BaseModel):
@@ -260,5 +338,29 @@ class ResolveIn(BaseModel):
 def resolve(qid: int, body: ResolveIn, user: User = Depends(require("intake.review")), db: Session = Depends(get_db)):
     q = intake.resolve_quarantine(db, user, qid, body.resolution, resolution_kind=body.resolution_kind,
                                   password=body.password)
+    db.commit()
+    return row(q)
+
+
+class RecoverIn(BaseModel):
+    mode: Literal["corrected_record", "existing_item"]
+    reason: str = Field(max_length=2000)
+    password: str
+    record: dict | None = None
+    item_ref: str | None = Field(default=None, max_length=32)
+    evidence_reference: str | None = Field(default=None, max_length=500)
+
+
+@router.post("/quarantine/{qid}/recover")
+def recover(qid: int, body: RecoverIn, user: User = Depends(require("intake.review")), db: Session = Depends(get_db)):
+    item_id = None
+    if body.mode == "existing_item":
+        item = db.execute(select(IntakeItem).where(IntakeItem.item_ref == (body.item_ref or "").strip())
+                          ).scalar_one_or_none()
+        if item is None:
+            raise HTTPException(422, f"Intake item '{body.item_ref}' not found")
+        item_id = item.id
+    q = intake.recover_quarantine(db, user, qid, mode=body.mode, reason=body.reason, password=body.password,
+                                  record=body.record, item_id=item_id, evidence_reference=body.evidence_reference)
     db.commit()
     return row(q)

@@ -134,7 +134,8 @@ def supersede_stale_exports(db: Session, case: Case) -> list[str]:
     """Mark non-accepted released/validated exports as superseded when the case revision advances.
 
     Historical import attempts and acknowledgements on those exports are retained (append-only).
-    Queued attempts on superseded exports are cancelled so they are never transmitted.
+    Queued attempts on superseded exports are cancelled so they are never transmitted. Attempts already
+    in flight ("sending") are left for the gateway to record, so a simulator outcome is never lost.
     """
     refs: list[str] = []
     for exp in db.execute(select(Export).where(
@@ -148,7 +149,7 @@ def supersede_stale_exports(db: Session, case: Case) -> list[str]:
             refs.append(exp.export_ref)
             exp.status = "superseded"
         for att in db.execute(select(ImportAttempt).where(
-                ImportAttempt.export_id == exp.id, ImportAttempt.status.in_(("queued", "sending")))).scalars():
+                ImportAttempt.export_id == exp.id, ImportAttempt.status == "queued")).scalars():
             att.status = "cancelled"
             att.completed_at = utcnow()
             att.simulator_response = {"error": "export_superseded",
@@ -230,7 +231,7 @@ def create_case(db: Session, user: User, item_id: int, expected_version: int, fi
     _check_fields(fields, [item])
     now = utcnow()
     case = Case(case_ref=temp_ref(), status="open", current_revision=0, created_by=user.id, created_at=now,
-                updated_at=now)
+                updated_at=now, assignee_id=user.id, assigned_at=now)
     db.add(case)
     db.flush()
     case.case_ref = f"SOH-{case.id:06d}"
@@ -468,22 +469,65 @@ def _assessment_dict(a: MedicalAssessment | None) -> dict | None:
     return {"seriousness": a.seriousness, "expectedness": a.expectedness} if a else None
 
 
+def _segment(data: dict) -> str | int:
+    """The information segment a revision belongs to: the initial report, or the latest linked follow-up."""
+    fus = data.get("followups") or []
+    return fus[-1] if fus else "initial"
+
+
+def segment_assessments(db: Session, case: Case) -> list[tuple[str | int, MedicalAssessment]]:
+    """Valid signed assessments in revision order, each attributed to the segment it was made on."""
+    revs = {r.revision: r for r in db.execute(select(CaseRevision).where(CaseRevision.case_id == case.id)).scalars()}
+    out = []
+    for a in db.execute(select(MedicalAssessment).where(MedicalAssessment.case_id == case.id)
+                        .order_by(MedicalAssessment.case_revision, MedicalAssessment.id)).scalars():
+        rev = revs.get(a.case_revision)
+        sig = db.get(Signature, a.signature_id)
+        if rev is None or sig is None:
+            continue
+        if sig.content_hash != canonical_decision_hash(rev.content_hash, _assessment_decision(a)):
+            continue
+        out.append((_segment(rev.data), a))
+    return out
+
+
+def _with_source(clock: dict, source: str, a: MedicalAssessment | None) -> dict:
+    clock["basis"] = {**clock.get("basis", {}), "assessment_source": source,
+                      "assessment_revision": a.case_revision if a else None}
+    return clock
+
+
 def compute_clock_set(db: Session, case: Case) -> list[dict]:
+    """Initial and follow-up clocks are judged on their own segment's assessment.
+
+    A reassessment made after a follow-up was linked belongs to that follow-up and never rewrites the
+    initial obligation (which would hide a due report or invent an overdue one).
+    """
     rules = config_control.active(db, "clock_rules")
     rev = current_revision(db, case)
     items = {i.id: i for i in linked_items(db, case)}
-    assessment = valid_assessment(db, case, rev)
     verified = _valid_signature(db, case, rev, "case_verification") is not None
+    attributed = segment_assessments(db, case)
     out = []
-    initial = clocks.compute_initial(rev.data, items, _assessment_dict(assessment), verified, rules.content)
-    out.append({**initial, "clock_type": "initial", "source_intake_item_id": None})
+    initial_seg = [a for seg, a in attributed if seg == "initial"]
+    if initial_seg:
+        source, a_init, v_init = "initial_segment", initial_seg[-1], True
+    elif attributed:
+        source, a_init, v_init = "first_assessment", attributed[0][1], True
+    else:
+        source, a_init, v_init = "none", None, verified
+    initial = clocks.compute_initial(rev.data, items, _assessment_dict(a_init), v_init, rules.content)
+    out.append({**_with_source(initial, source, a_init), "clock_type": "initial", "source_intake_item_id": None})
     decisions = db.execute(select(FollowupDecision).where(FollowupDecision.case_id == case.id,
                                                           FollowupDecision.changes_seriousness.is_(True))).scalars()
     for d in decisions:
-        # Prefer the assessment context frozen at the follow-up decision so initial and follow-up
-        # obligations remain independent if later assessments change.
-        snap = d.assessment_snapshot if d.assessment_snapshot is not None else _assessment_dict(assessment)
-        fu = clocks.compute_followup(items[d.intake_item_id], snap, verified, rules.content)
+        own = [a for seg, a in attributed if seg == d.intake_item_id]
+        if own:
+            fu = clocks.compute_followup(items[d.intake_item_id], _assessment_dict(own[-1]), True, rules.content)
+            _with_source(fu, "followup_segment", own[-1])
+        else:
+            fu = clocks.compute_followup(items[d.intake_item_id], d.assessment_snapshot, verified, rules.content)
+            _with_source(fu, "decision_snapshot" if d.assessment_snapshot else "none", None)
         if d.receipt_snapshot:
             fu["basis"] = {**fu.get("basis", {}), "decision_receipt_snapshot": d.receipt_snapshot,
                            "decision_rule_version": d.rule_version}

@@ -88,10 +88,34 @@ class Api:
     def put(self, path, json=None):
         return self.client.put(path, json=json, headers={"x-csrf-token": self.csrf})
 
-    def upload(self, path: Path, adapter: str):
+    def upload(self, path: Path, adapter: str, *, process: bool = True):
+        """Queue a batch; by default run the background import worker and return the finished batch."""
         with open(path, "rb") as f:
-            return self.client.post("/api/intake/batches", files={"file": (path.name, f)}, data={"adapter": adapter},
-                                    headers={"x-csrf-token": self.csrf})
+            r = self.client.post("/api/intake/batches", files={"file": (path.name, f)}, data={"adapter": adapter},
+                                 headers={"x-csrf-token": self.csrf})
+        if r.status_code != 200 or not process:
+            return r
+        run_import_worker()
+        detail = self.get(f"/api/intake/batches/{r.json()['id']}")
+        assert detail.status_code == 200, detail.text
+        return _Finished(detail.json()["batch"])
+
+
+class _Finished:
+    status_code = 200
+
+    def __init__(self, batch: dict):
+        self._batch = batch
+        self.text = str(batch)
+
+    def json(self) -> dict:
+        return self._batch
+
+
+def run_import_worker(chunk_rows: int = 250, budget_seconds: float = 60.0) -> int:
+    from app.intake import service
+
+    return service.run_import_jobs(get_sessionmaker(), budget_seconds=budget_seconds, chunk_rows=chunk_rows)
 
 
 @pytest.fixture

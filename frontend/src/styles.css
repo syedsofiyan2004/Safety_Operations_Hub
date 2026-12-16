@@ -685,3 +685,104 @@ details summary {
   cursor: pointer;
   color: var(--accent);
 }
+
+.ok-text {
+  color: var(--ok);
+}
+.alert-info {
+  background: var(--info-bg);
+  border-color: #b9cbe6;
+  color: var(--info);
+}
+.row-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+button.link {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--accent);
+  text-decoration: underline;
+}
+.btn-small {
+  padding: 0.15rem 0.5rem;
+  font-size: 0.8rem;
+}
+textarea.mono {
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 0.8rem;
+}
+
+.pager {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: 0.5rem;
+}
+
+.progress {
+  height: 6px;
+  background: var(--line);
+  border-radius: 3px;
+  overflow: hidden;
+  margin: 0.25rem 0;
+  min-width: 80px;
+}
+.progress-bar {
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.4s ease;
+}
+.progress-danger .progress-bar {
+  background: var(--danger);
+}
+
+.assign {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+}
+.assign-compact {
+  font-size: 0.85rem;
+}
+.assign-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  width: 100%;
+}
+.assign-form select,
+.assign-form input {
+  width: auto;
+  flex: 1;
+  min-width: 120px;
+  padding: 0.2rem 0.4rem;
+}
+
+.alert-chip {
+  border-radius: 999px;
+  padding: 0.2rem 0.65rem;
+  font-size: 0.8rem;
+  border: 1px solid var(--line);
+  white-space: nowrap;
+}
+.alert-chip-ok {
+  color: var(--ok);
+  background: var(--ok-bg);
+}
+.alert-chip-warn {
+  color: var(--warn);
+  background: var(--warn-bg);
+  border-color: #f0d28c;
+}
+.alert-chip-danger {
+  color: var(--danger);
+  background: var(--danger-bg);
+  border-color: #f3b8b2;
+  font-weight: 600;
+}

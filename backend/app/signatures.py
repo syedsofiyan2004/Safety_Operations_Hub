@@ -18,6 +18,7 @@ MEANINGS = {
     "export_release": "I release this reviewed export revision for simulated import",
     "config_approval": "I independently reviewed and approve this configuration version",
     "quarantine_disposition": "I authorise disposition or recovery of this quarantined source row",
+    "quarantine_recovery": "I confirm this corrected or matched record faithfully represents the quarantined source row",
 }
 
 

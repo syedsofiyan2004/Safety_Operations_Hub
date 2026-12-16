@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { Link, useParams } from "react-router-dom";
 import { api, type Dict } from "../api";
+import { AssignControl } from "../Assign";
 import { useAuth } from "../auth";
 import { Badge, Card, Empty, ErrorBox, KV, Notice, SignatureFields, fmtDate, fmtTime, label, relative } from "../components";
 import { useAction, useResource } from "../hooks";
@@ -24,6 +25,24 @@ const SERIOUSNESS = [
   "other_medically_important",
 ];
 
+function assessmentBasis(b: Dict): string {
+  const rev = b.assessment_revision ? ` (revision ${b.assessment_revision})` : "";
+  switch (b.assessment_source) {
+    case "initial_segment":
+      return `assessment of the initial report${rev}`;
+    case "first_assessment":
+      return `first assessment made on this case${rev}`;
+    case "followup_segment":
+      return `assessment made after this follow-up${rev}`;
+    case "decision_snapshot":
+      return "assessment recorded with the follow-up decision";
+    case "none":
+      return "not yet assessed (conservative provisional exposure)";
+    default:
+      return "—";
+  }
+}
+
 function ClockCard({ clk }: { clk: Dict }) {
   const b = clk.basis ?? {};
   return (
@@ -43,6 +62,7 @@ function ClockCard({ clk }: { clk: Dict }) {
             clk.due_at ? `end of ${clk.due_date} (Europe/Zurich) = ${fmtTime(clk.due_at)} (${relative(clk.due_at)})` : "—",
           ],
           ["Rule version", clk.rule_version],
+          ["Governing medical assessment", assessmentBasis(b)],
           ["Computed on case revision", clk.case_revision],
           ["Completion", clk.completed_at ? `${fmtTime(clk.completed_at)} · ${label(clk.completion_basis)}` : "open"],
         ]}
@@ -341,6 +361,9 @@ export default function CaseDetail() {
             Revision {c.current_revision} · content hash <code>{d.current.content_hash.slice(0, 16)}…</code> · updated{" "}
             {fmtTime(c.updated_at)}
           </div>
+          <div className="small">
+            Owner: <AssignControl kind="case" id={c.id} assigneeId={c.assignee_id} assignee={c.assignee} onDone={reload} compact />
+          </div>
         </div>
         <button className="btn-ghost" onClick={reload}>
           Refresh
@@ -556,7 +579,9 @@ export default function CaseDetail() {
                     <Badge value={e.status} />
                   </td>
                   <td className="small">
-                    {(e.attempts ?? []).map((a: Dict) => `#${a.attempt_no} ${a.status}`).join(", ") || "none"}
+                    {(e.attempts ?? [])
+                      .map((a: Dict) => `#${a.attempt_no} ${a.status.replace(/_/g, " ")}${a.auto_retry ? " (automatic retry)" : ""}`)
+                      .join(", ") || "none"}
                   </td>
                 </tr>
               ))}

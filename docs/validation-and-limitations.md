@@ -11,9 +11,9 @@ Requirement-level evidence is in [traceability.csv](traceability.csv).
 
 | Suite | Count | Result | Command |
 |---|---|---|---|
-| Backend (pytest, real PostgreSQL, controlled clock) | 74 | 74 passed | `docker compose --profile test run --rm tests` |
+| Backend (pytest, real PostgreSQL, controlled clock) | 93 | 93 passed | `docker compose --profile test run --rm tests` |
 | Frontend type-check and production build | — | passed | `cd frontend; npm ci; npm run build` |
-| Browser end-to-end (Playwright, Edge, running stack) | 2 | 2 passed | `cd e2e; npm ci; npx playwright test` |
+| Browser end-to-end (Playwright, Edge, running stack) | 3 | 3 passed | `cd e2e; npm ci; npx playwright test` |
 | Held-out evaluation (360 synthetic records) | — | see [evaluation.md](evaluation.md) | `scripts/heldout/evaluate_heldout.py` |
 | Load test (12,600 rows) | — | reconciled; see [evaluation.md](evaluation.md) | `scripts/load/load_test.py` |
 
@@ -21,7 +21,9 @@ The browser test covers: batch import and reconciliation, unknown-receipt warnin
 suggestions, case creation, wrong-password signature refusal, processor verification signature,
 medical assessment by the medical reviewer, export generation, supervisor release signature,
 submission and simulated ACK, clock completion labelled as simulated, and audit-chain verification;
-plus server-side RBAC denials.
+plus server-side RBAC denials. A second browser test covers background import with a malformed row,
+signed quarantine recovery with a corrected record, search, claiming work from the queue, and
+supervisor reassignment with a reason.
 
 ## Known limitations
 
@@ -62,12 +64,30 @@ plus server-side RBAC denials.
 - Exports are blocked when follow-up decisions, unknown receipts or essential fields remain open;
   superseded exports cannot be released, queued or transmitted. Historical simulator ACKs are kept.
   Clock completion is limited to the clocks listed on that export (`covered_clocks`).
+- Before release and before every transmission the export XML is cross-checked against the live case
+  (message ID, case reference, revision, revision hash, assessment signature) and the covered clocks
+  against the live clock set; the release signature must carry the `export_release` meaning for that
+  export and the exact decision payload.
+- Transmission is two-phase with an idempotency key and a payload hash the simulator must echo. Network
+  errors retry automatically (1, 5, 15 minutes, then stop); business rejections never retry
+  automatically. An ACK that arrives after the case changed is recorded but completes no clock.
+
+**Clocks**
+- Each clock uses the medical assessment made on its own information segment: the initial clock uses the
+  latest assessment made before any follow-up was linked; a follow-up clock uses the assessment made after
+  that follow-up. A reassessment intended to correct the *initial* seriousness after a follow-up has been
+  linked is therefore attributed to the follow-up; correcting an initial assessment at that point needs a
+  supervisor-led procedure that is not modelled.
 
 **Operations and scale**
-- Batch upload is synchronous (about 40 s for 4,200 rows); a background import job with progress is
-  needed for larger files.
+- Batch import runs in the worker (≈73 rows/s, 250-row commits). A failed batch stops, alerts a
+  supervisor and resumes from the last committed row on a recorded retry. Only one batch is imported at a
+  time.
 - Single worker process; no horizontal scaling, backups, monitoring, log retention or disaster recovery.
-- Alerts are in-app only (no e-mail, pager or on-call integration).
+- Alerts are in-app only (no e-mail, pager or on-call integration); the header shows each user's open
+  alert count and is refreshed every 30 s.
+- Work assignment is advisory ownership: it routes alerts and escalates unowned at-risk work, but does
+  not block other eligible users from acting on an item.
 - Processor effort reduction is not measured (requires paired human task timing).
 - Accessibility (WCAG) has not been audited; the UI is desktop-first and English-only.
 

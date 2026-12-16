@@ -67,7 +67,7 @@ Only the `worker` container receives `ANTHROPIC_API_KEY` and only it is attached
 ## Tests
 
 ```powershell
-docker compose --profile test run --rm tests                 # backend: 74 tests (pytest)
+docker compose --profile test run --rm tests                 # backend: 93 tests (pytest)
 cd frontend; npm ci; npm run build                           # type-check and production build
 cd e2e; npm ci; npx playwright test                          # browser path against the running stack (uses local Edge)
 ```

@@ -32,7 +32,7 @@ function detail(body: unknown, fallback: string): string {
   return fallback;
 }
 
-async function request<T>(method: string, path: string, body?: unknown, form?: FormData): Promise<T> {
+async function send(method: string, path: string, body?: unknown, form?: FormData): Promise<[unknown, Headers]> {
   const headers: Record<string, string> = {};
   if (method !== "GET") headers["x-csrf-token"] = csrfToken();
   if (body !== undefined) headers["content-type"] = "application/json";
@@ -53,11 +53,35 @@ async function request<T>(method: string, path: string, body?: unknown, form?: F
     if (res.status === 401 && path !== "/api/auth/login") onUnauthorized();
     throw new ApiError(res.status, detail(parsed, `${res.status} ${res.statusText}`));
   }
+  return [parsed, res.headers];
+}
+
+async function request<T>(method: string, path: string, body?: unknown, form?: FormData): Promise<T> {
+  const [parsed] = await send(method, path, body, form);
   return parsed as T;
+}
+
+export interface Page<T> {
+  rows: T[];
+  total: number;
+}
+
+export function withParams(path: string, params: Record<string, string | number | boolean | null | undefined>) {
+  const q = new URLSearchParams();
+  for (const [k, v] of Object.entries(params)) {
+    if (v !== undefined && v !== null && v !== "" && v !== false) q.set(k, String(v));
+  }
+  const s = q.toString();
+  return s ? `${path}${path.includes("?") ? "&" : "?"}${s}` : path;
 }
 
 export const api = {
   get: <T>(path: string) => request<T>("GET", path),
+  getPage: async <T>(path: string): Promise<Page<T>> => {
+    const [rows, headers] = await send("GET", path);
+    const list = (rows as T[]) ?? [];
+    return { rows: list, total: Number(headers.get("x-total-count") ?? list.length) };
+  },
   post: <T>(path: string, body: unknown = {}) => request<T>("POST", path, body),
   put: <T>(path: string, body: unknown) => request<T>("PUT", path, body),
   upload: <T>(path: string, form: FormData) => request<T>("POST", path, undefined, form),

@@ -264,36 +264,39 @@ def test_intake_source_evidence_immutable_at_database(login, db):
             assert "immutable" in str(exc.orig).lower() or "intake_items source evidence" in str(exc.orig)
 
 
-def test_independent_followup_clock_not_completed_by_initial_only_export(login):
-    """If an export covers only the initial clock, follow-up remains open after ACK."""
+def test_export_with_tampered_clock_coverage_cannot_be_released(login):
     proc, med, sup, items, cid = _assessed_case(login)
     exp = proc.post(f"/api/cases/{cid}/exports", {"expected_revision": 1}).json()
-    # Force covered_clocks to initial-only to simulate independent obligations.
     with get_sessionmaker()() as s:
         from app.models import Export
-        e = s.get(Export, exp["id"])
-        e.covered_clocks = [{"clock_type": "initial", "source_intake_item_id": None}]
+        s.get(Export, exp["id"]).covered_clocks = []
         s.commit()
-    # Manually insert a follow-up clock row that should remain incomplete after ACK.
-    with get_sessionmaker()() as s:
-        from app.models import ReportingClock
-        from app.clock import utcnow
-        s.add(ReportingClock(
-            case_id=cid, clock_type="followup", source_intake_item_id=items["EMAIL-001"]["id"],
-            status="verified", day_zero_at=None, day_zero_local_date=None, due_date=None, due_at=None,
-            rule_version="pilot-clock-v1", config_revision_id=None, basis={"test": True},
-            case_revision=1, computed_at=utcnow()))
-        s.commit()
+    r = sup.post(f"/api/gateway/exports/{exp['id']}/release", {"password": PASSWORD})
+    assert r.status_code == 409 and "reporting clocks changed" in r.text
+
+
+def test_followup_after_accepted_handoff_keeps_its_own_open_clock(login):
+    """An accepted export completes only the clocks it covered; a later follow-up obligation stays open."""
+    proc, med, sup, items, cid = _assessed_case(login)
+    exp = proc.post(f"/api/cases/{cid}/exports", {"expected_revision": 1}).json()
     assert sup.post(f"/api/gateway/exports/{exp['id']}/release", {"password": PASSWORD}).status_code == 200
     from conftest import simulator_transport
     transport, _ = simulator_transport()
     assert proc.post(f"/api/gateway/exports/{exp['id']}/submit").status_code == 200
     run_imports(transport)
+    assert case(proc, cid)["case"]["status"] == "import_accepted"
+    call2 = next(i for i in proc.get("/api/intake/items").json() if i["source_id"] == "CALL-002")
+    narrative = proc.get(f"/api/intake/items/{call2['id']}").json()["item"]["narrative"]
+    assert proc.post(f"/api/intake/items/{call2['id']}/link", {
+        "expected_version": call2["version"], "case_id": cid, "expected_case_revision": 1, "link_type": "followup",
+        "criteria": full_criteria(narrative, "P-SYN-001", "R-SYN-002", "Biologic-X", "éruption cutanée"),
+        "reason": "Follow-up call with additional clinical detail"}).status_code == 200
+    assert med.post(f"/api/cases/{cid}/followup-decision", {
+        "expected_revision": 2, "intake_item_id": call2["id"], "changes_seriousness": True,
+        "rationale": "Follow-up adds hospitalisation detail", "password": PASSWORD}).status_code == 200
     c = case(proc, cid)
-    by_type = {}
-    for clk in c["clocks"]:
-        by_type.setdefault(clk["clock_type"], []).append(clk)
-    assert by_type["initial"][0]["completed_at"] is not None
-    assert by_type["followup"][0]["completed_at"] is None
+    by_type = {clk["clock_type"]: clk for clk in c["clocks"]}
+    assert by_type["initial"]["completed_at"] is not None
+    assert by_type["followup"]["completed_at"] is None
     queue = proc.get("/api/ops/queue").json()
     assert any(q["ref"] == c["case"]["case_ref"] for q in queue)

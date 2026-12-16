@@ -30,6 +30,10 @@ class Settings(BaseSettings):
 
     simulator_url: str = "http://simulator:8100"
     worker_interval_seconds: float = 5.0
+    import_budget_seconds: float = 15.0
+    gateway_max_auto_retries: int = 3
+    gateway_retry_backoff_minutes: list[int] = [1, 5, 15]
+    gateway_sending_stale_seconds: int = 60
 
     demo_credentials_path: str = "/local/demo-credentials.txt"
 

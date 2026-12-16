@@ -15,22 +15,37 @@ that the gateway is a local simulator. Times are shown in Europe/Zurich (CET/CES
   escalated alerts can only be acknowledged by a supervisor. Alerts resolve automatically when the
   condition clears. Supervisors can run **Evaluate alerts now**; the worker also evaluates periodically.
 - **Prioritised work queue**: unknown dates first, then overdue, due within 24 h, 72 h, on track. Each
-  row states the next action.
+  row states the next action, the role it needs and its owner. Search and filter by risk, work type,
+  owner (**My work**, **Unassigned**) or "needs my role"; the list is paginated.
+- **Ownership**: processors (and medical reviewers for cases) can **Claim** unowned work and **Release**
+  their own. Supervisors can **Assign…** to anyone eligible; reassigning someone else's work needs a
+  reason. Alerts follow the owner. At-risk work with no owner escalates to supervisors 24 h before due.
+  A new case is owned by the processor who created it.
+- **Alert views**: *For me* (assigned to you, or to your role when unowned), *Escalated*, *All active*,
+  *Resolved*. The header shows your open alert count and refreshes every 30 s.
 
 ## Intake & triage (processor, supervisor)
 
 1. **Import a source batch**: choose the adapter (envelope JSONL, e-mail .eml, call transcript text,
-   CRM CSV, social-vendor JSON, sales form CSV) and upload a synthetic file. The batch table shows the
-   reconciliation. Unreadable or conflicting rows go to **Quarantine** with the raw content and must be
-   resolved with a written resolution.
-2. Open an item. The left side shows the verbatim source with highlighted evidence for each
+   CRM CSV, social-vendor JSON, sales form CSV) and upload a synthetic file. The upload is queued and the
+   worker imports it in the background; the batch table shows live progress and then the
+   reconciliation. A failed batch shows where it stopped; **Retry import** (with a reason) resumes from
+   the last committed row without duplicating earlier rows. Click a batch reference to list its items.
+   Unreadable, malformed or conflicting rows go to **Quarantine** with the raw content.
+2. **Quarantine**: search, claim, and either sign a **Disposition** (close without intake, or hold for a
+   vendor resend) or **Recover**: correct the record (JSON prefilled from the raw row; a receipt time needs
+   an evidence reference) to create a new intake item linked to the quarantined row, or link the row to
+   an intake item that already holds the report. Recovery needs your signature; the original raw row is
+   never changed.
+3. **Find items**: search by reference, source ID or narrative text; filter by status, channel and owner.
+4. Open an item. The left side shows the verbatim source with highlighted evidence for each
    suggestion, the raw record, and the **company receipt** panel (original value, status, Safety
    handover and import time, which are not used for clocks).
-3. If receipt is unknown or ambiguous, use **Correct receipt** with the verified timestamp (ISO 8601
+5. If receipt is unknown or ambiguous, use **Correct receipt** with the verified timestamp (ISO 8601
    with offset), an evidence reference and a reason. This creates a history entry and recalculates
    dependent clocks without deleting earlier calculations.
-4. Review the **screening** category and the **extraction suggestions**. They are suggestions only.
-5. **Human disposition**:
+6. Review the **screening** category and the **extraction suggestions**. They are suggestions only.
+7. **Human disposition**:
    - **Create case**: confirm each minimum criterion (present / absent / uncertain) with an exact quote
      from the source, and the case fields. Fields must appear in the source.
    - **Link to existing case**: as follow-up (separate follow-up clock if a medical reviewer confirms
@@ -43,7 +58,9 @@ that the gateway is a local simulator. Times are shown in Europe/Zurich (CET/CES
 - **Reporting clocks**: initial and follow-up clocks with day zero, the source that established each
   criterion, due date and due time (end of the due day in Europe/Zurich), rule version and status
   (`awaiting_criteria`, `unknown_start`, `provisional`, `verified`, `no_pilot_rule`). Superseded
-  calculations stay in the clock history.
+  calculations stay in the clock history. Each clock states which medical assessment governs it: the
+  initial clock uses the assessment of the initial report, a follow-up clock the assessment made after
+  that follow-up, so a later reassessment never changes an earlier obligation.
 - **Revise** (processor): change fields or criteria evidence with a reason. Every change creates a new
   revision; earlier signatures no longer apply.
 - **Processor verification**: sign the current revision (password re-entry).
@@ -66,8 +83,11 @@ link the newer source to the case from its triage page.
 - **Release…** (supervisor): signature bound to the export hash; refused if the case changed since the
   export was generated.
 - **Submit to simulator** / **Retry simulated import**: queued for the worker. Accepted imports show the
-  simulator ACK id; rejected or failed ones show errors, stay outstanding, raise an alert and can be
-  retried.
+  simulator ACK id and confirm the payload hash the simulator received; rejected or failed ones show
+  errors, stay outstanding, raise an alert and can be retried. Outages (network or 5xx) retry
+  automatically after 1, 5 and 15 minutes; **Retry now** brings a scheduled retry forward. Business-rule
+  rejections are never retried automatically. Before release and every send, the export is re-checked
+  against the live case and clocks; any mismatch blocks it.
 - **Simulator status**: received imports and fault injection (`normal`, `reject_next`, `error_next`)
   for testing rejection and retry paths.
 

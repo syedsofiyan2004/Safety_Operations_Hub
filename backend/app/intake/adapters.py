@@ -14,6 +14,7 @@ from dataclasses import dataclass, field
 
 CHANNELS = ("email", "call_transcript", "crm_export", "social_vendor", "sales_report")
 LANGUAGES = ("de", "fr", "it", "en", "es")
+MAX_SOURCE_ID = 128
 
 
 @dataclass
@@ -30,20 +31,45 @@ def _err(n: int, raw: str, code: str, detail: str) -> ParsedRow:
     return ParsedRow(n, raw, None, code, detail)
 
 
+def _valid_unicode(value: str) -> bool:
+    try:
+        value.encode("utf-8")
+    except UnicodeEncodeError:
+        return False
+    return True
+
+
 def _envelope(n: int, raw: str, *, source_id, channel, language, company_received_at, safety_received_at,
               narrative, receipt_evidence=None) -> ParsedRow:
-    if not source_id or not str(source_id).strip():
+    if isinstance(source_id, bool) or (source_id is not None and not isinstance(source_id, (str, int))):
+        return _err(n, raw, "invalid_field_type", "source_id must be text or an integer")
+    if source_id is None or not str(source_id).strip():
         return _err(n, raw, "missing_source_id", "Record has no source identifier")
-    if narrative is None or not str(narrative).strip():
+    if len(str(source_id).strip()) > MAX_SOURCE_ID:
+        return _err(n, raw, "source_id_too_long", f"Source identifier exceeds {MAX_SOURCE_ID} characters")
+    if narrative is not None and not isinstance(narrative, str):
+        return _err(n, raw, "invalid_field_type", "Narrative must be text")
+    if narrative is None or not narrative.strip():
         return _err(n, raw, "missing_content", "Record has no narrative content")
-    text = str(narrative)
-    if "\x00" in text or "\x00" in raw:
-        return _err(n, raw[:2000], "binary_or_null_bytes", "Record contains null bytes and cannot be trusted as text")
-    if channel not in CHANNELS:
-        return _err(n, raw, "unknown_channel", f"Channel '{channel}' is not one of the configured channels")
+    if "\x00" in narrative or "\x00" in raw:
+        return _err(n, raw, "binary_or_null_bytes", "Record contains null bytes and cannot be trusted as text")
+    for name, value in (("company_received_at", company_received_at), ("safety_received_at", safety_received_at)):
+        if value is not None and not isinstance(value, str):
+            return _err(n, raw, "invalid_field_type", f"{name} must be a text timestamp")
+    if language is not None and not isinstance(language, str):
+        return _err(n, raw, "invalid_field_type", "Language must be a text code")
+    if receipt_evidence is not None and not isinstance(receipt_evidence, dict):
+        return _err(n, raw, "invalid_field_type", "receipt_evidence must be an object")
+    texts = [str(source_id), narrative, language or "", company_received_at or "", safety_received_at or ""]
+    if not all(_valid_unicode(t) for t in texts) or \
+            not _valid_unicode(json.dumps(receipt_evidence, ensure_ascii=False)):
+        return _err(n, raw, "invalid_unicode", "Record contains invalid Unicode (unpaired surrogate)")
+    if not isinstance(channel, str) or channel not in CHANNELS:
+        return _err(n, raw, "unknown_channel", f"Channel '{str(channel)[:40]}' is not one of the configured channels")
     lang = (language or "").strip().lower() or None
     if lang and lang not in LANGUAGES:
-        return _err(n, raw, "unsupported_language", f"Language '{lang}' is outside the configured languages")
+        return _err(n, raw, "unsupported_language", f"Language '{lang[:16]}' is outside the configured languages")
+    text = narrative
     return ParsedRow(n, raw, {
         "source_id": str(source_id).strip(),
         "channel": channel,
@@ -64,7 +90,7 @@ def parse_envelope_jsonl(data: str) -> list[ParsedRow]:
             obj = json.loads(line)
             if not isinstance(obj, dict):
                 raise ValueError("not an object")
-        except ValueError as exc:
+        except (ValueError, RecursionError) as exc:
             rows.append(_err(n, line, "malformed_json", f"Line is not a JSON object ({type(exc).__name__})"))
             continue
         if obj.get("synthetic") is not True:
@@ -80,12 +106,35 @@ def parse_envelope_jsonl(data: str) -> list[ParsedRow]:
 
 def _csv_rows(data: str, channel: str, mapping: dict[str, str]) -> list[ParsedRow]:
     rows = []
-    reader = csv.DictReader(io.StringIO(data))
-    missing = [c for c in mapping.values() if c not in (reader.fieldnames or [])]
+    reader = csv.DictReader(io.StringIO(data), restkey="__extra_fields__")
+    try:
+        fieldnames = reader.fieldnames or []
+    except csv.Error as exc:
+        return [_err(1, data[:2000], "malformed_csv", f"CSV header cannot be parsed ({exc})")]
+    missing = [c for c in mapping.values() if c not in fieldnames]
     if missing:
         return [_err(1, data[:2000], "missing_columns", f"CSV header lacks columns: {', '.join(missing)}")]
-    for n, rec in enumerate(reader, start=2):
-        raw = json.dumps(rec, ensure_ascii=False, sort_keys=True)
+    it = iter(reader)
+    while True:
+        line_before = reader.line_num
+        try:
+            rec = next(it)
+        except StopIteration:
+            break
+        except csv.Error as exc:
+            # The reader cannot resynchronise reliably; keep everything from this point as one visible record.
+            rest = "\n".join(data.splitlines()[line_before:])
+            rows.append(_err(line_before + 1, rest, "malformed_csv",
+                             f"CSV parsing stopped at line {line_before + 1} ({exc}); remainder quarantined"))
+            break
+        n = reader.line_num
+        raw = json.dumps({k: v for k, v in rec.items()}, ensure_ascii=False, sort_keys=True)
+        if "__extra_fields__" in rec:
+            rows.append(_err(n, raw, "extra_columns", "Row has more fields than the CSV header"))
+            continue
+        if any(v is None for k, v in rec.items() if k in mapping.values()):
+            rows.append(_err(n, raw, "missing_fields", "Row has fewer fields than the CSV header"))
+            continue
         if "synthetic" not in rec or not str(rec.get("synthetic") or "").strip():
             rows.append(_err(n, raw, "not_marked_synthetic",
                              "Pilot requires an explicit synthetic=true marker; missing marker is not accepted"))
@@ -121,7 +170,7 @@ def parse_social_json(data: str) -> list[ParsedRow]:
         posts = doc["posts"]
         if not isinstance(posts, list):
             raise ValueError
-    except (ValueError, KeyError, TypeError):
+    except (ValueError, KeyError, TypeError, RecursionError):
         return [_err(1, data[:2000], "malformed_vendor_file", "Expected a JSON object with a 'posts' array")]
     rows = []
     for n, post in enumerate(posts, start=1):
@@ -176,18 +225,23 @@ def parse_call_transcripts(data: str) -> list[ParsedRow]:
 
 
 def parse_email_eml(data: str) -> list[ParsedRow]:
-    msg = email.message_from_string(data, policy=email.policy.default)
-    if msg.get("X-Synthetic", "").lower() != "true":
-        return [_err(1, data[:4000], "not_marked_synthetic", "Message lacks 'X-Synthetic: true'")]
-    body = msg.get_body(preferencelist=("plain",))
-    text = body.get_content() if body else ""
+    try:
+        msg = email.message_from_string(data, policy=email.policy.default)
+        if str(msg.get("X-Synthetic", "")).lower() != "true":
+            return [_err(1, data[:4000], "not_marked_synthetic", "Message lacks 'X-Synthetic: true'")]
+        body = msg.get_body(preferencelist=("plain",))
+        text = body.get_content() if body else ""
+        headers = {k: (str(msg.get(k)) if msg.get(k) is not None else None) for k in (
+            "X-Source-Id", "Message-ID", "Content-Language", "X-Company-Received", "X-Safety-Received")}
+    except Exception as exc:  # any parser failure keeps the message visible in quarantine
+        return [_err(1, data, "malformed_email", f"Message cannot be parsed ({type(exc).__name__})")]
     return [_envelope(
-        1, data, source_id=msg.get("X-Source-Id") or msg.get("Message-ID"), channel="email",
-        language=msg.get("Content-Language"),
-        company_received_at=msg.get("X-Company-Received") or None,
-        safety_received_at=msg.get("X-Safety-Received") or None,
-        narrative=text.strip(),
-        receipt_evidence={"kind": "mailbox_first_received_header", "reference": msg.get("Message-ID")},
+        1, data, source_id=headers["X-Source-Id"] or headers["Message-ID"], channel="email",
+        language=headers["Content-Language"],
+        company_received_at=headers["X-Company-Received"] or None,
+        safety_received_at=headers["X-Safety-Received"] or None,
+        narrative=text.strip() if isinstance(text, str) else None,
+        receipt_evidence={"kind": "mailbox_first_received_header", "reference": headers["Message-ID"]},
     )]
 
 

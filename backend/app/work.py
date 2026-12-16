@@ -5,7 +5,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from . import clocks, config_control
-from .alerts import PENDING_ITEM_STATES
+from .alerts import PENDING_ITEM_STATES, ROLE_FOR_CASE
 from .clock import utcnow
 from .models import (
     Alert,
@@ -73,7 +73,13 @@ def _case_next_action(db: Session, case: Case, clk: ReportingClock | None) -> st
     return "Monitor"
 
 
-def queue(db: Session, now: datetime | None = None, mine: User | None = None) -> list[dict]:
+def _case_action_role(case: Case, pending_fu: list) -> str:
+    if pending_fu:
+        return "medical_reviewer"
+    return ROLE_FOR_CASE.get(case.status, "processor")
+
+
+def queue(db: Session, now: datetime | None = None) -> list[dict]:
     now = now or utcnow()
     rules = config_control.active(db, "clock_rules").content
     users = {u.id: u.display_name for u in db.execute(select(User)).scalars()}
@@ -88,7 +94,8 @@ def queue(db: Session, now: datetime | None = None, mine: User | None = None) ->
             "due_at": due, "due_kind": f"internal triage target ({rules['triage_target_hours']}h from company receipt)",
             "risk": risk_band(due, now, unknown=due is None), "urgent": item.urgent,
             "next_action": "Verify receipt evidence and triage" if due is None else "Triage: verify criteria and disposition",
-            "owner": None,
+            "action_role": "processor",
+            "assignee_id": item.assignee_id, "owner": users.get(item.assignee_id), "assigned_at": item.assigned_at,
         })
     for case in db.execute(select(Case)).scalars():
         clks = list(db.execute(select(ReportingClock).where(ReportingClock.case_id == case.id,
@@ -121,7 +128,8 @@ def queue(db: Session, now: datetime | None = None, mine: User | None = None) ->
             "due_kind": f"pilot rule, {lead.clock_type} clock ({lead.status})" if lead else "no clock",
             "risk": risk, "urgent": unknown or bool(pending_fu),
             "next_action": _case_next_action(db, case, initial),
-            "owner": users.get(case.created_by),
+            "action_role": _case_action_role(case, pending_fu),
+            "assignee_id": case.assignee_id, "owner": users.get(case.assignee_id), "assigned_at": case.assigned_at,
         })
     for q in db.execute(select(IntakeQuarantine).where(
             IntakeQuarantine.status.in_(("open", "awaiting_reprocess")))).scalars():
@@ -129,12 +137,39 @@ def queue(db: Session, now: datetime | None = None, mine: User | None = None) ->
                      "language": None, "stage": q.error_code, "status": q.status, "receipt": None,
                      "receipt_status": None, "due_at": None, "due_kind": "quarantined row", "risk": "unknown",
                      "urgent": True,
-                     "next_action": ("Signed recovery/reprocessing required" if q.status == "awaiting_reprocess"
+                     "next_action": ("Recover: correct the record or link it to an existing item"
+                                     if q.status == "awaiting_reprocess"
                                      else "Signed disposition or recovery required"),
-                     "owner": None})
+                     "action_role": "processor",
+                     "assignee_id": q.assignee_id, "owner": users.get(q.assignee_id), "assigned_at": q.assigned_at})
     far = datetime.max.replace(tzinfo=now.tzinfo)
     rows.sort(key=lambda r: (RISK_RANK[r["risk"]], r["due_at"] or far, r["ref"]))
     return rows
+
+
+def filter_queue(rows: list[dict], user: User, *, q: str | None = None, risk: str | None = None,
+                 kind: str | None = None, assignee: str | None = None, role: str | None = None) -> list[dict]:
+    def keep(r: dict) -> bool:
+        if risk and r["risk"] not in risk.split(","):
+            return False
+        if kind and r["kind"] != kind:
+            return False
+        if role and r["action_role"] != role:
+            return False
+        if assignee == "me" and r["assignee_id"] != user.id:
+            return False
+        if assignee == "unassigned" and r["assignee_id"] is not None:
+            return False
+        if assignee and assignee.isdigit() and r["assignee_id"] != int(assignee):
+            return False
+        if q:
+            hay = " ".join(str(r.get(k) or "") for k in ("ref", "source_id", "stage", "next_action", "owner",
+                                                          "channel", "language")).lower()
+            if q.strip().lower() not in hay:
+                return False
+        return True
+
+    return [r for r in rows if keep(r)]
 
 
 def overview(db: Session, now: datetime | None = None) -> dict:
@@ -152,9 +187,19 @@ def overview(db: Session, now: datetime | None = None) -> dict:
     stage = {}
     for r in q:
         stage[r["stage"]] = stage.get(r["stage"], 0) + 1
+    active = db.execute(select(IntakeBatch.status, func.count(), func.coalesce(func.sum(
+        IntakeBatch.rows_received - IntakeBatch.rows_processed), 0)).where(
+        IntakeBatch.status.in_(("queued", "processing", "failed"))).group_by(IntakeBatch.status)).all()
+    by_batch_status = {s: (n, pending) for s, n, pending in active}
+    unreconciled = db.execute(select(func.count()).select_from(IntakeBatch).where(
+        IntakeBatch.status == "completed", IntakeBatch.reconciled.is_(False))).scalar()
+    recovered = db.execute(select(func.count()).select_from(IntakeItem).where(
+        IntakeItem.recovered_from_quarantine_id.is_not(None))).scalar()
     return {
         "as_of": now,
         "counters": {
+            "unassigned_at_risk": sum(1 for r in q if r["assignee_id"] is None
+                                      and r["risk"] in ("overdue", "due_24h", "unknown")),
             "overdue": sum(1 for r in q if r["risk"] == "overdue"),
             "due_within_24h": sum(1 for r in q if r["risk"] == "due_24h"),
             "unknown_or_unverified_dates": sum(1 for r in q if r["risk"] == "unknown"),
@@ -170,7 +215,13 @@ def overview(db: Session, now: datetime | None = None) -> dict:
             "exact_source_repeats": batches[2], "quarantined": batches[3],
             "accounted_for": batches[1] + batches[2] + batches[3],
             "open_quarantine": db.execute(select(func.count()).select_from(IntakeQuarantine)
-                                          .where(IntakeQuarantine.status == "open")).scalar(),
+                                          .where(IntakeQuarantine.status.in_(("open", "awaiting_reprocess"))))
+                                          .scalar(),
+            "recovered_from_quarantine": recovered,
+            "batches_in_progress": sum(by_batch_status.get(s, (0, 0))[0] for s in ("queued", "processing")),
+            "rows_pending_import": sum(by_batch_status.get(s, (0, 0))[1] for s in ("queued", "processing", "failed")),
+            "batches_failed": by_batch_status.get("failed", (0, 0))[0],
+            "batches_unreconciled": unreconciled,
             "items_by_status": by_status,
             "auto_excluded": 0,
         },

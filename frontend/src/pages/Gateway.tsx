@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { api, type Dict } from "../api";
 import { useAuth } from "../auth";
 import { Badge, Card, Empty, ErrorBox, Notice, SignatureFields, fmtTime, label } from "../components";
-import { useAction, useResource } from "../hooks";
+import { useAction, usePolling, useResource } from "../hooks";
 
 function ExportRow({ e, onDone }: { e: Dict; onDone: () => void }) {
   const { can } = useAuth();
@@ -14,11 +14,12 @@ function ExportRow({ e, onDone }: { e: Dict; onDone: () => void }) {
   const attempts: Dict[] = e.attempts ?? [];
   const last = attempts[attempts.length - 1];
   const stale = e.case_revision !== e.case_current_revision;
+  const scheduled = last?.status === "queued" && last.not_before && new Date(last.not_before).getTime() > Date.now();
   const canSubmit =
     e.status === "released" &&
     !stale &&
     can("import.submit") &&
-    (!last || ["rejected", "error", "cancelled"].includes(last.status));
+    (!last || ["rejected", "error", "cancelled"].includes(last.status) || scheduled);
 
   const showXml = async () => {
     if (xml !== null) return setXml(null);
@@ -59,12 +60,12 @@ function ExportRow({ e, onDone }: { e: Dict; onDone: () => void }) {
             onClick={async () => {
               const r = await act.run(
                 () => api.post(`/api/gateway/exports/${e.id}/submit`),
-                last ? "Retry queued for the simulator." : "Submission queued for the simulator.",
+                scheduled ? "Automatic retry brought forward." : last ? "Retry queued for the simulator." : "Submission queued for the simulator.",
               );
               if (r) onDone();
             }}
           >
-            {last ? "Retry simulated import" : "Submit to simulator"}
+            {scheduled ? "Retry now" : last ? "Retry simulated import" : "Submit to simulator"}
           </button>
         )}
       </div>
@@ -96,23 +97,38 @@ function ExportRow({ e, onDone }: { e: Dict; onDone: () => void }) {
               <th>Attempt</th>
               <th>Status</th>
               <th>Requested</th>
-              <th>Completed</th>
+              <th>Sent / completed</th>
               <th>Simulator response</th>
             </tr>
           </thead>
           <tbody>
             {attempts.map((a) => (
               <tr key={a.id}>
-                <td>#{a.attempt_no}</td>
+                <td>
+                  #{a.attempt_no}
+                  {a.auto_retry && <div className="muted">automatic retry</div>}
+                </td>
                 <td>
                   <Badge value={a.status} />
+                  {a.status === "queued" && a.not_before && (
+                    <div className="muted">not before {fmtTime(a.not_before)}</div>
+                  )}
                 </td>
                 <td>{fmtTime(a.requested_at)}</td>
-                <td>{fmtTime(a.completed_at)}</td>
+                <td>
+                  {a.sent_at ? fmtTime(a.sent_at) : "—"}
+                  <div className="muted">{fmtTime(a.completed_at)}</div>
+                </td>
                 <td>
                   {a.simulator_ack_id && (
                     <div>
                       ACK <code>{a.simulator_ack_id}</code>
+                      {a.simulator_response?.replayed && <span className="muted"> (replayed for same delivery)</span>}
+                    </div>
+                  )}
+                  {a.status === "accepted" && a.payload_sha256 && a.simulator_response?.payload_sha256 === a.payload_sha256 && (
+                    <div className="ok-text" data-testid="payload-verified">
+                      Payload hash confirmed by simulator <code>{a.payload_sha256.slice(0, 12)}…</code>
                     </div>
                   )}
                   {(a.simulator_response?.errors ?? []).map((er: string, i: number) => (
@@ -141,6 +157,10 @@ export default function Gateway() {
     void exports.reload();
     void sim.reload();
   };
+  const inFlight = ((exports.data?.exports ?? []) as Dict[]).some((e) =>
+    (e.attempts ?? []).some((a: Dict) => a.status === "sending" || (a.status === "queued" && !a.not_before)),
+  );
+  usePolling(reload, 3000, inFlight);
   return (
     <div className="page">
       <div className="page-head">

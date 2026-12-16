@@ -1,37 +1,43 @@
 {
- "scope": "Synthetic local ingestion + reconciliation + local-rules extraction/screening/duplicate ranking",
+ "scope": "Synthetic queued upload + background chunked ingestion (250 rows/commit) + reconciliation + local-rules extraction/screening/duplicate ranking",
  "not_measured": "External/approved LLM throughput, latency or cost; concurrency; arrival distribution",
  "rows_generated": 12600,
  "batches": [
   {
    "batch": "B-00001",
+   "status": "completed",
    "rows": 4201,
    "accepted": 4119,
    "exact_repeats": 53,
    "quarantined": 29,
    "reconciled": true,
    "bytes": 1647403,
-   "seconds": 43.65
+   "upload_ack_seconds": 0.14,
+   "seconds": 58.2
   },
   {
    "batch": "B-00002",
+   "status": "completed",
    "rows": 4201,
    "accepted": 4147,
    "exact_repeats": 38,
    "quarantined": 16,
    "reconciled": true,
    "bytes": 1651771,
-   "seconds": 34.59
+   "upload_ack_seconds": 0.11,
+   "seconds": 56.46
   },
   {
    "batch": "B-00003",
+   "status": "completed",
    "rows": 4198,
    "accepted": 4145,
    "exact_repeats": 37,
    "quarantined": 16,
    "reconciled": true,
    "bytes": 1647948,
-   "seconds": 39.19
+   "upload_ack_seconds": 0.15,
+   "seconds": 58.5
   }
  ],
  "totals": {
@@ -45,13 +51,13 @@
   "auto_excluded": 0
  },
  "reconciled": true,
- "ingest_seconds": 117.45,
- "ingest_rows_per_second": 107.3,
+ "ingest_seconds": 173.17,
+ "ingest_rows_per_second": 72.8,
  "extraction_items_processed": 12411,
  "extraction_pending_after": 0,
- "extraction_seconds": 190.92,
- "extraction_items_per_second": 65.0,
+ "extraction_seconds": 162.9,
+ "extraction_items_per_second": 76.2,
  "duplicate_candidates_created": 2003,
  "environment": "Docker Desktop on the developer workstation; single worker loop; numbers are indicative only",
- "run_at": "2026-12-16T14:38:59+00:00"
+ "run_at": "2026-12-16T18:15:54+00:00"
 }

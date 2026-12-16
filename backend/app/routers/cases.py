@@ -1,10 +1,12 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Response
 from pydantic import BaseModel, Field
-from sqlalchemy import or_, select
+from sqlalchemy import Text, cast, or_, select
 from sqlalchemy.orm import Session
 
 from .. import cases
 from ..db import get_db
+from ..paging import Page, count, text_filter
+from .intake import assignee_filter
 from ..gateway import service as gateway
 from ..models import (
     AuditEvent,
@@ -28,15 +30,30 @@ router = APIRouter(prefix="/api/cases", tags=["cases"])
 
 
 @router.get("")
-def list_cases(_: User = Depends(require("read")), db: Session = Depends(get_db)):
+def list_cases(response: Response, q: str | None = None, status: str | None = None, assignee: str | None = None,
+               page: Page = Depends(), user: User = Depends(require("read")), db: Session = Depends(get_db)):
+    stmt = (select(Case, CaseRevision).join(CaseRevision, (CaseRevision.case_id == Case.id)
+                                            & (CaseRevision.revision == Case.current_revision))
+            .order_by(Case.id.desc()))
+    if status:
+        stmt = stmt.where(Case.status.in_(status.split(",")))
+    for cond in (text_filter((Case.case_ref, cast(CaseRevision.data, Text)), q),
+                 assignee_filter(Case.assignee_id, assignee, user)):
+        if cond is not None:
+            stmt = stmt.where(cond)
+    page.headers(response, count(db, stmt))
+    names = {u.id: u.display_name for u in db.execute(select(User)).scalars()}
     out = []
-    for c in db.execute(select(Case).order_by(Case.id.desc())).scalars():
-        rev = cases.current_revision(db, c)
-        clk = db.execute(select(ReportingClock).where(ReportingClock.case_id == c.id,
-                                                      ReportingClock.clock_type == "initial",
-                                                      ReportingClock.superseded_at.is_(None))).scalars().first()
+    for c, rev in db.execute(stmt.offset(page.offset).limit(page.page_size)).all():
+        active = db.execute(select(ReportingClock).where(ReportingClock.case_id == c.id,
+                                                         ReportingClock.superseded_at.is_(None))).scalars().all()
+        clk = next((k for k in active if k.clock_type == "initial"), None)
+        open_due = [k.due_at for k in active if k.completed_at is None and k.due_at is not None]
         out.append(row(c) | {"fields": rev.data["fields"], "sources": len(rev.data["sources"]),
-                             "initial_clock": row(clk) if clk else None})
+                             "initial_clock": row(clk) if clk else None,
+                             "next_due_at": min(open_due) if open_due else None,
+                             "open_clocks": sum(1 for k in active if k.completed_at is None),
+                             "assignee": names.get(c.assignee_id)})
     return out
 
 
@@ -63,8 +80,9 @@ def case_detail(case_id: int, _: User = Depends(require("read")), db: Session = 
     decisions = db.execute(select(FollowupDecision).where(FollowupDecision.case_id == case.id)).scalars().all()
     events = db.execute(select(AuditEvent).where(AuditEvent.entity_type == "case", AuditEvent.entity_id == case.id)
                         .order_by(AuditEvent.id)).scalars().all()
+    owner = db.get(User, case.assignee_id) if case.assignee_id else None
     return {
-        "case": row(case),
+        "case": row(case) | {"assignee": owner.display_name if owner else None},
         "current": row(rev),
         "revisions": [row(r, {"data"}) for r in revisions],
         "sources": [row(i, {"raw_record"}) | {"link_type": links[i.id].link_type, "link_reason": links[i.id].reason,
