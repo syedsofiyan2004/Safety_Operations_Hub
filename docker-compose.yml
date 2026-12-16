@@ -1,0 +1,108 @@
+name: safety-ops-hub
+
+x-backend-env: &backend-env
+  SOH_DATABASE_URL: postgresql+pg8000://soh_app:${SOH_APP_DB_PASSWORD:?run scripts/init_env.py}@db:5432/soh
+  SOH_EXTRACTION_MODE: ${SOH_EXTRACTION_MODE:-fixture}
+  SOH_LLM_MODEL: ${SOH_LLM_MODEL:-}
+  SOH_LLM_PROVIDER_VERIFIED_FOR_CLIENT: "false"
+  SOH_SIMULATOR_URL: http://simulator:8100
+  OTEL_SDK_DISABLED: "true"
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: soh_owner
+      POSTGRES_PASSWORD: ${SOH_OWNER_DB_PASSWORD:?run scripts/init_env.py}
+      POSTGRES_DB: soh
+      SOH_APP_DB_PASSWORD: ${SOH_APP_DB_PASSWORD:?run scripts/init_env.py}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./infra/db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U soh_owner -d soh"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    networks: [core]
+
+  migrate:
+    build: { context: ./backend, target: runtime }
+    image: safety-ops-hub-backend:local
+    command: ["python", "-m", "app.cli", "bootstrap"]
+    environment:
+      <<: *backend-env
+      SOH_OWNER_DATABASE_URL: postgresql+pg8000://soh_owner:${SOH_OWNER_DB_PASSWORD}@db:5432/soh
+      SOH_DEMO_CREDENTIALS_PATH: /local/demo-credentials.txt
+    volumes:
+      - ./.local:/local
+    depends_on:
+      db: { condition: service_healthy }
+    networks: [core]
+
+  backend:
+    image: safety-ops-hub-backend:local
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--no-server-header"]
+    environment: *backend-env
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    networks: [core]
+
+  worker:
+    image: safety-ops-hub-backend:local
+    command: ["python", "-m", "app.worker"]
+    environment:
+      <<: *backend-env
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    networks: [core, egress]
+
+  simulator:
+    image: safety-ops-hub-backend:local
+    command: ["uvicorn", "simulator.main:app", "--host", "0.0.0.0", "--port", "8100", "--no-server-header"]
+    environment:
+      SIM_DATA_DIR: /data
+    volumes:
+      - simdata:/data
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    networks: [core]
+
+  frontend:
+    build: { context: ./frontend }
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on: [backend]
+    networks: [core, edge]
+
+  tests:
+    profiles: ["test"]
+    build: { context: ./backend, target: test }
+    command: ["pytest"]
+    environment:
+      SOH_DATABASE_URL: postgresql+pg8000://soh_app:${SOH_APP_DB_PASSWORD}@db:5432/soh_test
+      SOH_OWNER_DATABASE_URL: postgresql+pg8000://soh_owner:${SOH_OWNER_DB_PASSWORD}@db:5432/soh_test
+      SOH_EXTRACTION_MODE: fixture
+      SOH_FIXTURES_DIR: /fixtures
+      OTEL_SDK_DISABLED: "true"
+    volumes:
+      - ./data:/fixtures:ro
+      - ./backend/app:/app/app:ro
+      - ./backend/tests:/app/tests:ro
+      - ./backend/simulator:/app/simulator:ro
+      - ./backend/alembic:/app/alembic:ro
+      - ./backend/pytest.ini:/app/pytest.ini:ro
+    depends_on:
+      db: { condition: service_healthy }
+    networks: [core]
+
+networks:
+  core:
+    internal: true
+  egress: {}
+  edge: {}
+
+volumes:
+  pgdata:
+  simdata:

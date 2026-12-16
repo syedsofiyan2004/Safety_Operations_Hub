@@ -1,0 +1,10 @@
+{
+  "vendor": "Synthetic listening vendor",
+  "delivery_id": "SYN-DELIVERY-0042",
+  "posts": [
+    {"post_id": "SOC-A-301", "delivered_to_company_at": "2026-12-15T07:00:00+01:00", "routed_to_safety_at": "2026-12-16T09:00:00+01:00", "lang": "fr", "text": "R-SYN-301 écrit que P-SYN-301 a des vertiges depuis Biologic-Y.", "synthetic": true},
+    {"post_id": "SOC-A-302", "delivered_to_company_at": "2026-12-15T07:05:00+01:00", "routed_to_safety_at": "2026-12-16T09:00:00+01:00", "lang": "en", "text": "Someone said they felt unwell after their injection, no product named.", "synthetic": true},
+    {"post_id": "SOC-A-303", "delivered_to_company_at": "2026-12-15T07:10:00+01:00", "routed_to_safety_at": "2026-12-16T09:00:00+01:00", "lang": "de", "text": "Kontakt: test.person@example.org meldet Ausschlag nach Biologic-X.", "synthetic": true},
+    "not-an-object"
+  ]
+}

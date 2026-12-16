@@ -1,0 +1,23 @@
+=== CALL CALL-A-401 ===
+Call-Started: 2026-12-15T16:20:00+01:00
+Routed-To-Safety: 2026-12-16T08:30:00+01:00
+Language: de
+Synthetic: true
+
+Agent: Guten Tag. Anrufer R-SYN-401 meldet, dass Patient P-SYN-401 nach Biologic-X Kopfschmerzen hatte.
+Caller: Ja, seit gestern.
+
+=== CALL CALL-A-402 ===
+Call-Started: 2026-12-15T17:05:00+01:00
+Routed-To-Safety: 2026-12-15T17:30:00+01:00
+Language: en
+Synthetic: true
+
+Agent: Caller R-SYN-402 asks about pharmacy opening hours. No adverse event reported.
+
+=== CALL CALL-A-403 ===
+Call-Started: 2026-12-16T09:00:00+01:00
+Language: fr
+Synthetic: false
+
+Agent: Enregistrement sans marquage synthétique.

@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  SOH-ICSR-DEMO-1.0 - limited demonstrator contract for the local SafetyOne import simulator.
+  This is NOT the ICH E2B(R3) schema and conformance to it says nothing about E2B(R3) validity.
+  Field mapping to E2B(R3) data elements must be done against the official ICH package and the
+  SafetyOne vendor import specification, neither of which was supplied for the pilot.
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="urn:soh:icsr-demo:1.0"
+           xmlns="urn:soh:icsr-demo:1.0"
+           elementFormDefault="qualified">
+
+  <xs:simpleType name="Token64">
+    <xs:restriction base="xs:string"><xs:minLength value="1"/><xs:maxLength value="64"/></xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="Text">
+    <xs:restriction base="xs:string"><xs:minLength value="1"/><xs:maxLength value="4000"/></xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="Sha256">
+    <xs:restriction base="xs:string"><xs:pattern value="[0-9a-f]{64}"/></xs:restriction>
+  </xs:simpleType>
+
+  <xs:element name="icsrMessage">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="header">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="messageId" type="Token64"/>
+              <xs:element name="contract" type="xs:string" fixed="SOH-ICSR-DEMO-1.0"/>
+              <xs:element name="createdAt" type="xs:dateTime"/>
+              <xs:element name="syntheticData" type="xs:boolean" fixed="true"/>
+              <xs:element name="notice" type="Text"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="case">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="caseRef" type="Token64"/>
+              <xs:element name="revision" type="xs:positiveInteger"/>
+              <xs:element name="revisionHash" type="Sha256"/>
+              <xs:element name="dayZero" minOccurs="0">
+                <xs:complexType>
+                  <xs:simpleContent>
+                    <xs:extension base="xs:date">
+                      <xs:attribute name="basisItem" type="Token64" use="required"/>
+                      <xs:attribute name="ruleVersion" type="Token64" use="required"/>
+                    </xs:extension>
+                  </xs:simpleContent>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="patient">
+                <xs:complexType><xs:sequence><xs:element name="token" type="Token64"/></xs:sequence></xs:complexType>
+              </xs:element>
+              <xs:element name="reporter">
+                <xs:complexType><xs:sequence><xs:element name="token" type="Token64"/></xs:sequence></xs:complexType>
+              </xs:element>
+              <xs:element name="suspectProduct">
+                <xs:complexType><xs:sequence><xs:element name="nameAsReported" type="Token64"/></xs:sequence></xs:complexType>
+              </xs:element>
+              <xs:element name="reaction" maxOccurs="10">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="reportedTerm" type="Token64"/>
+                    <xs:element name="eventDateAsReported" type="Token64" minOccurs="0"/>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="medicalAssessment">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="seriousness">
+                      <xs:simpleType><xs:restriction base="xs:string">
+                        <xs:enumeration value="serious"/><xs:enumeration value="non_serious"/>
+                      </xs:restriction></xs:simpleType>
+                    </xs:element>
+                    <xs:element name="seriousnessCriterion" type="Token64" minOccurs="0" maxOccurs="6"/>
+                    <xs:element name="expectedness">
+                      <xs:simpleType><xs:restriction base="xs:string">
+                        <xs:enumeration value="expected"/><xs:enumeration value="unexpected"/>
+                      </xs:restriction></xs:simpleType>
+                    </xs:element>
+                    <xs:element name="causality">
+                      <xs:simpleType><xs:restriction base="xs:string">
+                        <xs:enumeration value="related"/><xs:enumeration value="not_related"/><xs:enumeration value="unassessable"/>
+                      </xs:restriction></xs:simpleType>
+                    </xs:element>
+                    <xs:element name="assessorName" type="Token64"/>
+                    <xs:element name="signatureId" type="xs:positiveInteger"/>
+                    <xs:element name="signedAt" type="xs:dateTime"/>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="source" maxOccurs="50">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="sourceId" type="Token64"/>
+                    <xs:element name="channel" type="Token64"/>
+                    <xs:element name="language" type="Token64"/>
+                    <xs:element name="linkType" type="Token64"/>
+                    <xs:element name="companyReceivedAt" type="xs:dateTime" minOccurs="0"/>
+                    <xs:element name="companyReceivedDate" type="xs:date" minOccurs="0"/>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

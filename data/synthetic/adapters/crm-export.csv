@@ -1,0 +1,6 @@
+crm_record_id,created_at,forwarded_to_safety_at,language,request_text,synthetic
+CRM-A-101,2026-12-14T09:15:00+01:00,2026-12-15T10:00:00+01:00,de,"Anfrage von R-SYN-101: Patientin P-SYN-101 berichtet über Übelkeit nach Biologic-Y.",true
+CRM-A-102,2026-12-14T11:40:00+01:00,2026-12-14T12:05:00+01:00,fr,"Demande de R-SYN-102 concernant la conservation de Biologic-X. Aucun effet indésirable signalé.",true
+CRM-A-103,2026-12-15T08:00:00,2026-12-15T09:30:00+01:00,it,"Il segnalatore R-SYN-103 riferisce che il paziente P-SYN-103 ha avuto cefalea dopo Biologic-Z.",true
+CRM-A-104,,2026-12-16T08:10:00+01:00,es,,true
+CRM-A-105,2026-12-15T13:00:00+01:00,2026-12-15T13:20:00+01:00,en,"Real-looking record without the synthetic flag.",false

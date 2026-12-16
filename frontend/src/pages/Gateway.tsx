@@ -1,0 +1,229 @@
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { api, type Dict } from "../api";
+import { useAuth } from "../auth";
+import { Badge, Card, Empty, ErrorBox, Notice, SignatureFields, fmtTime, label } from "../components";
+import { useAction, useResource } from "../hooks";
+
+function ExportRow({ e, onDone }: { e: Dict; onDone: () => void }) {
+  const { can } = useAuth();
+  const [password, setPassword] = useState("");
+  const [xml, setXml] = useState<string | null>(null);
+  const [releasing, setReleasing] = useState(false);
+  const act = useAction();
+  const attempts: Dict[] = e.attempts ?? [];
+  const last = attempts[attempts.length - 1];
+  const stale = e.case_revision !== e.case_current_revision;
+  const canSubmit =
+    e.status === "released" && can("import.submit") && (!last || ["rejected", "error"].includes(last.status));
+
+  const showXml = async () => {
+    if (xml !== null) return setXml(null);
+    const r = await fetch(`/api/gateway/exports/${e.id}/xml`, { credentials: "same-origin" });
+    setXml(r.ok ? await r.text() : `Unable to load XML (${r.status})`);
+  };
+
+  return (
+    <div className="export" data-testid={`export-${e.export_ref}`}>
+      <div className="export-head">
+        <strong>{e.export_ref}</strong> <Badge value={e.status} /> <Badge value={e.validation_status} />
+        <span className="small muted">
+          case <Link to={`/cases/${e.case_id}`}>{e.case_ref}</Link> rev {e.case_revision} · sha256{" "}
+          <code>{e.sha256.slice(0, 12)}…</code> · {fmtTime(e.created_at)}
+        </span>
+        {stale && <Badge value="case changed since export" tone="warn" />}
+      </div>
+      {(e.validation_errors ?? []).length > 0 && (
+        <ul className="notes danger-text">
+          {e.validation_errors.map((v: string, i: number) => (
+            <li key={i}>{v}</li>
+          ))}
+        </ul>
+      )}
+      <div className="toolbar">
+        <button className="btn-ghost" onClick={() => void showXml()}>
+          {xml === null ? "View XML" : "Hide XML"}
+        </button>
+        {e.status === "validated" && can("export.release") && !stale && (
+          <button className="btn-ghost" onClick={() => setReleasing(!releasing)}>
+            {releasing ? "Cancel release" : "Release…"}
+          </button>
+        )}
+        {canSubmit && (
+          <button
+            disabled={act.busy}
+            data-testid="submit-import"
+            onClick={async () => {
+              const r = await act.run(
+                () => api.post(`/api/gateway/exports/${e.id}/submit`),
+                last ? "Retry queued for the simulator." : "Submission queued for the simulator.",
+              );
+              if (r) onDone();
+            }}
+          >
+            {last ? "Retry simulated import" : "Submit to simulator"}
+          </button>
+        )}
+      </div>
+      {releasing && (
+        <form
+          className="stack"
+          onSubmit={async (ev) => {
+            ev.preventDefault();
+            const r = await act.run(() => api.post(`/api/gateway/exports/${e.id}/release`, { password }));
+            setPassword("");
+            if (r) {
+              setReleasing(false);
+              onDone();
+            }
+          }}
+        >
+          <SignatureFields meaning="export_release" password={password} setPassword={setPassword} />
+          <button type="submit" disabled={act.busy}>
+            Sign release
+          </button>
+        </form>
+      )}
+      <ErrorBox error={act.error} />
+      <Notice message={act.message} />
+      {attempts.length > 0 && (
+        <table className="compact small">
+          <thead>
+            <tr>
+              <th>Attempt</th>
+              <th>Status</th>
+              <th>Requested</th>
+              <th>Completed</th>
+              <th>Simulator response</th>
+            </tr>
+          </thead>
+          <tbody>
+            {attempts.map((a) => (
+              <tr key={a.id}>
+                <td>#{a.attempt_no}</td>
+                <td>
+                  <Badge value={a.status} />
+                </td>
+                <td>{fmtTime(a.requested_at)}</td>
+                <td>{fmtTime(a.completed_at)}</td>
+                <td>
+                  {a.simulator_ack_id && (
+                    <div>
+                      ACK <code>{a.simulator_ack_id}</code>
+                    </div>
+                  )}
+                  {(a.simulator_response?.errors ?? []).map((er: string, i: number) => (
+                    <div key={i} className="danger-text">
+                      {er}
+                    </div>
+                  ))}
+                  {a.simulator_response?.error && <div className="danger-text">{a.simulator_response.error}</div>}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+      {xml !== null && <pre className="raw xml">{xml}</pre>}
+    </div>
+  );
+}
+
+export default function Gateway() {
+  const { can } = useAuth();
+  const exports = useResource<Dict>("/api/gateway/exports");
+  const sim = useResource<Dict>("/api/gateway/simulator");
+  const ctl = useAction();
+  const reload = () => {
+    void exports.reload();
+    void sim.reload();
+  };
+  return (
+    <div className="page">
+      <div className="page-head">
+        <h1>SafetyOne gateway (simulator)</h1>
+        <button className="btn-ghost" onClick={reload}>
+          Refresh
+        </button>
+      </div>
+      <div className="alert alert-muted">
+        Contract <strong>{exports.data?.contract ?? "SOH-ICSR-DEMO-1.0"}</strong> is a local demonstrator schema. ICH
+        E2B(R3) validation: <strong>{label(exports.data?.e2b_r3_validation ?? "not_performed")}</strong>. The target is a
+        local SafetyOne import simulator — not a live safety database and not a regulatory submission.
+      </div>
+      <ErrorBox error={exports.error} />
+      <Card title="Exports">
+        {(exports.data?.exports ?? []).length === 0 ? (
+          <Empty>No exports yet. Generate one from an assessed case.</Empty>
+        ) : (
+          (exports.data?.exports as Dict[]).map((e) => <ExportRow key={e.id} e={e} onDone={reload} />)
+        )}
+      </Card>
+      <Card
+        title="Simulator status"
+        actions={
+          can("simulator.control") &&
+          sim.data?.reachable && (
+            <div className="segmented" data-testid="sim-control">
+              {["normal", "reject_next", "error_next"].map((m) => (
+                <button
+                  key={m}
+                  className={sim.data?.control?.mode === m ? "active" : ""}
+                  disabled={ctl.busy}
+                  onClick={async () => {
+                    const r = await ctl.run(() => api.put("/api/gateway/simulator/control", { mode: m }));
+                    if (r) void sim.reload();
+                  }}
+                >
+                  {label(m)}
+                </button>
+              ))}
+            </div>
+          )
+        }
+      >
+        <ErrorBox error={ctl.error} />
+        {!sim.data ? (
+          <Empty>Loading…</Empty>
+        ) : !sim.data.reachable ? (
+          <div className="alert alert-error">Simulator unreachable.</div>
+        ) : (
+          <>
+            <p className="small">
+              Fault injection mode: <Badge value={sim.data.control?.mode} tone="neutral" /> (testing aid; affects the next
+              import only)
+            </p>
+            {(sim.data.imports ?? []).length === 0 ? (
+              <Empty>No imports received.</Empty>
+            ) : (
+              <table className="compact small">
+                <thead>
+                  <tr>
+                    <th>Received</th>
+                    <th>Message</th>
+                    <th>Status</th>
+                    <th>ACK</th>
+                    <th>Errors</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {(sim.data.imports as Dict[]).map((i) => (
+                    <tr key={i.id}>
+                      <td>{fmtTime(i.received_at)}</td>
+                      <td>{i.message_id}</td>
+                      <td>
+                        <Badge value={i.status} />
+                      </td>
+                      <td>{i.ack_id ?? "—"}</td>
+                      <td>{(i.errors ?? []).join("; ")}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </>
+        )}
+      </Card>
+    </div>
+  );
+}

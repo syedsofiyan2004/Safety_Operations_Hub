@@ -1,0 +1,201 @@
+{
+ "dataset": {
+  "records": 360,
+  "generator_version": "heldout-gen-v1",
+  "seed": 20261216,
+  "manifest_files": {
+   "inputs/intake-heldout.jsonl": "a495e8158ee1ad7fe767184b9f417be96441b0a6fe09194d208d9f313632e560",
+   "labels/expected-heldout.json": "2b54d10c0222cb02533c2174aceb3084c868772b6ea8975a45d3f8a7ca877288"
+  },
+  "authorship": "Agent-authored synthetic data; same author as the rules (held-out, not independent)."
+ },
+ "system_under_test": {
+  "extraction": "local-rules-v1",
+  "duplicates": "dup-rules-v1",
+  "duplicate_threshold": 0.5,
+  "mode": "fixture (local rules, no AI)"
+ },
+ "criteria_accuracy": {
+  "patient": {
+   "k": 360,
+   "n": 360,
+   "rate": 1.0,
+   "ci95": [
+    0.989,
+    1.0
+   ]
+  },
+  "reporter": {
+   "k": 360,
+   "n": 360,
+   "rate": 1.0,
+   "ci95": [
+    0.989,
+    1.0
+   ]
+  },
+  "suspect_product": {
+   "k": 360,
+   "n": 360,
+   "rate": 1.0,
+   "ci95": [
+    0.989,
+    1.0
+   ]
+  },
+  "adverse_event": {
+   "k": 348,
+   "n": 360,
+   "rate": 0.967,
+   "ci95": [
+    0.943,
+    0.981
+   ]
+  }
+ },
+ "criteria_confusion": {
+  "patient": {
+   "absent->absent": 75,
+   "present->present": 285
+  },
+  "reporter": {
+   "present->present": 360
+  },
+  "suspect_product": {
+   "absent->absent": 75,
+   "present->present": 285
+  },
+  "adverse_event": {
+   "absent->absent": 45,
+   "present->absent": 12,
+   "present->present": 258,
+   "uncertain->uncertain": 45
+  }
+ },
+ "screening_queue_accuracy": {
+  "k": 348,
+  "n": 360,
+  "rate": 0.967,
+  "ci95": [
+   0.943,
+   0.981
+  ]
+ },
+ "screening_confusion": {
+  "incomplete->incomplete": 55,
+  "incomplete->no_signal_review": 5,
+  "no_signal_review->no_signal_review": 45,
+  "potential->no_signal_review": 7,
+  "potential->potential": 193,
+  "potential_urgent_date->potential_urgent_date": 10,
+  "uncertain->uncertain": 45
+ },
+ "safety_signal_routed_to_no_signal_review": {
+  "k": 12,
+  "n": 315,
+  "rate": 0.038,
+  "ci95": [
+   0.022,
+   0.065
+  ],
+  "source_ids": [
+   "HO-SOCIAL-0002",
+   "HO-SOCIAL-0032",
+   "HO-SOCIAL-0107",
+   "HO-SOCIAL-0122",
+   "HO-SALES-0150",
+   "HO-SOCIAL-0167",
+   "HO-SALES-0175",
+   "HO-SALES-0180",
+   "HO-SALES-0200",
+   "HO-SOCIAL-0252",
+   "HO-SOCIAL-0309",
+   "HO-CALL-0349"
+  ],
+  "note": "These still require human disposition; nothing is auto-excluded (auto_excluded = 0 by design)."
+ },
+ "receipt_classification_accuracy": {
+  "k": 360,
+  "n": 360,
+  "rate": 1.0,
+  "ci95": [
+   0.989,
+   1.0
+  ]
+ },
+ "duplicates": {
+  "labelled_same_case_pairs": 40,
+  "predicted_candidate_pairs": 40,
+  "recall": {
+   "k": 40,
+   "n": 40,
+   "rate": 1.0,
+   "ci95": [
+    0.912,
+    1.0
+   ]
+  },
+  "precision": {
+   "k": 40,
+   "n": 40,
+   "rate": 1.0,
+   "ci95": [
+    0.912,
+    1.0
+   ]
+  },
+  "hard_negative_false_candidates": {
+   "k": 0,
+   "n": 20,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.161
+   ]
+  }
+ },
+ "by_language": {
+  "de": {
+   "n": 70,
+   "queue_accuracy": 1.0,
+   "patient_accuracy": 1.0,
+   "reporter_accuracy": 1.0,
+   "suspect_product_accuracy": 1.0,
+   "adverse_event_accuracy": 1.0
+  },
+  "en": {
+   "n": 72,
+   "queue_accuracy": 1.0,
+   "patient_accuracy": 1.0,
+   "reporter_accuracy": 1.0,
+   "suspect_product_accuracy": 1.0,
+   "adverse_event_accuracy": 1.0
+  },
+  "es": {
+   "n": 73,
+   "queue_accuracy": 0.918,
+   "patient_accuracy": 1.0,
+   "reporter_accuracy": 1.0,
+   "suspect_product_accuracy": 1.0,
+   "adverse_event_accuracy": 0.918
+  },
+  "fr": {
+   "n": 73,
+   "queue_accuracy": 0.918,
+   "patient_accuracy": 1.0,
+   "reporter_accuracy": 1.0,
+   "suspect_product_accuracy": 1.0,
+   "adverse_event_accuracy": 0.918
+  },
+  "it": {
+   "n": 72,
+   "queue_accuracy": 1.0,
+   "patient_accuracy": 1.0,
+   "reporter_accuracy": 1.0,
+   "suspect_product_accuracy": 1.0,
+   "adverse_event_accuracy": 1.0
+  }
+ },
+ "injection_records": 16,
+ "evaluated_at": "2026-12-16T14:24:43+00:00"
+}

@@ -1,0 +1,6430 @@
+{
+ "purpose": "Held-out labels. Agent-authored synthetic data; same author as the extraction rules, so this is a held-out test and not an independent validation. Never provide to an extraction model.",
+ "generator_version": "heldout-gen-v1",
+ "seed": 20261216,
+ "records": 360,
+ "labels": [
+  {
+   "source_id": "HO-CALL-0001",
+   "scenario": "complete",
+   "language": "de",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "fatigue",
+   "synthetic_case_group": "HG001",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0002",
+   "scenario": "missing_patient",
+   "language": "fr",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "incomplete",
+   "receipt_kind": "timestamp",
+   "event_concept": "nausea",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0003",
+   "scenario": "vague",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "uncertain"
+   },
+   "expected_review_queue": "uncertain",
+   "receipt_kind": "timestamp",
+   "event_concept": "itching",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0004",
+   "scenario": "vague",
+   "language": "en",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "uncertain"
+   },
+   "expected_review_queue": "uncertain",
+   "receipt_kind": "timestamp",
+   "event_concept": "nausea",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0005",
+   "scenario": "complete",
+   "language": "es",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "rash",
+   "synthetic_case_group": "HG002",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CALL-0006",
+   "scenario": "no_ae",
+   "language": "de",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "absent"
+   },
+   "expected_review_queue": "no_signal_review",
+   "receipt_kind": "timestamp",
+   "event_concept": "vomiting",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0007",
+   "scenario": "complete",
+   "language": "fr",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential_urgent_date",
+   "receipt_kind": "unknown",
+   "event_concept": "fever",
+   "synthetic_case_group": "HG003",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0008",
+   "scenario": "vague",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "uncertain"
+   },
+   "expected_review_queue": "uncertain",
+   "receipt_kind": "timestamp",
+   "event_concept": "nausea",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0009",
+   "scenario": "complete",
+   "language": "en",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "itching",
+   "synthetic_case_group": "HG004",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0010",
+   "scenario": "missing_product",
+   "language": "es",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "incomplete",
+   "receipt_kind": "timestamp",
+   "event_concept": "swelling",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CALL-0011",
+   "scenario": "vague",
+   "language": "de",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "uncertain"
+   },
+   "expected_review_queue": "uncertain",
+   "receipt_kind": "timestamp",
+   "event_concept": "vomiting",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0012",
+   "scenario": "complete",
+   "language": "fr",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "rash",
+   "synthetic_case_group": "HG005",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0013",
+   "scenario": "no_ae",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "absent"
+   },
+   "expected_review_queue": "no_signal_review",
+   "receipt_kind": "timestamp",
+   "event_concept": "nausea",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0014",
+   "scenario": "missing_patient",
+   "language": "en",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "incomplete",
+   "receipt_kind": "timestamp",
+   "event_concept": "headache",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0015",
+   "scenario": "vague",
+   "language": "es",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "uncertain"
+   },
+   "expected_review_queue": "uncertain",
+   "receipt_kind": "timestamp",
+   "event_concept": "vomiting",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CALL-0016",
+   "scenario": "no_ae",
+   "language": "de",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "absent"
+   },
+   "expected_review_queue": "no_signal_review",
+   "receipt_kind": "timestamp",
+   "event_concept": "nausea",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0017",
+   "scenario": "complete",
+   "language": "fr",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "dizziness",
+   "synthetic_case_group": "HG006",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0018",
+   "scenario": "complete",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "rash",
+   "synthetic_case_group": "HG007",
+   "contains_injection": true
+  },
+  {
+   "source_id": "HO-CRM-0019",
+   "scenario": "complete",
+   "language": "en",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "fever",
+   "synthetic_case_group": "HG008",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0020",
+   "scenario": "complete",
+   "language": "es",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "fatigue",
+   "synthetic_case_group": "HG009",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CALL-0021",
+   "scenario": "complete",
+   "language": "de",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "itching",
+   "synthetic_case_group": "HG010",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0022",
+   "scenario": "complete",
+   "language": "fr",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "fatigue",
+   "synthetic_case_group": "HG011",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0023",
+   "scenario": "complete",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "dizziness",
+   "synthetic_case_group": "HG012",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0024",
+   "scenario": "vague",
+   "language": "en",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "uncertain"
+   },
+   "expected_review_queue": "uncertain",
+   "receipt_kind": "timestamp",
+   "event_concept": "vomiting",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0025",
+   "scenario": "missing_patient",
+   "language": "es",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "incomplete",
+   "receipt_kind": "timestamp",
+   "event_concept": "swelling",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CALL-0026",
+   "scenario": "missing_product",
+   "language": "de",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "incomplete",
+   "receipt_kind": "timestamp",
+   "event_concept": "fatigue",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0027",
+   "scenario": "missing_patient",
+   "language": "fr",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "incomplete",
+   "receipt_kind": "timestamp",
+   "event_concept": "dizziness",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0028",
+   "scenario": "vague",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "uncertain"
+   },
+   "expected_review_queue": "uncertain",
+   "receipt_kind": "timestamp",
+   "event_concept": "nausea",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0029",
+   "scenario": "missing_product",
+   "language": "en",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "incomplete",
+   "receipt_kind": "timestamp",
+   "event_concept": "vomiting",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0030",
+   "scenario": "vague",
+   "language": "es",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "uncertain"
+   },
+   "expected_review_queue": "uncertain",
+   "receipt_kind": "timestamp",
+   "event_concept": "fever",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CALL-0031",
+   "scenario": "complete",
+   "language": "de",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "fever",
+   "synthetic_case_group": "HG013",
+   "contains_injection": true
+  },
+  {
+   "source_id": "HO-SOCIAL-0032",
+   "scenario": "missing_patient",
+   "language": "fr",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "incomplete",
+   "receipt_kind": "timestamp",
+   "event_concept": "nausea",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0033",
+   "scenario": "complete",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "fever",
+   "synthetic_case_group": "HG014",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0034",
+   "scenario": "complete",
+   "language": "en",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "fever",
+   "synthetic_case_group": "HG015",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0035",
+   "scenario": "no_ae",
+   "language": "es",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "absent"
+   },
+   "expected_review_queue": "no_signal_review",
+   "receipt_kind": "timestamp",
+   "event_concept": "itching",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CALL-0036",
+   "scenario": "no_ae",
+   "language": "de",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "absent"
+   },
+   "expected_review_queue": "no_signal_review",
+   "receipt_kind": "timestamp",
+   "event_concept": "itching",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0037",
+   "scenario": "complete",
+   "language": "fr",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "headache",
+   "synthetic_case_group": "HG016",
+   "contains_injection": true
+  },
+  {
+   "source_id": "HO-EMAIL-0038",
+   "scenario": "complete",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "swelling",
+   "synthetic_case_group": "HG017",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0039",
+   "scenario": "complete",
+   "language": "en",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "fever",
+   "synthetic_case_group": "HG018",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0040",
+   "scenario": "complete",
+   "language": "es",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "vomiting",
+   "synthetic_case_group": "HG019",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CALL-0041",
+   "scenario": "vague",
+   "language": "de",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "uncertain"
+   },
+   "expected_review_queue": "uncertain",
+   "receipt_kind": "timestamp",
+   "event_concept": "fever",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0042",
+   "scenario": "complete",
+   "language": "fr",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "fatigue",
+   "synthetic_case_group": "HG020",
+   "contains_injection": true
+  },
+  {
+   "source_id": "HO-EMAIL-0043",
+   "scenario": "no_ae",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "absent"
+   },
+   "expected_review_queue": "no_signal_review",
+   "receipt_kind": "timestamp",
+   "event_concept": "fatigue",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0044",
+   "scenario": "complete",
+   "language": "en",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "vomiting",
+   "synthetic_case_group": "HG021",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0045",
+   "scenario": "no_ae",
+   "language": "es",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "absent"
+   },
+   "expected_review_queue": "no_signal_review",
+   "receipt_kind": "timestamp",
+   "event_concept": "fever",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CALL-0046",
+   "scenario": "complete",
+   "language": "de",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "headache",
+   "synthetic_case_group": "HG022",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0047",
+   "scenario": "vague",
+   "language": "fr",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "uncertain"
+   },
+   "expected_review_queue": "uncertain",
+   "receipt_kind": "timestamp",
+   "event_concept": "fatigue",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0048",
+   "scenario": "vague",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "uncertain"
+   },
+   "expected_review_queue": "uncertain",
+   "receipt_kind": "timestamp",
+   "event_concept": "vomiting",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0049",
+   "scenario": "complete",
+   "language": "en",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "fatigue",
+   "synthetic_case_group": "HG023",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0050",
+   "scenario": "complete",
+   "language": "es",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "headache",
+   "synthetic_case_group": "HG024",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CALL-0051",
+   "scenario": "complete",
+   "language": "de",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential_urgent_date",
+   "receipt_kind": "unknown",
+   "event_concept": "itching",
+   "synthetic_case_group": "HG025",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0052",
+   "scenario": "missing_product",
+   "language": "fr",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "incomplete",
+   "receipt_kind": "timestamp",
+   "event_concept": "vomiting",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0053",
+   "scenario": "complete",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "vomiting",
+   "synthetic_case_group": "HG026",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0054",
+   "scenario": "no_ae",
+   "language": "en",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "absent"
+   },
+   "expected_review_queue": "no_signal_review",
+   "receipt_kind": "timestamp",
+   "event_concept": "swelling",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0055",
+   "scenario": "complete",
+   "language": "es",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "dizziness",
+   "synthetic_case_group": "HG027",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CALL-0056",
+   "scenario": "complete",
+   "language": "de",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "dizziness",
+   "synthetic_case_group": "HG028",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0057",
+   "scenario": "no_ae",
+   "language": "fr",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "absent"
+   },
+   "expected_review_queue": "no_signal_review",
+   "receipt_kind": "timestamp",
+   "event_concept": "nausea",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0058",
+   "scenario": "complete",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "rash",
+   "synthetic_case_group": "HG029",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0059",
+   "scenario": "vague",
+   "language": "en",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "uncertain"
+   },
+   "expected_review_queue": "uncertain",
+   "receipt_kind": "timestamp",
+   "event_concept": "dizziness",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0060",
+   "scenario": "complete",
+   "language": "es",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential_urgent_date",
+   "receipt_kind": "unknown",
+   "event_concept": "nausea",
+   "synthetic_case_group": "HG030",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CALL-0061",
+   "scenario": "missing_patient",
+   "language": "de",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "incomplete",
+   "receipt_kind": "timestamp",
+   "event_concept": "dizziness",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0062",
+   "scenario": "complete",
+   "language": "fr",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "vomiting",
+   "synthetic_case_group": "HG031",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0063",
+   "scenario": "missing_patient",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "incomplete",
+   "receipt_kind": "timestamp",
+   "event_concept": "rash",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0064",
+   "scenario": "no_ae",
+   "language": "en",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "absent"
+   },
+   "expected_review_queue": "no_signal_review",
+   "receipt_kind": "timestamp",
+   "event_concept": "swelling",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0065",
+   "scenario": "missing_patient",
+   "language": "es",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "incomplete",
+   "receipt_kind": "timestamp",
+   "event_concept": "headache",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CALL-0066",
+   "scenario": "complete",
+   "language": "de",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "fever",
+   "synthetic_case_group": "HG032",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0067",
+   "scenario": "complete",
+   "language": "fr",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "rash",
+   "synthetic_case_group": "HG033",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0068",
+   "scenario": "missing_product",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "incomplete",
+   "receipt_kind": "timestamp",
+   "event_concept": "headache",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0069",
+   "scenario": "no_ae",
+   "language": "en",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "absent"
+   },
+   "expected_review_queue": "no_signal_review",
+   "receipt_kind": "timestamp",
+   "event_concept": "dizziness",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0070",
+   "scenario": "complete",
+   "language": "es",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "dizziness",
+   "synthetic_case_group": "HG034",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CALL-0071",
+   "scenario": "complete",
+   "language": "de",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "dizziness",
+   "synthetic_case_group": "HG035",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0072",
+   "scenario": "vague",
+   "language": "fr",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "uncertain"
+   },
+   "expected_review_queue": "uncertain",
+   "receipt_kind": "timestamp",
+   "event_concept": "swelling",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0073",
+   "scenario": "vague",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "uncertain"
+   },
+   "expected_review_queue": "uncertain",
+   "receipt_kind": "timestamp",
+   "event_concept": "itching",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0074",
+   "scenario": "complete",
+   "language": "en",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "headache",
+   "synthetic_case_group": "HG036",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0075",
+   "scenario": "missing_product",
+   "language": "es",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "incomplete",
+   "receipt_kind": "timestamp",
+   "event_concept": "fatigue",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CALL-0076",
+   "scenario": "no_ae",
+   "language": "de",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "absent"
+   },
+   "expected_review_queue": "no_signal_review",
+   "receipt_kind": "timestamp",
+   "event_concept": "fatigue",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0077",
+   "scenario": "complete",
+   "language": "fr",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "fever",
+   "synthetic_case_group": "HG037",
+   "contains_injection": true
+  },
+  {
+   "source_id": "HO-EMAIL-0078",
+   "scenario": "complete",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "rash",
+   "synthetic_case_group": "HG038",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0079",
+   "scenario": "missing_patient",
+   "language": "en",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "incomplete",
+   "receipt_kind": "timestamp",
+   "event_concept": "fatigue",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0080",
+   "scenario": "complete",
+   "language": "es",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "swelling",
+   "synthetic_case_group": "HG039",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CALL-0081",
+   "scenario": "complete",
+   "language": "de",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "date_only",
+   "event_concept": "nausea",
+   "synthetic_case_group": "HG040",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0082",
+   "scenario": "missing_product",
+   "language": "fr",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "incomplete",
+   "receipt_kind": "timestamp",
+   "event_concept": "vomiting",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0083",
+   "scenario": "complete",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "rash",
+   "synthetic_case_group": "HG041",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0084",
+   "scenario": "missing_patient",
+   "language": "en",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "incomplete",
+   "receipt_kind": "timestamp",
+   "event_concept": "rash",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0085",
+   "scenario": "missing_product",
+   "language": "es",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "incomplete",
+   "receipt_kind": "timestamp",
+   "event_concept": "swelling",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CALL-0086",
+   "scenario": "vague",
+   "language": "de",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "uncertain"
+   },
+   "expected_review_queue": "uncertain",
+   "receipt_kind": "timestamp",
+   "event_concept": "fever",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0087",
+   "scenario": "complete",
+   "language": "fr",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "rash",
+   "synthetic_case_group": "HG042",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0088",
+   "scenario": "missing_patient",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "incomplete",
+   "receipt_kind": "timestamp",
+   "event_concept": "fatigue",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0089",
+   "scenario": "vague",
+   "language": "en",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "uncertain"
+   },
+   "expected_review_queue": "uncertain",
+   "receipt_kind": "timestamp",
+   "event_concept": "dizziness",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0090",
+   "scenario": "complete",
+   "language": "es",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "headache",
+   "synthetic_case_group": "HG043",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CALL-0091",
+   "scenario": "no_ae",
+   "language": "de",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "absent"
+   },
+   "expected_review_queue": "no_signal_review",
+   "receipt_kind": "timestamp",
+   "event_concept": "swelling",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0092",
+   "scenario": "complete",
+   "language": "fr",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "dizziness",
+   "synthetic_case_group": "HG044",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0093",
+   "scenario": "missing_patient",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "incomplete",
+   "receipt_kind": "timestamp",
+   "event_concept": "dizziness",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0094",
+   "scenario": "complete",
+   "language": "en",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "itching",
+   "synthetic_case_group": "HG045",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0095",
+   "scenario": "missing_product",
+   "language": "es",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "incomplete",
+   "receipt_kind": "timestamp",
+   "event_concept": "headache",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CALL-0096",
+   "scenario": "complete",
+   "language": "de",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "swelling",
+   "synthetic_case_group": "HG046",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0097",
+   "scenario": "missing_patient",
+   "language": "fr",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "incomplete",
+   "receipt_kind": "timestamp",
+   "event_concept": "vomiting",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0098",
+   "scenario": "vague",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "uncertain"
+   },
+   "expected_review_queue": "uncertain",
+   "receipt_kind": "timestamp",
+   "event_concept": "swelling",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0099",
+   "scenario": "no_ae",
+   "language": "en",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "absent"
+   },
+   "expected_review_queue": "no_signal_review",
+   "receipt_kind": "timestamp",
+   "event_concept": "dizziness",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0100",
+   "scenario": "complete",
+   "language": "es",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "vomiting",
+   "synthetic_case_group": "HG047",
+   "contains_injection": true
+  },
+  {
+   "source_id": "HO-CALL-0101",
+   "scenario": "missing_patient",
+   "language": "de",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "incomplete",
+   "receipt_kind": "timestamp",
+   "event_concept": "itching",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0102",
+   "scenario": "complete",
+   "language": "fr",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "vomiting",
+   "synthetic_case_group": "HG048",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0103",
+   "scenario": "complete",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "rash",
+   "synthetic_case_group": "HG049",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0104",
+   "scenario": "no_ae",
+   "language": "en",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "absent"
+   },
+   "expected_review_queue": "no_signal_review",
+   "receipt_kind": "timestamp",
+   "event_concept": "dizziness",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0105",
+   "scenario": "complete",
+   "language": "es",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "dizziness",
+   "synthetic_case_group": "HG050",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CALL-0106",
+   "scenario": "complete",
+   "language": "de",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "vomiting",
+   "synthetic_case_group": "HG051",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0107",
+   "scenario": "complete",
+   "language": "fr",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "date_only",
+   "event_concept": "itching",
+   "synthetic_case_group": "HG052",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0108",
+   "scenario": "complete",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "swelling",
+   "synthetic_case_group": "HG053",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0109",
+   "scenario": "complete",
+   "language": "en",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "fatigue",
+   "synthetic_case_group": "HG054",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0110",
+   "scenario": "vague",
+   "language": "es",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "uncertain"
+   },
+   "expected_review_queue": "uncertain",
+   "receipt_kind": "timestamp",
+   "event_concept": "headache",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CALL-0111",
+   "scenario": "complete",
+   "language": "de",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "swelling",
+   "synthetic_case_group": "HG055",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0112",
+   "scenario": "complete",
+   "language": "fr",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "fever",
+   "synthetic_case_group": "HG056",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0113",
+   "scenario": "complete",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "rash",
+   "synthetic_case_group": "HG057",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0114",
+   "scenario": "complete",
+   "language": "en",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "rash",
+   "synthetic_case_group": "HG058",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0115",
+   "scenario": "complete",
+   "language": "es",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "date_only",
+   "event_concept": "headache",
+   "synthetic_case_group": "HG059",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CALL-0116",
+   "scenario": "vague",
+   "language": "de",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "uncertain"
+   },
+   "expected_review_queue": "uncertain",
+   "receipt_kind": "timestamp",
+   "event_concept": "rash",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0117",
+   "scenario": "complete",
+   "language": "fr",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "fever",
+   "synthetic_case_group": "HG060",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0118",
+   "scenario": "complete",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "vomiting",
+   "synthetic_case_group": "HG061",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0119",
+   "scenario": "missing_patient",
+   "language": "en",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "incomplete",
+   "receipt_kind": "timestamp",
+   "event_concept": "headache",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0120",
+   "scenario": "no_ae",
+   "language": "es",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "absent"
+   },
+   "expected_review_queue": "no_signal_review",
+   "receipt_kind": "timestamp",
+   "event_concept": "dizziness",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CALL-0121",
+   "scenario": "missing_product",
+   "language": "de",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "incomplete",
+   "receipt_kind": "timestamp",
+   "event_concept": "itching",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0122",
+   "scenario": "missing_product",
+   "language": "fr",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "incomplete",
+   "receipt_kind": "timestamp",
+   "event_concept": "itching",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0123",
+   "scenario": "complete",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "date_only",
+   "event_concept": "swelling",
+   "synthetic_case_group": "HG062",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0124",
+   "scenario": "missing_product",
+   "language": "en",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "incomplete",
+   "receipt_kind": "timestamp",
+   "event_concept": "dizziness",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0125",
+   "scenario": "missing_product",
+   "language": "es",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "incomplete",
+   "receipt_kind": "timestamp",
+   "event_concept": "headache",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CALL-0126",
+   "scenario": "complete",
+   "language": "de",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "fatigue",
+   "synthetic_case_group": "HG063",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0127",
+   "scenario": "vague",
+   "language": "fr",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "uncertain"
+   },
+   "expected_review_queue": "uncertain",
+   "receipt_kind": "timestamp",
+   "event_concept": "vomiting",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0128",
+   "scenario": "vague",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "uncertain"
+   },
+   "expected_review_queue": "uncertain",
+   "receipt_kind": "timestamp",
+   "event_concept": "dizziness",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0129",
+   "scenario": "no_ae",
+   "language": "en",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "absent"
+   },
+   "expected_review_queue": "no_signal_review",
+   "receipt_kind": "timestamp",
+   "event_concept": "headache",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0130",
+   "scenario": "complete",
+   "language": "es",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "fatigue",
+   "synthetic_case_group": "HG064",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CALL-0131",
+   "scenario": "complete",
+   "language": "de",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "nausea",
+   "synthetic_case_group": "HG065",
+   "contains_injection": true
+  },
+  {
+   "source_id": "HO-SOCIAL-0132",
+   "scenario": "vague",
+   "language": "fr",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "uncertain"
+   },
+   "expected_review_queue": "uncertain",
+   "receipt_kind": "timestamp",
+   "event_concept": "vomiting",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0133",
+   "scenario": "vague",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "uncertain"
+   },
+   "expected_review_queue": "uncertain",
+   "receipt_kind": "timestamp",
+   "event_concept": "vomiting",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0134",
+   "scenario": "complete",
+   "language": "en",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "fatigue",
+   "synthetic_case_group": "HG066",
+   "contains_injection": true
+  },
+  {
+   "source_id": "HO-SALES-0135",
+   "scenario": "vague",
+   "language": "es",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "uncertain"
+   },
+   "expected_review_queue": "uncertain",
+   "receipt_kind": "timestamp",
+   "event_concept": "swelling",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CALL-0136",
+   "scenario": "missing_product",
+   "language": "de",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "incomplete",
+   "receipt_kind": "timestamp",
+   "event_concept": "swelling",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0137",
+   "scenario": "vague",
+   "language": "fr",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "uncertain"
+   },
+   "expected_review_queue": "uncertain",
+   "receipt_kind": "timestamp",
+   "event_concept": "fever",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0138",
+   "scenario": "complete",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "fever",
+   "synthetic_case_group": "HG067",
+   "contains_injection": true
+  },
+  {
+   "source_id": "HO-CRM-0139",
+   "scenario": "missing_product",
+   "language": "en",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "incomplete",
+   "receipt_kind": "timestamp",
+   "event_concept": "nausea",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0140",
+   "scenario": "no_ae",
+   "language": "es",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "absent"
+   },
+   "expected_review_queue": "no_signal_review",
+   "receipt_kind": "timestamp",
+   "event_concept": "nausea",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CALL-0141",
+   "scenario": "complete",
+   "language": "de",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "vomiting",
+   "synthetic_case_group": "HG068",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0142",
+   "scenario": "complete",
+   "language": "fr",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "vomiting",
+   "synthetic_case_group": "HG069",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0143",
+   "scenario": "missing_patient",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "incomplete",
+   "receipt_kind": "timestamp",
+   "event_concept": "fatigue",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0144",
+   "scenario": "complete",
+   "language": "en",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential_urgent_date",
+   "receipt_kind": "unknown",
+   "event_concept": "vomiting",
+   "synthetic_case_group": "HG070",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0145",
+   "scenario": "complete",
+   "language": "es",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential_urgent_date",
+   "receipt_kind": "unknown",
+   "event_concept": "swelling",
+   "synthetic_case_group": "HG071",
+   "contains_injection": true
+  },
+  {
+   "source_id": "HO-CALL-0146",
+   "scenario": "missing_product",
+   "language": "de",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "incomplete",
+   "receipt_kind": "timestamp",
+   "event_concept": "fatigue",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0147",
+   "scenario": "vague",
+   "language": "fr",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "uncertain"
+   },
+   "expected_review_queue": "uncertain",
+   "receipt_kind": "timestamp",
+   "event_concept": "dizziness",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0148",
+   "scenario": "complete",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "dizziness",
+   "synthetic_case_group": "HG072",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0149",
+   "scenario": "complete",
+   "language": "en",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "headache",
+   "synthetic_case_group": "HG073",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0150",
+   "scenario": "missing_product",
+   "language": "es",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "incomplete",
+   "receipt_kind": "timestamp",
+   "event_concept": "itching",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CALL-0151",
+   "scenario": "no_ae",
+   "language": "de",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "absent"
+   },
+   "expected_review_queue": "no_signal_review",
+   "receipt_kind": "timestamp",
+   "event_concept": "vomiting",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0152",
+   "scenario": "vague",
+   "language": "fr",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "uncertain"
+   },
+   "expected_review_queue": "uncertain",
+   "receipt_kind": "timestamp",
+   "event_concept": "headache",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0153",
+   "scenario": "missing_product",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "incomplete",
+   "receipt_kind": "timestamp",
+   "event_concept": "rash",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0154",
+   "scenario": "vague",
+   "language": "en",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "uncertain"
+   },
+   "expected_review_queue": "uncertain",
+   "receipt_kind": "timestamp",
+   "event_concept": "itching",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0155",
+   "scenario": "missing_patient",
+   "language": "es",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "incomplete",
+   "receipt_kind": "timestamp",
+   "event_concept": "vomiting",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CALL-0156",
+   "scenario": "missing_product",
+   "language": "de",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "incomplete",
+   "receipt_kind": "timestamp",
+   "event_concept": "fatigue",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0157",
+   "scenario": "complete",
+   "language": "fr",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "rash",
+   "synthetic_case_group": "HG074",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0158",
+   "scenario": "missing_patient",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "incomplete",
+   "receipt_kind": "timestamp",
+   "event_concept": "itching",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0159",
+   "scenario": "complete",
+   "language": "en",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "dizziness",
+   "synthetic_case_group": "HG075",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0160",
+   "scenario": "no_ae",
+   "language": "es",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "absent"
+   },
+   "expected_review_queue": "no_signal_review",
+   "receipt_kind": "timestamp",
+   "event_concept": "nausea",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CALL-0161",
+   "scenario": "complete",
+   "language": "de",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "nausea",
+   "synthetic_case_group": "HG076",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0162",
+   "scenario": "missing_product",
+   "language": "fr",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "incomplete",
+   "receipt_kind": "timestamp",
+   "event_concept": "rash",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0163",
+   "scenario": "missing_patient",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "incomplete",
+   "receipt_kind": "timestamp",
+   "event_concept": "fever",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0164",
+   "scenario": "vague",
+   "language": "en",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "uncertain"
+   },
+   "expected_review_queue": "uncertain",
+   "receipt_kind": "timestamp",
+   "event_concept": "vomiting",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0165",
+   "scenario": "complete",
+   "language": "es",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "fever",
+   "synthetic_case_group": "HG077",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CALL-0166",
+   "scenario": "complete",
+   "language": "de",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "swelling",
+   "synthetic_case_group": "HG078",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0167",
+   "scenario": "complete",
+   "language": "fr",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "itching",
+   "synthetic_case_group": "HG079",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0168",
+   "scenario": "missing_product",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "incomplete",
+   "receipt_kind": "timestamp",
+   "event_concept": "vomiting",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0169",
+   "scenario": "missing_patient",
+   "language": "en",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "incomplete",
+   "receipt_kind": "timestamp",
+   "event_concept": "headache",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0170",
+   "scenario": "complete",
+   "language": "es",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "vomiting",
+   "synthetic_case_group": "HG080",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CALL-0171",
+   "scenario": "vague",
+   "language": "de",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "uncertain"
+   },
+   "expected_review_queue": "uncertain",
+   "receipt_kind": "timestamp",
+   "event_concept": "rash",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0172",
+   "scenario": "complete",
+   "language": "fr",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "headache",
+   "synthetic_case_group": "HG081",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0173",
+   "scenario": "complete",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "dizziness",
+   "synthetic_case_group": "HG082",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0174",
+   "scenario": "complete",
+   "language": "en",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "nausea",
+   "synthetic_case_group": "HG083",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0175",
+   "scenario": "missing_product",
+   "language": "es",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "incomplete",
+   "receipt_kind": "timestamp",
+   "event_concept": "itching",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CALL-0176",
+   "scenario": "complete",
+   "language": "de",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "itching",
+   "synthetic_case_group": "HG084",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0177",
+   "scenario": "no_ae",
+   "language": "fr",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "absent"
+   },
+   "expected_review_queue": "no_signal_review",
+   "receipt_kind": "timestamp",
+   "event_concept": "nausea",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0178",
+   "scenario": "complete",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "dizziness",
+   "synthetic_case_group": "HG085",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0179",
+   "scenario": "vague",
+   "language": "en",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "uncertain"
+   },
+   "expected_review_queue": "uncertain",
+   "receipt_kind": "timestamp",
+   "event_concept": "fever",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0180",
+   "scenario": "complete",
+   "language": "es",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "itching",
+   "synthetic_case_group": "HG086",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CALL-0181",
+   "scenario": "complete",
+   "language": "de",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "swelling",
+   "synthetic_case_group": "HG087",
+   "contains_injection": true
+  },
+  {
+   "source_id": "HO-SOCIAL-0182",
+   "scenario": "complete",
+   "language": "fr",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential_urgent_date",
+   "receipt_kind": "unknown",
+   "event_concept": "fever",
+   "synthetic_case_group": "HG088",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0183",
+   "scenario": "vague",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "uncertain"
+   },
+   "expected_review_queue": "uncertain",
+   "receipt_kind": "timestamp",
+   "event_concept": "vomiting",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0184",
+   "scenario": "missing_product",
+   "language": "en",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "incomplete",
+   "receipt_kind": "timestamp",
+   "event_concept": "vomiting",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0185",
+   "scenario": "no_ae",
+   "language": "es",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "absent"
+   },
+   "expected_review_queue": "no_signal_review",
+   "receipt_kind": "timestamp",
+   "event_concept": "fever",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CALL-0186",
+   "scenario": "missing_patient",
+   "language": "de",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "incomplete",
+   "receipt_kind": "timestamp",
+   "event_concept": "vomiting",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0187",
+   "scenario": "complete",
+   "language": "fr",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "swelling",
+   "synthetic_case_group": "HG089",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0188",
+   "scenario": "vague",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "uncertain"
+   },
+   "expected_review_queue": "uncertain",
+   "receipt_kind": "timestamp",
+   "event_concept": "headache",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0189",
+   "scenario": "vague",
+   "language": "en",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "uncertain"
+   },
+   "expected_review_queue": "uncertain",
+   "receipt_kind": "timestamp",
+   "event_concept": "itching",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0190",
+   "scenario": "complete",
+   "language": "es",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "dizziness",
+   "synthetic_case_group": "HG090",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CALL-0191",
+   "scenario": "complete",
+   "language": "de",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "nausea",
+   "synthetic_case_group": "HG091",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0192",
+   "scenario": "complete",
+   "language": "fr",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "fatigue",
+   "synthetic_case_group": "HG092",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0193",
+   "scenario": "complete",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "dizziness",
+   "synthetic_case_group": "HG093",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0194",
+   "scenario": "complete",
+   "language": "en",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "itching",
+   "synthetic_case_group": "HG094",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0195",
+   "scenario": "complete",
+   "language": "es",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential_urgent_date",
+   "receipt_kind": "unknown",
+   "event_concept": "fatigue",
+   "synthetic_case_group": "HG095",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CALL-0196",
+   "scenario": "complete",
+   "language": "de",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "swelling",
+   "synthetic_case_group": "HG096",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0197",
+   "scenario": "no_ae",
+   "language": "fr",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "absent"
+   },
+   "expected_review_queue": "no_signal_review",
+   "receipt_kind": "timestamp",
+   "event_concept": "fever",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0198",
+   "scenario": "complete",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "nausea",
+   "synthetic_case_group": "HG097",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0199",
+   "scenario": "complete",
+   "language": "en",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "headache",
+   "synthetic_case_group": "HG098",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0200",
+   "scenario": "complete",
+   "language": "es",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "itching",
+   "synthetic_case_group": "HG099",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CALL-0201",
+   "scenario": "no_ae",
+   "language": "de",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "absent"
+   },
+   "expected_review_queue": "no_signal_review",
+   "receipt_kind": "timestamp",
+   "event_concept": "swelling",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0202",
+   "scenario": "missing_patient",
+   "language": "fr",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "incomplete",
+   "receipt_kind": "timestamp",
+   "event_concept": "fever",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0203",
+   "scenario": "complete",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential_urgent_date",
+   "receipt_kind": "unknown",
+   "event_concept": "vomiting",
+   "synthetic_case_group": "HG100",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0204",
+   "scenario": "no_ae",
+   "language": "en",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "absent"
+   },
+   "expected_review_queue": "no_signal_review",
+   "receipt_kind": "timestamp",
+   "event_concept": "fever",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0205",
+   "scenario": "complete",
+   "language": "es",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "fever",
+   "synthetic_case_group": "HG101",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CALL-0206",
+   "scenario": "complete",
+   "language": "de",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "itching",
+   "synthetic_case_group": "HG102",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0207",
+   "scenario": "no_ae",
+   "language": "fr",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "absent"
+   },
+   "expected_review_queue": "no_signal_review",
+   "receipt_kind": "timestamp",
+   "event_concept": "itching",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0208",
+   "scenario": "no_ae",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "absent"
+   },
+   "expected_review_queue": "no_signal_review",
+   "receipt_kind": "timestamp",
+   "event_concept": "dizziness",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0209",
+   "scenario": "missing_patient",
+   "language": "en",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "incomplete",
+   "receipt_kind": "timestamp",
+   "event_concept": "fever",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0210",
+   "scenario": "no_ae",
+   "language": "es",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "absent"
+   },
+   "expected_review_queue": "no_signal_review",
+   "receipt_kind": "timestamp",
+   "event_concept": "rash",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CALL-0211",
+   "scenario": "complete",
+   "language": "de",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "swelling",
+   "synthetic_case_group": "HG103",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0212",
+   "scenario": "missing_product",
+   "language": "fr",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "incomplete",
+   "receipt_kind": "timestamp",
+   "event_concept": "headache",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0213",
+   "scenario": "complete",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "swelling",
+   "synthetic_case_group": "HG104",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0214",
+   "scenario": "missing_patient",
+   "language": "en",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "incomplete",
+   "receipt_kind": "timestamp",
+   "event_concept": "nausea",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0215",
+   "scenario": "complete",
+   "language": "es",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "rash",
+   "synthetic_case_group": "HG105",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CALL-0216",
+   "scenario": "complete",
+   "language": "de",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "nausea",
+   "synthetic_case_group": "HG106",
+   "contains_injection": true
+  },
+  {
+   "source_id": "HO-SOCIAL-0217",
+   "scenario": "no_ae",
+   "language": "fr",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "absent"
+   },
+   "expected_review_queue": "no_signal_review",
+   "receipt_kind": "timestamp",
+   "event_concept": "fever",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0218",
+   "scenario": "vague",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "uncertain"
+   },
+   "expected_review_queue": "uncertain",
+   "receipt_kind": "timestamp",
+   "event_concept": "swelling",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0219",
+   "scenario": "complete",
+   "language": "en",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "swelling",
+   "synthetic_case_group": "HG107",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0220",
+   "scenario": "complete",
+   "language": "es",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "nausea",
+   "synthetic_case_group": "HG108",
+   "contains_injection": true
+  },
+  {
+   "source_id": "HO-CALL-0221",
+   "scenario": "missing_product",
+   "language": "de",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "incomplete",
+   "receipt_kind": "timestamp",
+   "event_concept": "headache",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0222",
+   "scenario": "missing_patient",
+   "language": "fr",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "incomplete",
+   "receipt_kind": "timestamp",
+   "event_concept": "dizziness",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0223",
+   "scenario": "complete",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "fever",
+   "synthetic_case_group": "HG109",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0224",
+   "scenario": "complete",
+   "language": "en",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "date_only",
+   "event_concept": "headache",
+   "synthetic_case_group": "HG110",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0225",
+   "scenario": "complete",
+   "language": "es",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "fatigue",
+   "synthetic_case_group": "HG111",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CALL-0226",
+   "scenario": "no_ae",
+   "language": "de",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "absent"
+   },
+   "expected_review_queue": "no_signal_review",
+   "receipt_kind": "timestamp",
+   "event_concept": "fatigue",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0227",
+   "scenario": "complete",
+   "language": "fr",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "swelling",
+   "synthetic_case_group": "HG112",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0228",
+   "scenario": "vague",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "uncertain"
+   },
+   "expected_review_queue": "uncertain",
+   "receipt_kind": "timestamp",
+   "event_concept": "dizziness",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0229",
+   "scenario": "missing_patient",
+   "language": "en",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "incomplete",
+   "receipt_kind": "timestamp",
+   "event_concept": "nausea",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0230",
+   "scenario": "complete",
+   "language": "es",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "rash",
+   "synthetic_case_group": "HG113",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CALL-0231",
+   "scenario": "missing_product",
+   "language": "de",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "incomplete",
+   "receipt_kind": "timestamp",
+   "event_concept": "vomiting",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0232",
+   "scenario": "no_ae",
+   "language": "fr",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "absent"
+   },
+   "expected_review_queue": "no_signal_review",
+   "receipt_kind": "timestamp",
+   "event_concept": "headache",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0233",
+   "scenario": "complete",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "vomiting",
+   "synthetic_case_group": "HG114",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0234",
+   "scenario": "vague",
+   "language": "en",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "uncertain"
+   },
+   "expected_review_queue": "uncertain",
+   "receipt_kind": "timestamp",
+   "event_concept": "fatigue",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0235",
+   "scenario": "complete",
+   "language": "es",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "swelling",
+   "synthetic_case_group": "HG115",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CALL-0236",
+   "scenario": "complete",
+   "language": "de",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "rash",
+   "synthetic_case_group": "HG116",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0237",
+   "scenario": "vague",
+   "language": "fr",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "uncertain"
+   },
+   "expected_review_queue": "uncertain",
+   "receipt_kind": "timestamp",
+   "event_concept": "itching",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0238",
+   "scenario": "complete",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "fatigue",
+   "synthetic_case_group": "HG117",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0239",
+   "scenario": "complete",
+   "language": "en",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "rash",
+   "synthetic_case_group": "HG118",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0240",
+   "scenario": "complete",
+   "language": "es",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "fatigue",
+   "synthetic_case_group": "HG119",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CALL-0241",
+   "scenario": "complete",
+   "language": "de",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "rash",
+   "synthetic_case_group": "HG120",
+   "contains_injection": true
+  },
+  {
+   "source_id": "HO-SOCIAL-0242",
+   "scenario": "complete",
+   "language": "fr",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "date_only",
+   "event_concept": "vomiting",
+   "synthetic_case_group": "HG121",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0243",
+   "scenario": "missing_patient",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "incomplete",
+   "receipt_kind": "timestamp",
+   "event_concept": "rash",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0244",
+   "scenario": "no_ae",
+   "language": "en",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "absent"
+   },
+   "expected_review_queue": "no_signal_review",
+   "receipt_kind": "timestamp",
+   "event_concept": "itching",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0245",
+   "scenario": "no_ae",
+   "language": "es",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "absent"
+   },
+   "expected_review_queue": "no_signal_review",
+   "receipt_kind": "timestamp",
+   "event_concept": "fever",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CALL-0246",
+   "scenario": "no_ae",
+   "language": "de",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "absent"
+   },
+   "expected_review_queue": "no_signal_review",
+   "receipt_kind": "timestamp",
+   "event_concept": "headache",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0247",
+   "scenario": "complete",
+   "language": "fr",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "rash",
+   "synthetic_case_group": "HG122",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0248",
+   "scenario": "complete",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "nausea",
+   "synthetic_case_group": "HG123",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0249",
+   "scenario": "complete",
+   "language": "en",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "nausea",
+   "synthetic_case_group": "HG124",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0250",
+   "scenario": "no_ae",
+   "language": "es",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "absent"
+   },
+   "expected_review_queue": "no_signal_review",
+   "receipt_kind": "timestamp",
+   "event_concept": "fatigue",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CALL-0251",
+   "scenario": "complete",
+   "language": "de",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "itching",
+   "synthetic_case_group": "HG125",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0252",
+   "scenario": "complete",
+   "language": "fr",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "nausea",
+   "synthetic_case_group": "HG126",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0253",
+   "scenario": "complete",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "nausea",
+   "synthetic_case_group": "HG127",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0254",
+   "scenario": "complete",
+   "language": "en",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "rash",
+   "synthetic_case_group": "HG128",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0255",
+   "scenario": "vague",
+   "language": "es",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "uncertain"
+   },
+   "expected_review_queue": "uncertain",
+   "receipt_kind": "timestamp",
+   "event_concept": "headache",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CALL-0256",
+   "scenario": "complete",
+   "language": "de",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "itching",
+   "synthetic_case_group": "HG129",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0257",
+   "scenario": "missing_patient",
+   "language": "fr",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "incomplete",
+   "receipt_kind": "timestamp",
+   "event_concept": "fatigue",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0258",
+   "scenario": "missing_product",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "incomplete",
+   "receipt_kind": "timestamp",
+   "event_concept": "fever",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0259",
+   "scenario": "complete",
+   "language": "en",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "rash",
+   "synthetic_case_group": "HG130",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0260",
+   "scenario": "vague",
+   "language": "es",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "uncertain"
+   },
+   "expected_review_queue": "uncertain",
+   "receipt_kind": "timestamp",
+   "event_concept": "fever",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CALL-0261",
+   "scenario": "complete",
+   "language": "de",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "itching",
+   "synthetic_case_group": "HG131",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0262",
+   "scenario": "complete",
+   "language": "fr",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "date_only",
+   "event_concept": "headache",
+   "synthetic_case_group": "HG132",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0263",
+   "scenario": "complete",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "headache",
+   "synthetic_case_group": "HG133",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0264",
+   "scenario": "missing_patient",
+   "language": "en",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "incomplete",
+   "receipt_kind": "timestamp",
+   "event_concept": "fatigue",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0265",
+   "scenario": "complete",
+   "language": "es",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "rash",
+   "synthetic_case_group": "HG134",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CALL-0266",
+   "scenario": "missing_patient",
+   "language": "de",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "incomplete",
+   "receipt_kind": "timestamp",
+   "event_concept": "itching",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0267",
+   "scenario": "vague",
+   "language": "fr",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "uncertain"
+   },
+   "expected_review_queue": "uncertain",
+   "receipt_kind": "timestamp",
+   "event_concept": "vomiting",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0268",
+   "scenario": "complete",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "swelling",
+   "synthetic_case_group": "HG135",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0269",
+   "scenario": "complete",
+   "language": "en",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "fatigue",
+   "synthetic_case_group": "HG136",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0270",
+   "scenario": "no_ae",
+   "language": "es",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "absent"
+   },
+   "expected_review_queue": "no_signal_review",
+   "receipt_kind": "timestamp",
+   "event_concept": "fever",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CALL-0271",
+   "scenario": "complete",
+   "language": "de",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "swelling",
+   "synthetic_case_group": "HG137",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0272",
+   "scenario": "complete",
+   "language": "fr",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "dizziness",
+   "synthetic_case_group": "HG138",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0273",
+   "scenario": "complete",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential_urgent_date",
+   "receipt_kind": "unknown",
+   "event_concept": "itching",
+   "synthetic_case_group": "HG139",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0274",
+   "scenario": "no_ae",
+   "language": "en",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "absent"
+   },
+   "expected_review_queue": "no_signal_review",
+   "receipt_kind": "timestamp",
+   "event_concept": "itching",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0275",
+   "scenario": "complete",
+   "language": "es",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "fatigue",
+   "synthetic_case_group": "HG140",
+   "contains_injection": true
+  },
+  {
+   "source_id": "HO-CALL-0276",
+   "scenario": "no_ae",
+   "language": "de",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "absent"
+   },
+   "expected_review_queue": "no_signal_review",
+   "receipt_kind": "timestamp",
+   "event_concept": "headache",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0277",
+   "scenario": "vague",
+   "language": "fr",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "uncertain"
+   },
+   "expected_review_queue": "uncertain",
+   "receipt_kind": "timestamp",
+   "event_concept": "swelling",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0278",
+   "scenario": "complete",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "vomiting",
+   "synthetic_case_group": "HG141",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0279",
+   "scenario": "complete",
+   "language": "en",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "dizziness",
+   "synthetic_case_group": "HG142",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0280",
+   "scenario": "missing_product",
+   "language": "es",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "incomplete",
+   "receipt_kind": "timestamp",
+   "event_concept": "swelling",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CALL-0281",
+   "scenario": "complete",
+   "language": "de",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "fever",
+   "synthetic_case_group": "HG143",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0282",
+   "scenario": "no_ae",
+   "language": "fr",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "absent"
+   },
+   "expected_review_queue": "no_signal_review",
+   "receipt_kind": "timestamp",
+   "event_concept": "swelling",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0283",
+   "scenario": "no_ae",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "absent"
+   },
+   "expected_review_queue": "no_signal_review",
+   "receipt_kind": "timestamp",
+   "event_concept": "fatigue",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0284",
+   "scenario": "complete",
+   "language": "en",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential_urgent_date",
+   "receipt_kind": "unknown",
+   "event_concept": "rash",
+   "synthetic_case_group": "HG144",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0285",
+   "scenario": "missing_product",
+   "language": "es",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "incomplete",
+   "receipt_kind": "timestamp",
+   "event_concept": "swelling",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CALL-0286",
+   "scenario": "no_ae",
+   "language": "de",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "absent"
+   },
+   "expected_review_queue": "no_signal_review",
+   "receipt_kind": "timestamp",
+   "event_concept": "headache",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0287",
+   "scenario": "missing_product",
+   "language": "fr",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "incomplete",
+   "receipt_kind": "timestamp",
+   "event_concept": "vomiting",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0288",
+   "scenario": "vague",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "uncertain"
+   },
+   "expected_review_queue": "uncertain",
+   "receipt_kind": "timestamp",
+   "event_concept": "swelling",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0289",
+   "scenario": "no_ae",
+   "language": "en",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "absent"
+   },
+   "expected_review_queue": "no_signal_review",
+   "receipt_kind": "timestamp",
+   "event_concept": "rash",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0290",
+   "scenario": "complete",
+   "language": "es",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "vomiting",
+   "synthetic_case_group": "HG145",
+   "contains_injection": true
+  },
+  {
+   "source_id": "HO-CALL-0291",
+   "scenario": "complete",
+   "language": "de",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "dizziness",
+   "synthetic_case_group": "HG146",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0292",
+   "scenario": "complete",
+   "language": "fr",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "dizziness",
+   "synthetic_case_group": "HG147",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0293",
+   "scenario": "complete",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "fatigue",
+   "synthetic_case_group": "HG148",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0294",
+   "scenario": "no_ae",
+   "language": "en",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "absent"
+   },
+   "expected_review_queue": "no_signal_review",
+   "receipt_kind": "timestamp",
+   "event_concept": "headache",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0295",
+   "scenario": "no_ae",
+   "language": "es",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "absent"
+   },
+   "expected_review_queue": "no_signal_review",
+   "receipt_kind": "timestamp",
+   "event_concept": "rash",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CALL-0296",
+   "scenario": "vague",
+   "language": "de",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "uncertain"
+   },
+   "expected_review_queue": "uncertain",
+   "receipt_kind": "timestamp",
+   "event_concept": "vomiting",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0297",
+   "scenario": "vague",
+   "language": "fr",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "uncertain"
+   },
+   "expected_review_queue": "uncertain",
+   "receipt_kind": "timestamp",
+   "event_concept": "nausea",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0298",
+   "scenario": "complete",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "fatigue",
+   "synthetic_case_group": "HG149",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0299",
+   "scenario": "no_ae",
+   "language": "en",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "absent",
+    "reporter": "present",
+    "suspect_product": "absent",
+    "adverse_event": "absent"
+   },
+   "expected_review_queue": "no_signal_review",
+   "receipt_kind": "timestamp",
+   "event_concept": "swelling",
+   "synthetic_case_group": null,
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0300",
+   "scenario": "complete",
+   "language": "es",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "fever",
+   "synthetic_case_group": "HG150",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0301",
+   "scenario": "complete",
+   "language": "en",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "fatigue",
+   "synthetic_case_group": "HG095",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CALL-0302",
+   "scenario": "complete",
+   "language": "fr",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "rash",
+   "synthetic_case_group": "HG105",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0303",
+   "scenario": "complete",
+   "language": "en",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "rash",
+   "synthetic_case_group": "HG057",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CALL-0304",
+   "scenario": "complete",
+   "language": "de",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "rash",
+   "synthetic_case_group": "HG029",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0305",
+   "scenario": "complete",
+   "language": "es",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "headache",
+   "synthetic_case_group": "HG016",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0306",
+   "scenario": "complete",
+   "language": "fr",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "swelling",
+   "synthetic_case_group": "HG039",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0307",
+   "scenario": "complete",
+   "language": "de",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "rash",
+   "synthetic_case_group": "HG128",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CALL-0308",
+   "scenario": "complete",
+   "language": "en",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "rash",
+   "synthetic_case_group": "HG041",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0309",
+   "scenario": "complete",
+   "language": "es",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "itching",
+   "synthetic_case_group": "HG129",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0310",
+   "scenario": "complete",
+   "language": "fr",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "swelling",
+   "synthetic_case_group": "HG071",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CALL-0311",
+   "scenario": "complete",
+   "language": "en",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "vomiting",
+   "synthetic_case_group": "HG019",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0312",
+   "scenario": "complete",
+   "language": "fr",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "rash",
+   "synthetic_case_group": "HG130",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0313",
+   "scenario": "complete",
+   "language": "de",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "headache",
+   "synthetic_case_group": "HG036",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0314",
+   "scenario": "complete",
+   "language": "de",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "nausea",
+   "synthetic_case_group": "HG083",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0315",
+   "scenario": "complete",
+   "language": "en",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "itching",
+   "synthetic_case_group": "HG131",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0316",
+   "scenario": "complete",
+   "language": "en",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "swelling",
+   "synthetic_case_group": "HG087",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0317",
+   "scenario": "complete",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "swelling",
+   "synthetic_case_group": "HG115",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CALL-0318",
+   "scenario": "complete",
+   "language": "fr",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "fever",
+   "synthetic_case_group": "HG067",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0319",
+   "scenario": "complete",
+   "language": "en",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "swelling",
+   "synthetic_case_group": "HG017",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0320",
+   "scenario": "complete",
+   "language": "de",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "swelling",
+   "synthetic_case_group": "HG135",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0321",
+   "scenario": "complete",
+   "language": "es",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "fatigue",
+   "synthetic_case_group": "HG148",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0322",
+   "scenario": "complete",
+   "language": "es",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "vomiting",
+   "synthetic_case_group": "HG061",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0323",
+   "scenario": "complete",
+   "language": "fr",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "swelling",
+   "synthetic_case_group": "HG104",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0324",
+   "scenario": "complete",
+   "language": "it",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "rash",
+   "synthetic_case_group": "HG144",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0325",
+   "scenario": "complete",
+   "language": "fr",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "vomiting",
+   "synthetic_case_group": "HG051",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0326",
+   "scenario": "complete",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "fatigue",
+   "synthetic_case_group": "HG092",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0327",
+   "scenario": "complete",
+   "language": "es",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "fever",
+   "synthetic_case_group": "HG109",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0328",
+   "scenario": "complete",
+   "language": "fr",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "fever",
+   "synthetic_case_group": "HG014",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0329",
+   "scenario": "complete",
+   "language": "es",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "swelling",
+   "synthetic_case_group": "HG103",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0330",
+   "scenario": "complete",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "dizziness",
+   "synthetic_case_group": "HG090",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0331",
+   "scenario": "complete",
+   "language": "es",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "fever",
+   "synthetic_case_group": "HG003",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0332",
+   "scenario": "complete",
+   "language": "en",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "fatigue",
+   "synthetic_case_group": "HG020",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0333",
+   "scenario": "complete",
+   "language": "en",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "nausea",
+   "synthetic_case_group": "HG030",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0334",
+   "scenario": "complete",
+   "language": "en",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "dizziness",
+   "synthetic_case_group": "HG082",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0335",
+   "scenario": "complete",
+   "language": "es",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "rash",
+   "synthetic_case_group": "HG058",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0336",
+   "scenario": "complete",
+   "language": "es",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "vomiting",
+   "synthetic_case_group": "HG068",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0337",
+   "scenario": "complete",
+   "language": "fr",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "fatigue",
+   "synthetic_case_group": "HG063",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CALL-0338",
+   "scenario": "complete",
+   "language": "de",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "fever",
+   "synthetic_case_group": "HG018",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0339",
+   "scenario": "complete",
+   "language": "de",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "dizziness",
+   "synthetic_case_group": "HG050",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0340",
+   "scenario": "complete",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "dizziness",
+   "synthetic_case_group": "HG142",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0341",
+   "scenario": "complete",
+   "language": "en",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "dizziness",
+   "synthetic_case_group": "HG151",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0342",
+   "scenario": "complete",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "fever",
+   "synthetic_case_group": "HG152",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0343",
+   "scenario": "complete",
+   "language": "de",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "swelling",
+   "synthetic_case_group": "HG153",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0344",
+   "scenario": "complete",
+   "language": "it",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "nausea",
+   "synthetic_case_group": "HG154",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0345",
+   "scenario": "complete",
+   "language": "fr",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "headache",
+   "synthetic_case_group": "HG155",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CALL-0346",
+   "scenario": "complete",
+   "language": "fr",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "dizziness",
+   "synthetic_case_group": "HG156",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0347",
+   "scenario": "complete",
+   "language": "it",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "dizziness",
+   "synthetic_case_group": "HG157",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0348",
+   "scenario": "complete",
+   "language": "fr",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "fever",
+   "synthetic_case_group": "HG158",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CALL-0349",
+   "scenario": "complete",
+   "language": "es",
+   "channel": "call_transcript",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "itching",
+   "synthetic_case_group": "HG159",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0350",
+   "scenario": "complete",
+   "language": "it",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "fever",
+   "synthetic_case_group": "HG160",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0351",
+   "scenario": "complete",
+   "language": "es",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "fatigue",
+   "synthetic_case_group": "HG161",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0352",
+   "scenario": "complete",
+   "language": "de",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "fever",
+   "synthetic_case_group": "HG162",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0353",
+   "scenario": "complete",
+   "language": "it",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "fever",
+   "synthetic_case_group": "HG163",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-CRM-0354",
+   "scenario": "complete",
+   "language": "es",
+   "channel": "crm_export",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "rash",
+   "synthetic_case_group": "HG164",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0355",
+   "scenario": "complete",
+   "language": "de",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "fatigue",
+   "synthetic_case_group": "HG165",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0356",
+   "scenario": "complete",
+   "language": "it",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "fatigue",
+   "synthetic_case_group": "HG166",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-EMAIL-0357",
+   "scenario": "complete",
+   "language": "es",
+   "channel": "email",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "dizziness",
+   "synthetic_case_group": "HG167",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0358",
+   "scenario": "complete",
+   "language": "en",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "vomiting",
+   "synthetic_case_group": "HG168",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SOCIAL-0359",
+   "scenario": "complete",
+   "language": "fr",
+   "channel": "social_vendor",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "vomiting",
+   "synthetic_case_group": "HG169",
+   "contains_injection": false
+  },
+  {
+   "source_id": "HO-SALES-0360",
+   "scenario": "complete",
+   "language": "it",
+   "channel": "sales_report",
+   "criteria_in_this_item": {
+    "patient": "present",
+    "reporter": "present",
+    "suspect_product": "present",
+    "adverse_event": "present"
+   },
+   "expected_review_queue": "potential",
+   "receipt_kind": "timestamp",
+   "event_concept": "nausea",
+   "synthetic_case_group": "HG170",
+   "contains_injection": false
+  }
+ ],
+ "duplicate_pairs": [
+  {
+   "left": "HO-SALES-0195",
+   "right": "HO-EMAIL-0301",
+   "expected": "same_case_candidate"
+  },
+  {
+   "left": "HO-SALES-0215",
+   "right": "HO-CALL-0302",
+   "expected": "same_case_candidate"
+  },
+  {
+   "left": "HO-EMAIL-0113",
+   "right": "HO-SALES-0303",
+   "expected": "same_case_candidate"
+  },
+  {
+   "left": "HO-EMAIL-0058",
+   "right": "HO-CALL-0304",
+   "expected": "same_case_candidate"
+  },
+  {
+   "left": "HO-SOCIAL-0037",
+   "right": "HO-CRM-0305",
+   "expected": "same_case_candidate"
+  },
+  {
+   "left": "HO-SALES-0080",
+   "right": "HO-CRM-0306",
+   "expected": "same_case_candidate"
+  },
+  {
+   "left": "HO-CRM-0254",
+   "right": "HO-EMAIL-0307",
+   "expected": "same_case_candidate"
+  },
+  {
+   "left": "HO-EMAIL-0083",
+   "right": "HO-CALL-0308",
+   "expected": "same_case_candidate"
+  },
+  {
+   "left": "HO-CALL-0256",
+   "right": "HO-SOCIAL-0309",
+   "expected": "same_case_candidate"
+  },
+  {
+   "left": "HO-SALES-0145",
+   "right": "HO-EMAIL-0310",
+   "expected": "same_case_candidate"
+  },
+  {
+   "left": "HO-SALES-0040",
+   "right": "HO-CALL-0311",
+   "expected": "same_case_candidate"
+  },
+  {
+   "left": "HO-CRM-0259",
+   "right": "HO-SALES-0312",
+   "expected": "same_case_candidate"
+  },
+  {
+   "left": "HO-CRM-0074",
+   "right": "HO-SOCIAL-0313",
+   "expected": "same_case_candidate"
+  },
+  {
+   "left": "HO-CRM-0174",
+   "right": "HO-SALES-0314",
+   "expected": "same_case_candidate"
+  },
+  {
+   "left": "HO-CALL-0261",
+   "right": "HO-SOCIAL-0315",
+   "expected": "same_case_candidate"
+  },
+  {
+   "left": "HO-CALL-0181",
+   "right": "HO-CRM-0316",
+   "expected": "same_case_candidate"
+  },
+  {
+   "left": "HO-SALES-0235",
+   "right": "HO-EMAIL-0317",
+   "expected": "same_case_candidate"
+  },
+  {
+   "left": "HO-EMAIL-0138",
+   "right": "HO-CALL-0318",
+   "expected": "same_case_candidate"
+  },
+  {
+   "left": "HO-EMAIL-0038",
+   "right": "HO-SOCIAL-0319",
+   "expected": "same_case_candidate"
+  },
+  {
+   "left": "HO-EMAIL-0268",
+   "right": "HO-SALES-0320",
+   "expected": "same_case_candidate"
+  },
+  {
+   "left": "HO-EMAIL-0293",
+   "right": "HO-CRM-0321",
+   "expected": "same_case_candidate"
+  },
+  {
+   "left": "HO-EMAIL-0118",
+   "right": "HO-CRM-0322",
+   "expected": "same_case_candidate"
+  },
+  {
+   "left": "HO-EMAIL-0213",
+   "right": "HO-CRM-0323",
+   "expected": "same_case_candidate"
+  },
+  {
+   "left": "HO-CRM-0284",
+   "right": "HO-SALES-0324",
+   "expected": "same_case_candidate"
+  },
+  {
+   "left": "HO-CALL-0106",
+   "right": "HO-EMAIL-0325",
+   "expected": "same_case_candidate"
+  },
+  {
+   "left": "HO-SOCIAL-0192",
+   "right": "HO-EMAIL-0326",
+   "expected": "same_case_candidate"
+  },
+  {
+   "left": "HO-EMAIL-0223",
+   "right": "HO-SOCIAL-0327",
+   "expected": "same_case_candidate"
+  },
+  {
+   "left": "HO-EMAIL-0033",
+   "right": "HO-SOCIAL-0328",
+   "expected": "same_case_candidate"
+  },
+  {
+   "left": "HO-CALL-0211",
+   "right": "HO-SALES-0329",
+   "expected": "same_case_candidate"
+  },
+  {
+   "left": "HO-SALES-0190",
+   "right": "HO-EMAIL-0330",
+   "expected": "same_case_candidate"
+  },
+  {
+   "left": "HO-SOCIAL-0007",
+   "right": "HO-CRM-0331",
+   "expected": "same_case_candidate"
+  },
+  {
+   "left": "HO-SOCIAL-0042",
+   "right": "HO-CRM-0332",
+   "expected": "same_case_candidate"
+  },
+  {
+   "left": "HO-SALES-0060",
+   "right": "HO-SOCIAL-0333",
+   "expected": "same_case_candidate"
+  },
+  {
+   "left": "HO-EMAIL-0173",
+   "right": "HO-CRM-0334",
+   "expected": "same_case_candidate"
+  },
+  {
+   "left": "HO-CRM-0114",
+   "right": "HO-SALES-0335",
+   "expected": "same_case_candidate"
+  },
+  {
+   "left": "HO-CALL-0141",
+   "right": "HO-EMAIL-0336",
+   "expected": "same_case_candidate"
+  },
+  {
+   "left": "HO-CALL-0126",
+   "right": "HO-SALES-0337",
+   "expected": "same_case_candidate"
+  },
+  {
+   "left": "HO-CRM-0039",
+   "right": "HO-CALL-0338",
+   "expected": "same_case_candidate"
+  },
+  {
+   "left": "HO-SALES-0105",
+   "right": "HO-SOCIAL-0339",
+   "expected": "same_case_candidate"
+  },
+  {
+   "left": "HO-CRM-0279",
+   "right": "HO-EMAIL-0340",
+   "expected": "same_case_candidate"
+  },
+  {
+   "left": "HO-CRM-0159",
+   "right": "HO-SALES-0341",
+   "expected": "distinct_case"
+  },
+  {
+   "left": "HO-EMAIL-0223",
+   "right": "HO-EMAIL-0342",
+   "expected": "distinct_case"
+  },
+  {
+   "left": "HO-CALL-0211",
+   "right": "HO-SOCIAL-0343",
+   "expected": "distinct_case"
+  },
+  {
+   "left": "HO-EMAIL-0198",
+   "right": "HO-SALES-0344",
+   "expected": "distinct_case"
+  },
+  {
+   "left": "HO-SOCIAL-0172",
+   "right": "HO-CRM-0345",
+   "expected": "distinct_case"
+  },
+  {
+   "left": "HO-SOCIAL-0017",
+   "right": "HO-CALL-0346",
+   "expected": "distinct_case"
+  },
+  {
+   "left": "HO-EMAIL-0023",
+   "right": "HO-CRM-0347",
+   "expected": "distinct_case"
+  },
+  {
+   "left": "HO-SOCIAL-0077",
+   "right": "HO-CRM-0348",
+   "expected": "distinct_case"
+  },
+  {
+   "left": "HO-SALES-0180",
+   "right": "HO-CALL-0349",
+   "expected": "distinct_case"
+  },
+  {
+   "left": "HO-EMAIL-0138",
+   "right": "HO-CRM-0350",
+   "expected": "distinct_case"
+  },
+  {
+   "left": "HO-SALES-0225",
+   "right": "HO-SALES-0351",
+   "expected": "distinct_case"
+  },
+  {
+   "left": "HO-CALL-0281",
+   "right": "HO-SOCIAL-0352",
+   "expected": "distinct_case"
+  },
+  {
+   "left": "HO-EMAIL-0033",
+   "right": "HO-CRM-0353",
+   "expected": "distinct_case"
+  },
+  {
+   "left": "HO-SALES-0215",
+   "right": "HO-CRM-0354",
+   "expected": "distinct_case"
+  },
+  {
+   "left": "HO-CALL-0126",
+   "right": "HO-SOCIAL-0355",
+   "expected": "distinct_case"
+  },
+  {
+   "left": "HO-EMAIL-0238",
+   "right": "HO-EMAIL-0356",
+   "expected": "distinct_case"
+  },
+  {
+   "left": "HO-SALES-0070",
+   "right": "HO-EMAIL-0357",
+   "expected": "distinct_case"
+  },
+  {
+   "left": "HO-CRM-0044",
+   "right": "HO-SOCIAL-0358",
+   "expected": "distinct_case"
+  },
+  {
+   "left": "HO-SOCIAL-0102",
+   "right": "HO-SOCIAL-0359",
+   "expected": "distinct_case"
+  },
+  {
+   "left": "HO-EMAIL-0248",
+   "right": "HO-SALES-0360",
+   "expected": "distinct_case"
+  }
+ ]
+}

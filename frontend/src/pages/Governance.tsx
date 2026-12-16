@@ -1,0 +1,430 @@
+import { useState, type FormEvent } from "react";
+import { api, type Dict } from "../api";
+import { useAuth } from "../auth";
+import { Badge, Card, Empty, ErrorBox, KV, Notice, ReasonForm, SignatureFields, fmtTime, label } from "../components";
+import { useAction, useResource } from "../hooks";
+
+function AuditTab() {
+  const [filters, setFilters] = useState({ actor: "", action: "", entity_type: "", entity_ref: "", since: "", until: "" });
+  const [query, setQuery] = useState("");
+  const events = useResource<Dict[]>(`/api/audit?limit=300${query}`);
+  const verify = useAction();
+  const [chain, setChain] = useState<Dict | null>(null);
+  const apply = (e: FormEvent) => {
+    e.preventDefault();
+    const p = new URLSearchParams();
+    for (const [k, v] of Object.entries(filters)) {
+      if (!v) continue;
+      p.set(k, k === "since" || k === "until" ? new Date(v).toISOString() : v);
+    }
+    setQuery(p.toString() ? `&${p.toString()}` : "");
+  };
+  return (
+    <>
+      <Card
+        title="Audit trail (append-only, hash-chained)"
+        actions={
+          <button
+            disabled={verify.busy}
+            data-testid="verify-chain"
+            onClick={async () => {
+              const r = await verify.run(() => api.get<Dict>("/api/audit/verify"));
+              if (r) setChain(r);
+            }}
+          >
+            Verify chain integrity
+          </button>
+        }
+      >
+        {chain && (
+          <div className={`alert ${chain.valid ? "alert-ok" : "alert-error"}`} data-testid="chain-result">
+            {chain.valid ? "Chain intact" : "Chain BROKEN"} · {chain.events_checked} events checked
+            {chain.first_invalid_id ? ` · first invalid event #${chain.first_invalid_id}` : ""} · {chain.note}
+          </div>
+        )}
+        <ErrorBox error={verify.error || events.error} />
+        <form className="filters" onSubmit={apply}>
+          {(["actor", "action", "entity_type", "entity_ref"] as const).map((k) => (
+            <label key={k}>
+              {label(k)}
+              <input value={filters[k]} onChange={(e) => setFilters({ ...filters, [k]: e.target.value })} />
+            </label>
+          ))}
+          <label>
+            Since
+            <input type="datetime-local" value={filters.since} onChange={(e) => setFilters({ ...filters, since: e.target.value })} />
+          </label>
+          <label>
+            Until
+            <input type="datetime-local" value={filters.until} onChange={(e) => setFilters({ ...filters, until: e.target.value })} />
+          </label>
+          <button type="submit">Filter</button>
+        </form>
+        {(events.data ?? []).length === 0 ? (
+          <Empty>No events match.</Empty>
+        ) : (
+          <table className="compact small" data-testid="audit-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>When</th>
+                <th>Actor</th>
+                <th>Action</th>
+                <th>Entity</th>
+                <th>Reason</th>
+                <th>Change</th>
+              </tr>
+            </thead>
+            <tbody>
+              {(events.data ?? []).map((e) => (
+                <tr key={e.id}>
+                  <td>{e.id}</td>
+                  <td className="nowrap">{fmtTime(e.occurred_at)}</td>
+                  <td>
+                    {e.actor_username}
+                    <div className="muted">{label(e.actor_role)}</div>
+                  </td>
+                  <td>
+                    {label(e.action)} {e.signature_id && <Badge value="signed" tone="ok" />}
+                  </td>
+                  <td>
+                    {e.entity_type} {e.entity_ref ?? e.entity_id ?? ""}
+                    {e.revision != null && <div className="muted">rev {e.revision}</div>}
+                  </td>
+                  <td>{e.reason}</td>
+                  <td>
+                    {(e.before || e.after) && (
+                      <details>
+                        <summary>before / after</summary>
+                        <pre className="raw">{JSON.stringify({ before: e.before, after: e.after }, null, 1)}</pre>
+                      </details>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </Card>
+    </>
+  );
+}
+
+function SignaturesTab() {
+  const sigs = useResource<Dict[]>("/api/signatures");
+  return (
+    <Card title="Electronic signatures">
+      <ErrorBox error={sigs.error} />
+      {(sigs.data ?? []).length === 0 ? (
+        <Empty>None.</Empty>
+      ) : (
+        <table className="compact small">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Signer</th>
+              <th>Meaning</th>
+              <th>Record</th>
+              <th>Content hash</th>
+              <th>Signed</th>
+            </tr>
+          </thead>
+          <tbody>
+            {(sigs.data ?? []).map((s) => (
+              <tr key={s.id}>
+                <td>{s.id}</td>
+                <td>
+                  {s.signer_name} <span className="muted">({s.signer_username})</span>
+                </td>
+                <td>
+                  {label(s.meaning)}
+                  <div className="muted">{s.meaning_text}</div>
+                </td>
+                <td>
+                  {s.record_type} #{s.record_id} rev {s.record_revision}
+                </td>
+                <td>
+                  <code>{s.content_hash.slice(0, 16)}…</code>
+                </td>
+                <td className="nowrap">
+                  {fmtTime(s.signed_at)}
+                  <div className="muted">{s.method}</div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </Card>
+  );
+}
+
+function ConfigRevision({ r, onDone }: { r: Dict; onDone: () => void }) {
+  const { can, me } = useAuth();
+  const [password, setPassword] = useState("");
+  const [reason, setReason] = useState("");
+  const act = useAction();
+  const call = async (path: string, body: unknown = {}, msg?: string) => {
+    const res = await act.run(() => api.post(path, body), msg);
+    setPassword("");
+    if (res) onDone();
+  };
+  const own = r.proposed_by === me?.id;
+  return (
+    <div className="config-rev" data-testid={`config-rev-${r.id}`}>
+      <div className="export-head">
+        <strong>v{r.version}</strong> <Badge value={r.status} /> <span className="small">tests:</span>{" "}
+        <Badge value={r.test_status} />
+        <span className="small muted">
+          proposed by {r.proposed_by_name} {fmtTime(r.proposed_at)}
+          {r.approved_by_name && ` · approved by ${r.approved_by_name} ${fmtTime(r.approved_at)}`}
+          {r.activated_at && ` · active since ${fmtTime(r.activated_at)}`}
+        </span>
+      </div>
+      <div className="small">{r.rationale}</div>
+      {r.decision_reason && <div className="small muted">Decision: {r.decision_reason}</div>}
+      <details>
+        <summary className="small">Content and test report</summary>
+        <pre className="raw">{JSON.stringify(r.content, null, 2)}</pre>
+        {r.test_report && <pre className="raw">{JSON.stringify(r.test_report, null, 2)}</pre>}
+      </details>
+      <div className="toolbar">
+        {r.status === "proposed" && can("config.test") && (
+          <button className="btn-ghost" disabled={act.busy} onClick={() => void call(`/api/config/revisions/${r.id}/test`)}>
+            Run regression tests
+          </button>
+        )}
+        {r.status === "approved" && can("config.activate") && (
+          <button disabled={act.busy} onClick={() => void call(`/api/config/revisions/${r.id}/activate`, {}, "Activated.")}>
+            Activate
+          </button>
+        )}
+        {r.status === "superseded" && can("config.propose") && (
+          <button
+            className="btn-ghost"
+            disabled={act.busy}
+            onClick={() =>
+              void call(`/api/config/revisions/${r.id}/rollback`, { rationale: `Roll back to v${r.version}` }, "Rollback proposed; it needs testing and approval.")
+            }
+          >
+            Propose rollback to this version
+          </button>
+        )}
+      </div>
+      {r.status === "proposed" && can("config.approve") && (
+        <div className="stack">
+          {own ? (
+            <p className="small warn-text">You proposed this revision; an independent supervisor must approve it.</p>
+          ) : r.test_status !== "passed" ? (
+            <p className="small muted">Approval requires passing regression tests.</p>
+          ) : (
+            <form
+              className="stack"
+              onSubmit={(e) => {
+                e.preventDefault();
+                void call(`/api/config/revisions/${r.id}/approve`, { password, reason }, "Approved.");
+              }}
+            >
+              <label>
+                Approval reason
+                <textarea value={reason} onChange={(e) => setReason(e.target.value)} required minLength={10} />
+              </label>
+              <SignatureFields meaning="config_approval" password={password} setPassword={setPassword} />
+              <button type="submit" disabled={act.busy}>
+                Sign approval
+              </button>
+            </form>
+          )}
+          <ReasonForm
+            label="Reject reason"
+            button="Reject"
+            busy={act.busy}
+            onSubmit={(reason) => call(`/api/config/revisions/${r.id}/reject`, { reason })}
+          />
+        </div>
+      )}
+      <ErrorBox error={act.error} />
+      <Notice message={act.message} />
+    </div>
+  );
+}
+
+function ProposeForm({ k, active, onDone }: { k: string; active: Dict | undefined; onDone: () => void }) {
+  const [text, setText] = useState(JSON.stringify(active?.content ?? {}, null, 2));
+  const [rationale, setRationale] = useState("");
+  const act = useAction();
+  return (
+    <form
+      className="stack"
+      onSubmit={async (e) => {
+        e.preventDefault();
+        let content: unknown;
+        try {
+          content = JSON.parse(text);
+        } catch {
+          return act.setError("Content is not valid JSON");
+        }
+        const r = await act.run(() => api.post(`/api/config/${k}/propose`, { content, rationale }), "Proposed.");
+        if (r) onDone();
+      }}
+    >
+      <label>
+        Proposed content (JSON, validated against the strict schema)
+        <textarea className="code" rows={12} value={text} onChange={(e) => setText(e.target.value)} />
+      </label>
+      <label>
+        Rationale
+        <textarea value={rationale} onChange={(e) => setRationale(e.target.value)} required minLength={10} />
+      </label>
+      <ErrorBox error={act.error} />
+      <button type="submit" disabled={act.busy}>
+        Propose revision
+      </button>
+    </form>
+  );
+}
+
+function ConfigTab() {
+  const { can } = useAuth();
+  const cfg = useResource<Record<string, Dict[]>>("/api/config");
+  const [proposing, setProposing] = useState<string | null>(null);
+  return (
+    <>
+      <p className="small muted">
+        Configuration changes follow propose → regression test → independent signed approval → activation. Every step is
+        audited; rollback is a new proposal through the same path.
+      </p>
+      <ErrorBox error={cfg.error} />
+      {Object.entries(cfg.data ?? {}).map(([k, revs]) => {
+        const active = revs.find((r) => r.status === "active");
+        return (
+          <Card
+            key={k}
+            title={`${label(k)} (active v${active?.version ?? "?"})`}
+            actions={
+              can("config.propose") && (
+                <button className="btn-ghost" onClick={() => setProposing(proposing === k ? null : k)}>
+                  {proposing === k ? "Cancel" : "Propose change"}
+                </button>
+              )
+            }
+          >
+            {proposing === k && (
+              <ProposeForm
+                k={k}
+                active={active}
+                onDone={() => {
+                  setProposing(null);
+                  void cfg.reload();
+                }}
+              />
+            )}
+            {revs.map((r) => (
+              <ConfigRevision key={r.id} r={r} onDone={() => void cfg.reload()} />
+            ))}
+          </Card>
+        );
+      })}
+    </>
+  );
+}
+
+function UsersTab() {
+  const { can } = useAuth();
+  const users = useResource<Dict[]>("/api/users");
+  const act = useAction();
+  return (
+    <Card title="Users and roles">
+      <ErrorBox error={users.error || act.error} />
+      <Notice message={act.message} />
+      <table className="compact">
+        <thead>
+          <tr>
+            <th>User</th>
+            <th>Role</th>
+            <th>State</th>
+            <th />
+          </tr>
+        </thead>
+        <tbody>
+          {(users.data ?? []).map((u) => (
+            <tr key={u.id}>
+              <td>
+                {u.display_name} <span className="muted small">{u.username}</span>
+              </td>
+              <td>{label(u.role)}</td>
+              <td>
+                <Badge value={u.locked ? "locked" : u.active ? "active" : "inactive"} tone={u.locked ? "danger" : "ok"} />
+              </td>
+              <td>
+                {u.locked && can("user.admin") && (
+                  <ReasonForm
+                    label="Unlock reason"
+                    button="Unlock"
+                    busy={act.busy}
+                    onSubmit={async (reason) => {
+                      const r = await act.run(() => api.post(`/api/users/${u.id}/unlock`, { reason }), "Unlocked.");
+                      if (r) void users.reload();
+                    }}
+                  />
+                )}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </Card>
+  );
+}
+
+export default function Governance() {
+  const { can, system } = useAuth();
+  const tabs: [string, string][] = [
+    ["system", "System"],
+    ["config", "Configuration control"],
+    ["users", "Users"],
+  ];
+  if (can("audit.read")) tabs.splice(1, 0, ["audit", "Audit trail"], ["signatures", "Signatures"]);
+  const [tab, setTab] = useState(can("audit.read") ? "audit" : "system");
+  return (
+    <div className="page">
+      <div className="page-head">
+        <h1>Audit & governance</h1>
+        <div className="segmented">
+          {tabs.map(([k, t]) => (
+            <button key={k} className={tab === k ? "active" : ""} onClick={() => setTab(k)}>
+              {t}
+            </button>
+          ))}
+        </div>
+      </div>
+      {tab === "system" && system && (
+        <Card title="System">
+          <KV
+            rows={[
+              ["Product", system.product],
+              ["Data mode", system.data_mode],
+              ["Pilot timezone", system.pilot_timezone],
+              ["Extraction mode", `${system.extraction.mode} — ${system.extraction.label}`],
+              ["Extraction provider", system.extraction.provider],
+              ["Provider verified for client", String(system.extraction.provider_verified_for_client)],
+              ["Gateway", `${system.gateway.target} · ${system.gateway.contract}`],
+              ["E2B(R3) validation", label(system.gateway.e2b_r3_validation)],
+              [
+                "Active configuration",
+                Object.entries<Dict>(system.active_configuration)
+                  .map(([k, v]) => `${label(k)} v${v.version}`)
+                  .join(" · "),
+              ],
+              ["Validation status", system.validation_status],
+            ]}
+          />
+        </Card>
+      )}
+      {tab === "audit" && <AuditTab />}
+      {tab === "signatures" && <SignaturesTab />}
+      {tab === "config" && <ConfigTab />}
+      {tab === "users" && <UsersTab />}
+    </div>
+  );
+}

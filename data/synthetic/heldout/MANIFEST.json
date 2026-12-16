@@ -1,0 +1,10 @@
+{
+ "frozen": true,
+ "generator_version": "heldout-gen-v1",
+ "seed": 20261216,
+ "note": "Frozen before evaluation; rule changes made after viewing results must be reported as such.",
+ "files": {
+  "inputs/intake-heldout.jsonl": "a495e8158ee1ad7fe767184b9f417be96441b0a6fe09194d208d9f313632e560",
+  "labels/expected-heldout.json": "2b54d10c0222cb02533c2174aceb3084c868772b6ea8975a45d3f8a7ca877288"
+ }
+}

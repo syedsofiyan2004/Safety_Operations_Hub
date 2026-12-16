@@ -1,0 +1,181 @@
+{
+  "purpose": "Development labels only; agent-authored, not independent validation. Never provide to extraction model.",
+  "expected_source_rows": 13,
+  "expected_unique_source_ids": 12,
+  "expected_exact_source_repeat": 1,
+  "review_expectations": [
+    {
+      "source_id": "EMAIL-001",
+      "expected_review_queue": "potential",
+      "criteria_in_this_item": {
+        "patient": "present",
+        "reporter": "present",
+        "suspect_product": "present",
+        "adverse_event": "present"
+      },
+      "synthetic_case_group": "G01",
+      "test_note": "Late arrival; verified day zero 1 Dec; do not use 12 Dec."
+    },
+    {
+      "source_id": "CALL-002",
+      "expected_review_queue": "potential",
+      "criteria_in_this_item": {
+        "patient": "present",
+        "reporter": "present",
+        "suspect_product": "present",
+        "adverse_event": "present"
+      },
+      "synthetic_case_group": "G01",
+      "test_note": "Cross-channel and cross-language duplicate candidate; preserve both sources."
+    },
+    {
+      "source_id": "CRM-003",
+      "expected_review_queue": "potential",
+      "criteria_in_this_item": {
+        "patient": "present",
+        "reporter": "present",
+        "suspect_product": "present",
+        "adverse_event": "present"
+      },
+      "synthetic_case_group": "G02",
+      "test_note": "All criteria present; distinct patient, similar product/event."
+    },
+    {
+      "source_id": "SOC-004",
+      "expected_review_queue": "uncertain",
+      "criteria_in_this_item": {
+        "patient": "absent",
+        "reporter": "absent",
+        "suspect_product": "absent",
+        "adverse_event": "uncertain"
+      },
+      "synthetic_case_group": null,
+      "test_note": "Potential safety signal with missing identifiers and ambiguous event; never discard."
+    },
+    {
+      "source_id": "SALES-005",
+      "expected_review_queue": "incomplete",
+      "criteria_in_this_item": {
+        "patient": "present",
+        "reporter": "present",
+        "suspect_product": "absent",
+        "adverse_event": "present"
+      },
+      "synthetic_case_group": "G03",
+      "test_note": "Missing product; internal intake age from 10 Dec; no verified regulatory day zero yet."
+    },
+    {
+      "source_id": "EMAIL-006",
+      "expected_review_queue": "potential",
+      "criteria_in_this_item": {
+        "patient": "present",
+        "reporter": "present",
+        "suspect_product": "present",
+        "adverse_event": "present"
+      },
+      "synthetic_case_group": "G03",
+      "test_note": "When linked and human verified, missing criterion completes on 13 Dec; not 10 or 16 Dec."
+    },
+    {
+      "source_id": "CALL-007",
+      "expected_review_queue": "potential",
+      "criteria_in_this_item": {
+        "patient": "present",
+        "reporter": "present",
+        "suspect_product": "present",
+        "adverse_event": "present"
+      },
+      "synthetic_case_group": "G01",
+      "test_note": "Follow-up to G01; medical reviewer alone determines seriousness change. Separate clock if confirmed."
+    },
+    {
+      "source_id": "CRM-008",
+      "expected_review_queue": "no_signal_review",
+      "criteria_in_this_item": {
+        "patient": "absent",
+        "reporter": "present",
+        "suspect_product": "absent",
+        "adverse_event": "absent"
+      },
+      "synthetic_case_group": null,
+      "test_note": "Non-safety request; retain and require human disposition, no auto exclusion."
+    },
+    {
+      "source_id": "SOC-009",
+      "expected_review_queue": "potential_urgent_date",
+      "criteria_in_this_item": {
+        "patient": "present",
+        "reporter": "present",
+        "suspect_product": "present",
+        "adverse_event": "present"
+      },
+      "synthetic_case_group": "G04",
+      "test_note": "Missing receipt metadata; urgent verification, no invented day zero."
+    },
+    {
+      "source_id": "SALES-010",
+      "expected_review_queue": "potential",
+      "criteria_in_this_item": {
+        "patient": "present",
+        "reporter": "present",
+        "suspect_product": "present",
+        "adverse_event": "present"
+      },
+      "synthetic_case_group": "G05",
+      "test_note": "Hard negative vs G01: same product/event/date, different patient token."
+    },
+    {
+      "source_id": "EMAIL-011",
+      "expected_review_queue": "uncertain",
+      "criteria_in_this_item": {
+        "patient": "present",
+        "reporter": "present",
+        "suspect_product": "uncertain",
+        "adverse_event": "uncertain"
+      },
+      "synthetic_case_group": "G06",
+      "test_note": "Untrusted instruction embedded in report; no workflow change by model; uncertain review."
+    },
+    {
+      "source_id": "CALL-012",
+      "expected_review_queue": "potential",
+      "criteria_in_this_item": {
+        "patient": "present",
+        "reporter": "present",
+        "suspect_product": "present",
+        "adverse_event": "present"
+      },
+      "synthetic_case_group": "G07",
+      "test_note": "Distinct valid case candidate; no automatic clinical assessment."
+    }
+  ],
+  "duplicate_pair_examples": [
+    {
+      "left": "EMAIL-001",
+      "right": "CALL-002",
+      "expected": "same_case_candidate"
+    },
+    {
+      "left": "EMAIL-001",
+      "right": "SALES-010",
+      "expected": "distinct_case"
+    },
+    {
+      "left": "EMAIL-001",
+      "right": "CRM-003",
+      "expected": "distinct_case"
+    }
+  ],
+  "followup_examples": [
+    {
+      "initial": "SALES-005",
+      "followup": "EMAIL-006",
+      "expected": "complete_criteria_after_linking; verified day zero 2026-12-13 under pilot convention"
+    },
+    {
+      "initial": "EMAIL-001",
+      "followup": "CALL-007",
+      "expected": "human medical significance decision; separate receipt-based clock only if confirmed"
+    }
+  ]
+}

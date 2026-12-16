@@ -1,0 +1,82 @@
+# User guide
+
+The banner at the top of every page states the data mode (synthetic only), the extraction mode and
+that the gateway is a local simulator. Times are shown in Europe/Zurich (CET/CEST).
+
+## Operations (everyone)
+
+- **Counters**: overdue, due within 24 h, unknown or unverified dates, uncertain intake, open alerts,
+  duplicate candidates.
+- **Intake reconciliation**: rows received = accepted + exact source repeats + quarantined. "Auto-excluded
+  by system" is always 0.
+- **Alerts**: pre-breach (72 h, 24 h), overdue, unknown day zero, unknown receipt, internal triage
+  target, failed simulated import, open quarantine. Open alerts are listed first, then by severity and
+  due time. Acknowledge with a note; alerts that stay unacknowledged or near breach escalate, and
+  escalated alerts can only be acknowledged by a supervisor. Alerts resolve automatically when the
+  condition clears. Supervisors can run **Evaluate alerts now**; the worker also evaluates periodically.
+- **Prioritised work queue**: unknown dates first, then overdue, due within 24 h, 72 h, on track. Each
+  row states the next action.
+
+## Intake & triage (processor, supervisor)
+
+1. **Import a source batch**: choose the adapter (envelope JSONL, e-mail .eml, call transcript text,
+   CRM CSV, social-vendor JSON, sales form CSV) and upload a synthetic file. The batch table shows the
+   reconciliation. Unreadable or conflicting rows go to **Quarantine** with the raw content and must be
+   resolved with a written resolution.
+2. Open an item. The left side shows the verbatim source with highlighted evidence for each
+   suggestion, the raw record, and the **company receipt** panel (original value, status, Safety
+   handover and import time, which are not used for clocks).
+3. If receipt is unknown or ambiguous, use **Correct receipt** with the verified timestamp (ISO 8601
+   with offset), an evidence reference and a reason. This creates a history entry and recalculates
+   dependent clocks without deleting earlier calculations.
+4. Review the **screening** category and the **extraction suggestions**. They are suggestions only.
+5. **Human disposition**:
+   - **Create case**: confirm each minimum criterion (present / absent / uncertain) with an exact quote
+     from the source, and the case fields. Fields must appear in the source.
+   - **Link to existing case**: as follow-up (separate follow-up clock if a medical reviewer confirms
+     it changes seriousness), duplicate source, or additional information.
+   - **Request information**: records the request and reason; the item stays open.
+   - **Exclude**: requires a reason and your electronic signature. Only a supervisor can reopen.
+
+## Cases & medical review
+
+- **Reporting clocks**: initial and follow-up clocks with day zero, the source that established each
+  criterion, due date and due time (end of the due day in Europe/Zurich), rule version and status
+  (`awaiting_criteria`, `unknown_start`, `provisional`, `verified`, `no_pilot_rule`). Superseded
+  calculations stay in the clock history.
+- **Revise** (processor): change fields or criteria evidence with a reason. Every change creates a new
+  revision; earlier signatures no longer apply.
+- **Processor verification**: sign the current revision (password re-entry).
+- **Medical assessment** (medical reviewer only, after verification): seriousness and criteria,
+  expectedness, causality, rationale, signature. Medical reviewers default to the
+  "verified, awaiting assessment" list.
+- **Follow-up significance** (medical reviewer): for each follow-up, decide whether it changes
+  seriousness, with rationale and signature.
+- **Generate export** (processor, once assessed): creates XML for the current revision and validates
+  it against the demonstrator XSD.
+
+## Duplicates
+
+Each candidate shows both sources side by side, the score and the signals that produced it. Record
+**Same case**, **Not the same case** or **Defer** with a reason. Confirming does not merge anything;
+link the newer source to the case from its triage page.
+
+## SafetyOne gateway (simulator)
+
+- **Release…** (supervisor): signature bound to the export hash; refused if the case changed since the
+  export was generated.
+- **Submit to simulator** / **Retry simulated import**: queued for the worker. Accepted imports show the
+  simulator ACK id; rejected or failed ones show errors, stay outstanding, raise an alert and can be
+  retried.
+- **Simulator status**: received imports and fault injection (`normal`, `reject_next`, `error_next`)
+  for testing rejection and retry paths.
+
+## Audit & governance
+
+- **Audit trail** (auditor, supervisor, admin): filter by actor, action, entity, reference and time;
+  expand before/after values; **Verify chain integrity** recomputes the hash chain.
+- **Signatures**: every signature with meaning, record, revision and content hash.
+- **Configuration control**: propose a change (JSON validated against a strict schema) → **Run regression
+  tests** → independent supervisor **Sign approval** (not the proposer) → **Activate**. Superseded
+  versions offer **Propose rollback**, which follows the same path.
+- **Users**: roles and lock state; administrators unlock with a reason.

@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+sqlalchemy
+pg8000
+alembic
+pydantic
+pydantic-settings
+argon2-cffi
+lxml
+defusedxml
+httpx
+python-multipart
+tzdata

@@ -1,0 +1,4 @@
+form_id,rep_contact_at,submitted_to_safety_at,language,report_text,synthetic
+SF-201,2026-12-09T15:30:00+01:00,2026-12-15T17:00:00+01:00,en,"Rep visit: R-SYN-201 mentioned that P-SYN-201 developed dizziness after starting Biologic-Y.",true
+SF-202,2026-12-12,2026-12-15T08:45:00+01:00,es,"El médico R-SYN-202 comentó que el paciente P-SYN-202 tuvo fiebre tras Biologic-X.",true
+SF-203,2026-12-15T10:00:00+01:00,2026-12-15T10:30:00+01:00,it,"R-SYN-203 chiede materiale informativo su Biologic-Z. Nessun evento avverso.",true

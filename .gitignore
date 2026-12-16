@@ -1,0 +1,34 @@
+# Secrets and local runtime state
+.env
+.env.*
+!.env.example
+.local/
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+*.egg-info/
+
+# Node
+node_modules/
+dist/
+e2e/test-results/
+e2e/playwright-report/
+e2e/.auth/
+
+# Generated load-test inputs (reproducible from scripts)
+data/synthetic/load/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Agent / governance working files kept local to the workstation
+AGENTS.md
+.cursor/
