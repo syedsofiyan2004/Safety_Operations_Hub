@@ -34,18 +34,24 @@ def _envelope(n: int, raw: str, *, source_id, channel, language, company_receive
               narrative, receipt_evidence=None) -> ParsedRow:
     if not source_id or not str(source_id).strip():
         return _err(n, raw, "missing_source_id", "Record has no source identifier")
-    if not narrative or not str(narrative).strip():
+    if narrative is None or not str(narrative).strip():
         return _err(n, raw, "missing_content", "Record has no narrative content")
+    text = str(narrative)
+    if "\x00" in text or "\x00" in raw:
+        return _err(n, raw[:2000], "binary_or_null_bytes", "Record contains null bytes and cannot be trusted as text")
     if channel not in CHANNELS:
         return _err(n, raw, "unknown_channel", f"Channel '{channel}' is not one of the configured channels")
+    lang = (language or "").strip().lower() or None
+    if lang and lang not in LANGUAGES:
+        return _err(n, raw, "unsupported_language", f"Language '{lang}' is outside the configured languages")
     return ParsedRow(n, raw, {
         "source_id": str(source_id).strip(),
         "channel": channel,
-        "language": (language or "").strip().lower() or None,
+        "language": lang,
         "company_received_at": company_received_at,
         "safety_received_at": safety_received_at,
         "receipt_evidence": receipt_evidence,
-        "narrative": str(narrative),
+        "narrative": text,
     })
 
 
@@ -80,7 +86,11 @@ def _csv_rows(data: str, channel: str, mapping: dict[str, str]) -> list[ParsedRo
         return [_err(1, data[:2000], "missing_columns", f"CSV header lacks columns: {', '.join(missing)}")]
     for n, rec in enumerate(reader, start=2):
         raw = json.dumps(rec, ensure_ascii=False, sort_keys=True)
-        if rec.get("synthetic", "true").strip().lower() != "true":
+        if "synthetic" not in rec or not str(rec.get("synthetic") or "").strip():
+            rows.append(_err(n, raw, "not_marked_synthetic",
+                             "Pilot requires an explicit synthetic=true marker; missing marker is not accepted"))
+            continue
+        if str(rec.get("synthetic")).strip().lower() != "true":
             rows.append(_err(n, raw, "not_marked_synthetic", "Pilot accepts only rows marked synthetic=true"))
             continue
         rows.append(_envelope(

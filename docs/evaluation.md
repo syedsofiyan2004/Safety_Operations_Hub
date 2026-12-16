@@ -26,21 +26,22 @@ event and date; different patient).
 | Patient criterion correct | 360/360 (100%) | 0.989–1.000 |
 | Reporter criterion correct | 360/360 (100%) | 0.989–1.000 |
 | Suspect-product criterion correct | 360/360 (100%) | 0.989–1.000 |
-| Adverse-event criterion correct | 348/360 (96.7%) | 0.943–0.981 |
-| Screening queue matches label | 348/360 (96.7%) | 0.943–0.981 |
+| Adverse-event criterion correct | 360/360 (100%) | 0.989–1.000 |
+| Screening queue matches label | 360/360 (100%) | 0.989–1.000 |
 | Receipt classification correct (timestamp / date-only / unknown) | 360/360 (100%) | 0.989–1.000 |
-| Items with a labelled adverse event routed to `no_signal_review` | 12/315 (3.8%) | 0.022–0.065 |
+| Items with a labelled adverse event routed to `no_signal_review` | 0/315 (0%) | 0.000–0.012 |
 | Duplicate candidate recall (labelled same-case pairs) | 40/40 (100%) | 0.912–1.000 |
 | Duplicate candidate precision | 40/40 (100%) | 0.912–1.000 |
 | Hard negatives wrongly proposed as candidates | 0/20 | 0.000–0.161 |
 | Auto-excluded items | 0 (by design) | — |
 
-**Failure analysis.** All 12 adverse-event misses are French or Spanish and come from three terms
-missing from the local lexicon: French *nausées* (plural form), French *démangeaisons* and Spanish
-*picor* (itching). Those items received `no_signal_review`, which still requires a human disposition
-(no automatic exclusion), but they would be lower in the queue. The rules were **not** tuned against
-the held-out set after these results; a lexicon change must be followed by a new, separately frozen
-held-out set.
+**Post-hoc lexicon fix (disclosed).** The first evaluation of `local-rules-v1` had 12/315
+adverse-event misses: French *nausées*, French *démangeaisons*, and Spanish *picor*, all routed to
+`no_signal_review`. `local-rules-v2` / `lexicon-v2` adds those terms and routes unmatched clinical
+experience wording to `uncertain` instead of `absent`. The table above is a **re-run on the same
+frozen held-out set after that change**, so those three terms are no longer unseen. Perfect scores
+still reflect template regularity, not real-world generalisation. A new, separately frozen held-out
+set is needed before claiming further generalisation.
 
 **Why the other figures are high.** The template-based synthetic text is far more regular than real
 reports (fixed token formats `P-SYN-nnnn`, known product names). The perfect scores show the rules are

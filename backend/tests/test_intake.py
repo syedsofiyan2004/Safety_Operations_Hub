@@ -1,6 +1,6 @@
 import json
 
-from conftest import FIXTURES, dev_items_by_source, run_worker_extraction
+from conftest import FIXTURES, PASSWORD, dev_items_by_source, run_worker_extraction
 
 DEV = FIXTURES / "synthetic/development/inputs/intake-development.jsonl"
 LABELS = FIXTURES / "synthetic/development/labels/expected-review-development.json"
@@ -60,10 +60,17 @@ def test_malformed_conflicting_and_unsynthetic_rows_are_quarantined_not_lost(log
                                             "missing_source_id", "conflicting_source_id"}
     x3 = dev_items_by_source(api)["X-3"]
     assert x3["receipt_status"] == "ambiguous_offset" and x3["urgent"]
-    # Resolution needs a reason and is attributable.
-    assert api.post(f"/api/intake/quarantine/{q[0]['id']}/resolve", {"resolution": "short"}).status_code == 422
-    r = api.post(f"/api/intake/quarantine/{q[0]['id']}/resolve", {"resolution": "Confirmed corrupt export line; vendor re-send requested"})
+    # Resolution needs a signed authorised disposition (reason + password + kind).
+    assert api.post(f"/api/intake/quarantine/{q[0]['id']}/resolve", {
+        "resolution": "short", "resolution_kind": "authorised_disposition", "password": PASSWORD}).status_code == 422
+    assert api.post(f"/api/intake/quarantine/{q[0]['id']}/resolve", {
+        "resolution": "Confirmed corrupt export line; vendor re-send requested",
+        "resolution_kind": "authorised_disposition"}).status_code == 422
+    r = api.post(f"/api/intake/quarantine/{q[0]['id']}/resolve", {
+        "resolution": "Confirmed corrupt export line; vendor re-send requested",
+        "resolution_kind": "authorised_disposition", "password": PASSWORD})
     assert r.status_code == 200 and r.json()["resolved_by"] == api.user["id"]
+    assert r.json()["resolution_kind"] == "authorised_disposition" and r.json()["signature_id"]
 
 
 def test_all_channel_adapters(login):

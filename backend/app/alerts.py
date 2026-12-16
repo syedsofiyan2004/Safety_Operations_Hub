@@ -12,7 +12,18 @@ from sqlalchemy.orm import Session
 
 from . import audit, clocks, config_control
 from .clock import utcnow
-from .models import Alert, Case, Export, ImportAttempt, IntakeItem, IntakeQuarantine, ReportingClock, User
+from .models import (
+    Alert,
+    Case,
+    CaseRevision,
+    Export,
+    FollowupDecision,
+    ImportAttempt,
+    IntakeItem,
+    IntakeQuarantine,
+    ReportingClock,
+    User,
+)
 
 PENDING_ITEM_STATES = ("awaiting_screening", "in_review", "info_requested")
 ROLE_FOR_CASE = {"open": "processor", "verified": "medical_reviewer", "assessed": "supervisor",
@@ -43,6 +54,32 @@ class _Evaluator:
             audit.record(self.db, None, "alert_generated", "alert", a.id, entity_ref=key,
                          after={"kind": kind, "severity": severity, "role": role, "due_at": due_at},
                          system_actor="alert-engine")
+            return a
+        if a.status == "resolved":
+            # Condition recurred after clearing — reopen rather than staying invisible.
+            a.status = "open"
+            a.resolved_at = None
+            a.acknowledged_by = None
+            a.acknowledged_at = None
+            a.ack_note = None
+            a.escalated_at = None
+            a.escalation_reason = None
+            a.generated_at = self.now
+            a.message = message
+            a.severity = severity
+            a.due_at = due_at
+            a.responsible_role = role
+            a.case_id = case_id
+            a.intake_item_id = item_id
+            self.created += 1
+            audit.record(self.db, None, "alert_reopened", "alert", a.id, entity_ref=key,
+                         after={"kind": kind, "severity": severity, "role": role, "due_at": due_at},
+                         system_actor="alert-engine")
+        else:
+            # Keep message/due current while the condition remains active.
+            a.message = message
+            if due_at is not None:
+                a.due_at = due_at
         return a
 
     def maybe_escalate(self, a: Alert, due_at: datetime | None) -> None:
@@ -122,15 +159,54 @@ class _Evaluator:
                 continue
             last = atts[-1]
             if last.status in ("rejected", "error"):
-                self.ensure(f"import:{exp.id}:{last.attempt_no}", "import_failed", "high",
-                            f"{exp.export_ref} simulated import attempt {last.attempt_no} {last.status} - case remains outstanding",
-                            "processor", case_id=exp.case_id)
+                a = self.ensure(f"import:{exp.id}:failed", "import_failed", "high",
+                                f"{exp.export_ref} simulated import attempt {last.attempt_no} {last.status} - case remains outstanding",
+                                "processor", case_id=exp.case_id,
+                                due_at=(last.completed_at or last.requested_at) + timedelta(
+                                    hours=self.policy.get("import_retry_target_hours", 4)))
+                self.maybe_escalate(a, a.due_at)
+            elif last.status == "queued":
+                a = self.ensure(f"import:{exp.id}:queued", "import_queued", "warning",
+                                f"{exp.export_ref} simulated import attempt {last.attempt_no} still queued",
+                                "processor", case_id=exp.case_id)
+                self.maybe_escalate(a, None)
+
+    def incomplete_cases(self) -> None:
+        """Cases with unfinished safety obligations stay visible even after a prior simulated ACK."""
+        for case in self.db.execute(select(Case)).scalars():
+            incomplete = list(self.db.execute(select(ReportingClock).where(
+                ReportingClock.case_id == case.id, ReportingClock.superseded_at.is_(None),
+                ReportingClock.completed_at.is_(None))).scalars())
+            crev = self.db.execute(select(CaseRevision).where(
+                CaseRevision.case_id == case.id,
+                CaseRevision.revision == case.current_revision)).scalar_one_or_none()
+            pending_fu = []
+            if crev is not None:
+                pending_fu = [i for i in crev.data.get("followups", []) if not self.db.execute(
+                    select(FollowupDecision.id).where(FollowupDecision.case_id == case.id,
+                                                      FollowupDecision.intake_item_id == i)).first()]
+            # Normal open/verified cases are already on the work queue via clocks/intake alerts.
+            # Flag cases that look "done" or export-ready while obligations remain.
+            stuck = bool(pending_fu) or (case.status == "import_accepted" and bool(incomplete))
+            if not stuck:
+                continue
+            a = self.ensure(
+                f"case:{case.id}:incomplete", "incomplete_case", "high",
+                f"{case.case_ref}: active safety obligation remains "
+                f"({len(incomplete)} open clock(s), {len(pending_fu)} pending follow-up decision(s))",
+                ROLE_FOR_CASE.get(case.status, "processor"), case_id=case.id)
+            due_clocks = [c for c in incomplete if c.due_at is not None]
+            lead = min(due_clocks, key=lambda c: c.due_at) if due_clocks else None
+            self.maybe_escalate(a, lead.due_at if lead else None)
 
     def quarantine(self) -> None:
-        for q in self.db.execute(select(IntakeQuarantine).where(IntakeQuarantine.status == "open")).scalars():
-            self.ensure(f"quarantine:{q.id}", "quarantine_open", "high",
-                        f"Quarantined row {q.row_number} in batch {q.batch_id}: {q.error_code} - review required",
-                        "processor")
+        for q in self.db.execute(select(IntakeQuarantine).where(
+                IntakeQuarantine.status.in_(("open", "awaiting_reprocess")))).scalars():
+            a = self.ensure(f"quarantine:{q.id}", "quarantine_open", "high",
+                            f"Quarantined row {q.row_number} in batch {q.batch_id}: {q.error_code} "
+                            f"({q.status}) - signed disposition or recovery required",
+                            "processor")
+            self.maybe_escalate(a, None)
 
     def resolve_cleared(self) -> int:
         n = 0
@@ -149,6 +225,7 @@ def evaluate(db: Session, now: datetime | None = None) -> dict:
     ev.clocks()
     ev.intake()
     ev.imports()
+    ev.incomplete_cases()
     ev.quarantine()
     resolved = ev.resolve_cleared()
     return {"evaluated_at": ev.now, "created": ev.created, "escalated": ev.escalated, "resolved": resolved}

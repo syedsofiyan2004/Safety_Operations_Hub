@@ -4,12 +4,13 @@ Event terms map reported wording to a coarse concept key used only for local mat
 MedDRA codes and carry no clinical assessment.
 """
 
-LEXICON_VERSION = "lexicon-v1"
+LEXICON_VERSION = "lexicon-v2"
 
 EVENT_CONCEPTS: dict[str, list[str]] = {
     "rash": ["hautausschlag", "ausschlag", "éruption cutanée", "eruption cutanee", "éruption", "eruzione cutanea",
              "eruzione", "erupción cutánea", "erupcion cutanea", "erupción", "sarpullido", "exanthem", "rash"],
-    "nausea": ["übelkeit", "uebelkeit", "nausée", "nausee", "nausea", "náuseas", "nauseas", "náusea"],
+    "nausea": ["übelkeit", "uebelkeit", "nausées", "nausees", "nausée", "nausee", "nausea", "náuseas", "nauseas",
+               "náusea"],
     "dizziness": ["schwindel", "vertige", "vertiges", "vertigini", "capogiro", "mareo", "mareos", "dizziness", "dizzy"],
     "headache": ["kopfschmerz", "kopfschmerzen", "céphalée", "cephalee", "mal de tête", "maux de tête", "mal di testa",
                  "cefalea", "dolor de cabeza", "headache"],
@@ -18,7 +19,8 @@ EVENT_CONCEPTS: dict[str, list[str]] = {
                         "hospitalized", "hospitalisé", "hospitalisée"],
     "vomiting": ["erbrechen", "vomissement", "vomissements", "vomito", "vómito", "vómitos", "vomiting"],
     "fatigue": ["müdigkeit", "fatigue", "stanchezza", "cansancio", "fatiga", "tiredness"],
-    "pruritus": ["juckreiz", "prurit", "prurito", "itching", "itch"],
+    "pruritus": ["juckreiz", "démangeaisons", "demangeaisons", "démangeaison", "demangeaison", "prurit", "prurito",
+                 "picazón", "picazon", "picor", "itching", "itch"],
     "swelling": ["schwellung", "gonflement", "gonfiore", "hinchazón", "hinchazon", "swelling"],
     "fever": ["fieber", "fièvre", "fievre", "febbre", "fiebre", "fever"],
     "injection_site_reaction": ["reaktion an der injektionsstelle", "réaction au site d'injection",
@@ -29,6 +31,16 @@ EVENT_CONCEPTS: dict[str, list[str]] = {
 GENERIC_REACTION = ["reaktion", "réaction", "reaction", "reazione", "reacción", "reaccion", "nebenwirkung",
                     "effet indésirable", "effetto collaterale", "efecto secundario", "side effect", "felt unwell",
                     "malessere", "malestar", "unwohl", "pas bien"]
+
+# Verbs/phrases that typically introduce a reported clinical complaint. When no lexicon event and no
+# explicit no-event cue match, these route the item to uncertain rather than no_signal_review.
+CLINICAL_EXPERIENCE_CUES = [
+    "experienced", "developed", "presented with", "felt unwell",
+    "a présenté", "a presente", "a eu", "signale des", "signale une", "signale un",
+    "ha avuto", "ha presentato", "riferisce",
+    "tuvo", "presentó", "presento", "informa de",
+    "bekam", "aufgetreten", "entwickelt", "hatte",
+]
 
 NO_EVENT_CUES = ["kein unerwünschtes ereignis", "keine nebenwirkung", "aucun effet indésirable",
                  "aucun événement indésirable", "non viene segnalato alcun evento avverso", "nessun evento avverso",

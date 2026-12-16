@@ -114,8 +114,15 @@ def compute_initial(data: dict, items: dict[int, object], assessment: dict | Non
 def compute_followup(item, assessment: dict | None, verified: bool, rules: dict) -> dict:
     tz = ZoneInfo(rules["timezone"])
     p = receipt_point(item, tz)
-    basis = {"rule_version": rules["rule_version"], "followup_item": p.item_ref, "receipt_kind": p.status,
-             "assumption": rules["expedited_rule"]["assumption_label"]}
+    basis = {
+        "rule_version": rules["rule_version"],
+        "followup_item": p.item_ref,
+        "receipt_kind": p.status,
+        "receipt_instant": p.instant.isoformat() if p.instant else None,
+        "receipt_local_date": p.local_date.isoformat() if p.local_date else None,
+        "assessment_context": assessment,
+        "assumption": rules["expedited_rule"]["assumption_label"],
+    }
     if p.status == "unknown":
         return {"status": "unknown_start", "day_zero_at": None, "day_zero_local_date": None,
                 "due_date": None, "due_at": None, "basis": basis}

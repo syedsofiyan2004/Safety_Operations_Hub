@@ -502,7 +502,8 @@ export default function CaseDetail() {
         title="Reviewed exports (SOH-ICSR-DEMO-1.0, simulator only)"
         actions={
           can("export.generate") &&
-          c.status === "assessed" && (
+          c.status === "assessed" &&
+          !(d.export_blockers ?? []).length && (
             <button
               disabled={exportAct.busy}
               data-testid="generate-export"
@@ -519,6 +520,13 @@ export default function CaseDetail() {
           )
         }
       >
+        {(d.export_blockers ?? []).length > 0 && (
+          <ul className="notes danger-text" data-testid="export-blockers">
+            {(d.export_blockers as string[]).map((b) => (
+              <li key={b}>{b}</li>
+            ))}
+          </ul>
+        )}
         <ErrorBox error={exportAct.error} />
         <Notice message={exportAct.message} />
         {(d.exports ?? []).length === 0 ? (

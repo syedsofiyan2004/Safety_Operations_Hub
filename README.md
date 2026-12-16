@@ -58,7 +58,7 @@ Reset all local data: `docker compose down -v` (removes only this project's volu
 
 | `SOH_EXTRACTION_MODE` | Behaviour |
 |---|---|
-| `fixture` (default) | Deterministic local rules (`local-rules-v1`). No AI inference, no network. |
+| `fixture` (default) | Deterministic local rules (`local-rules-v2`). No AI inference, no network. |
 | `external_dev` | Anthropic Messages API, **development only**, synthetic data only, pseudonymised payload, fail-closed identifier gate. Not described as the client-approved provider. |
 | `approved` | Fails closed (no external call) unless `SOH_LLM_PROVIDER_VERIFIED_FOR_CLIENT` is set after verification of EU hosting, retention and training terms. |
 
@@ -67,7 +67,7 @@ Only the `worker` container receives `ANTHROPIC_API_KEY` and only it is attached
 ## Tests
 
 ```powershell
-docker compose --profile test run --rm tests                 # backend: 58 tests (pytest)
+docker compose --profile test run --rm tests                 # backend: 74 tests (pytest)
 cd frontend; npm ci; npm run build                           # type-check and production build
 cd e2e; npm ci; npx playwright test                          # browser path against the running stack (uses local Edge)
 ```

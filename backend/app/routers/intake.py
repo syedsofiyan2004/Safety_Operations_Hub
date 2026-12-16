@@ -155,7 +155,8 @@ def exclude(item_id: int, body: ExcludeIn, user: User = Depends(require("intake.
     item = intake.lock_item(db, item_id, body.expected_version)
     if item.status not in cases.REVIEWABLE_ITEM_STATES:
         raise HTTPException(409, f"Item is not open for triage (status {item.status})")
-    sig = sign(db, user, body.password, "intake_exclusion", "intake_item", item.id, item.version, item.checksum)
+    sig = sign(db, user, body.password, "intake_exclusion", "intake_item", item.id, item.version, item.checksum,
+               decision={"reason": body.reason, "item_ref": item.item_ref, "source_id": item.source_id})
     before = {"status": item.status}
     item.status = "excluded"
     item.disposition = "excluded"
@@ -251,10 +252,13 @@ def quarantine(_: User = Depends(require("read")), db: Session = Depends(get_db)
 
 class ResolveIn(BaseModel):
     resolution: str = Field(max_length=2000)
+    resolution_kind: str = Field(description="authorised_disposition or recover_for_reprocessing")
+    password: str
 
 
 @router.post("/quarantine/{qid}/resolve")
 def resolve(qid: int, body: ResolveIn, user: User = Depends(require("intake.review")), db: Session = Depends(get_db)):
-    q = intake.resolve_quarantine(db, user, qid, body.resolution)
+    q = intake.resolve_quarantine(db, user, qid, body.resolution, resolution_kind=body.resolution_kind,
+                                  password=body.password)
     db.commit()
     return row(q)

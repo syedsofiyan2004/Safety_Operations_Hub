@@ -11,7 +11,7 @@ Requirement-level evidence is in [traceability.csv](traceability.csv).
 
 | Suite | Count | Result | Command |
 |---|---|---|---|
-| Backend (pytest, real PostgreSQL, controlled clock) | 58 | 58 passed | `docker compose --profile test run --rm tests` |
+| Backend (pytest, real PostgreSQL, controlled clock) | 74 | 74 passed | `docker compose --profile test run --rm tests` |
 | Frontend type-check and production build | — | passed | `cd frontend; npm ci; npm run build` |
 | Browser end-to-end (Playwright, Edge, running stack) | 2 | 2 passed | `cd e2e; npm ci; npx playwright test` |
 | Held-out evaluation (360 synthetic records) | — | see [evaluation.md](evaluation.md) | `scripts/heldout/evaluate_heldout.py` |
@@ -33,9 +33,11 @@ plus server-side RBAC denials.
   and of company receipt (affiliates, partners, vendors) must be confirmed by PV/QA.
 
 **Extraction**
-- Fixture mode uses a deterministic multilingual lexicon. Held-out evaluation found vocabulary gaps
-  (French *nausées*, *démangeaisons*; Spanish *picor*). Unknown event wording yields "absent", which
-  routes the item to `no_signal_review` rather than `uncertain`. A human still disposes of every item.
+- Fixture mode uses a deterministic multilingual lexicon (`lexicon-v2`). Known gaps from the first
+  held-out pass (French *nausées*, *démangeaisons*; Spanish *picor*) were added post-hoc; see
+  `docs/evaluation.md`. Unmatched clinical experience wording now yields `uncertain` (human review)
+  rather than `absent` / `no_signal_review`. Explicit no-event cues still yield `absent`. A human
+  still disposes of every item; nothing is auto-excluded.
 - The external LLM adapter has not been exercised against a live provider in this environment; the
   configured key was rejected. No external-versus-local comparison exists.
 - The pseudonymisation gate is pattern-based. It blocks common identifier formats but cannot guarantee
@@ -48,11 +50,18 @@ plus server-side RBAC denials.
 **Signatures and identity**
 - Password re-entry only; no second factor, no corporate identity provider, no password policy beyond
   generated demo passwords, no session concurrency limits.
+- Clinical, disposition, quarantine and export-release signatures bind a canonical decision payload
+  into the content hash (`signatures.decision_payload`).
+- Database triggers reject mutation of intake narrative/raw_record/checksum/source_id and quarantine
+  raw evidence. Operational columns (status, screening) remain updatable.
 - Demo credentials are stored in a local plain-text file for the pilot.
 
 **Gateway**
 - `SOH-ICSR-DEMO-1.0` is a demonstrator schema; the simulator's business rules are illustrative. The
   real SafetyOne interface, acknowledgement semantics and E2B(R3) mapping are unknown.
+- Exports are blocked when follow-up decisions, unknown receipts or essential fields remain open;
+  superseded exports cannot be released, queued or transmitted. Historical simulator ACKs are kept.
+  Clock completion is limited to the clocks listed on that export (`covered_clocks`).
 
 **Operations and scale**
 - Batch upload is synchronous (about 40 s for 4,200 rows); a background import job with progress is

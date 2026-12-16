@@ -15,7 +15,10 @@ function ExportRow({ e, onDone }: { e: Dict; onDone: () => void }) {
   const last = attempts[attempts.length - 1];
   const stale = e.case_revision !== e.case_current_revision;
   const canSubmit =
-    e.status === "released" && can("import.submit") && (!last || ["rejected", "error"].includes(last.status));
+    e.status === "released" &&
+    !stale &&
+    can("import.submit") &&
+    (!last || ["rejected", "error", "cancelled"].includes(last.status));
 
   const showXml = async () => {
     if (xml !== null) return setXml(null);

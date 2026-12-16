@@ -90,10 +90,18 @@ def queue(db: Session, now: datetime | None = None, mine: User | None = None) ->
             "next_action": "Verify receipt evidence and triage" if due is None else "Triage: verify criteria and disposition",
             "owner": None,
         })
-    for case in db.execute(select(Case).where(Case.status != "import_accepted")).scalars():
-        clks = db.execute(select(ReportingClock).where(ReportingClock.case_id == case.id,
-                                                       ReportingClock.superseded_at.is_(None),
-                                                       ReportingClock.completed_at.is_(None))).scalars().all()
+    for case in db.execute(select(Case)).scalars():
+        clks = list(db.execute(select(ReportingClock).where(ReportingClock.case_id == case.id,
+                                                            ReportingClock.superseded_at.is_(None),
+                                                            ReportingClock.completed_at.is_(None))).scalars())
+        rev = db.execute(select(CaseRevision).where(CaseRevision.case_id == case.id,
+                                                    CaseRevision.revision == case.current_revision)).scalar_one()
+        pending_fu = [i for i in rev.data.get("followups", []) if not db.execute(
+            select(FollowupDecision.id).where(FollowupDecision.case_id == case.id,
+                                              FollowupDecision.intake_item_id == i)).first()]
+        # Fully closed cases with no remaining obligation leave the active queue.
+        if case.status == "import_accepted" and not clks and not pending_fu:
+            continue
         initial = next((c for c in clks if c.clock_type == "initial"), None)
         unknown = any(c.status == "unknown_start" for c in clks)
         dues = [c for c in clks if c.due_at is not None]
@@ -111,14 +119,19 @@ def queue(db: Session, now: datetime | None = None, mine: User | None = None) ->
             "receipt_status": initial.status if initial else None,
             "due_at": lead.due_at if lead else None,
             "due_kind": f"pilot rule, {lead.clock_type} clock ({lead.status})" if lead else "no clock",
-            "risk": risk, "urgent": unknown, "next_action": _case_next_action(db, case, initial),
+            "risk": risk, "urgent": unknown or bool(pending_fu),
+            "next_action": _case_next_action(db, case, initial),
             "owner": users.get(case.created_by),
         })
-    for q in db.execute(select(IntakeQuarantine).where(IntakeQuarantine.status == "open")).scalars():
+    for q in db.execute(select(IntakeQuarantine).where(
+            IntakeQuarantine.status.in_(("open", "awaiting_reprocess")))).scalars():
         rows.append({"kind": "quarantine", "id": q.id, "ref": f"Q-{q.id}", "source_id": None, "channel": None,
-                     "language": None, "stage": q.error_code, "status": "open", "receipt": None,
+                     "language": None, "stage": q.error_code, "status": q.status, "receipt": None,
                      "receipt_status": None, "due_at": None, "due_kind": "quarantined row", "risk": "unknown",
-                     "urgent": True, "next_action": "Review quarantined row", "owner": None})
+                     "urgent": True,
+                     "next_action": ("Signed recovery/reprocessing required" if q.status == "awaiting_reprocess"
+                                     else "Signed disposition or recovery required"),
+                     "owner": None})
     far = datetime.max.replace(tzinfo=now.tzinfo)
     rows.sort(key=lambda r: (RISK_RANK[r["risk"]], r["due_at"] or far, r["ref"]))
     return rows

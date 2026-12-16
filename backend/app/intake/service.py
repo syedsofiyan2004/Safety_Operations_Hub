@@ -160,7 +160,19 @@ def correct_receipt(db: Session, user: User, item_id: int, expected_version: int
     return item
 
 
-def resolve_quarantine(db: Session, user: User, qid: int, resolution: str) -> IntakeQuarantine:
+QUARANTINE_KINDS = {
+    "authorised_disposition": "resolved",
+    "recover_for_reprocessing": "awaiting_reprocess",
+}
+
+
+def resolve_quarantine(db: Session, user: User, qid: int, resolution: str, *,
+                       resolution_kind: str, password: str) -> IntakeQuarantine:
+    """Leave quarantine only via signed authorised disposition or recovery for reprocessing."""
+    from ..signatures import sign
+
+    if resolution_kind not in QUARANTINE_KINDS:
+        raise HTTPException(422, "resolution_kind must be authorised_disposition or recover_for_reprocessing")
     if len(resolution.strip()) < 10:
         raise HTTPException(422, "A resolution note of at least 10 characters is required")
     q = db.get(IntakeQuarantine, qid, with_for_update=True)
@@ -168,10 +180,26 @@ def resolve_quarantine(db: Session, user: User, qid: int, resolution: str) -> In
         raise HTTPException(404, "Quarantine record not found")
     if q.status != "open":
         raise HTTPException(409, "Quarantine record already resolved")
-    q.status = "resolved"
-    q.resolution = resolution
+    decision = {
+        "resolution_kind": resolution_kind,
+        "resolution": resolution.strip(),
+        "error_code": q.error_code,
+        "batch_id": q.batch_id,
+        "row_number": q.row_number,
+    }
+    # Bind to an evidence fingerprint of the immutable quarantined raw record.
+    import hashlib
+    evidence_hash = hashlib.sha256(q.raw_record.encode("utf-8")).hexdigest()
+    sig = sign(db, user, password, "quarantine_disposition", "quarantine", q.id, 1, evidence_hash,
+               decision=decision)
+    q.status = QUARANTINE_KINDS[resolution_kind]
+    q.resolution = resolution.strip()
+    q.resolution_kind = resolution_kind
+    q.signature_id = sig.id
     q.resolved_by = user.id
     q.resolved_at = utcnow()
     audit.record(db, user, "quarantine_resolved", "quarantine", q.id, reason=resolution,
-                 after={"error_code": q.error_code, "batch_id": q.batch_id, "row": q.row_number})
+                 signature_id=sig.id,
+                 after={"error_code": q.error_code, "batch_id": q.batch_id, "row": q.row_number,
+                        "resolution_kind": resolution_kind, "status": q.status})
     return q

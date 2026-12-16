@@ -75,6 +75,7 @@ def case_detail(case_id: int, _: User = Depends(require("read")), db: Session = 
                         for a in assessments],
         "followup_decisions": [row(d) for d in decisions],
         "pending_followups": [i for i in rev.data.get("followups", []) if i not in {d.intake_item_id for d in decisions}],
+        "export_blockers": cases.export_blockers(db, case),
         "clocks": [row(c) for c in clocks_all if c.superseded_at is None],
         "clock_history": [row(c) for c in clocks_all if c.superseded_at is not None],
         "exports": [row(e, {"xml"}) | {"attempts": [row(a) for a in db.execute(

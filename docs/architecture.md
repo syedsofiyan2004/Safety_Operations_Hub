@@ -54,8 +54,14 @@ configuration (`clock_rules`) under change control.
 reviewer signs that it changes seriousness. The initial clock is preserved.
 
 **Signatures.** Re-authentication with the user's password, a stated meaning, and binding to record
-type, id, revision and content hash. Any later revision makes earlier signatures non-applicable and
-requires new ones; the UI and API show `applies_to_current_revision`.
+type, id, revision and content hash. Clinical, disposition, quarantine and export-release signatures
+also bind a canonical `decision_payload` into the hash. Any later revision makes earlier signatures
+non-applicable and requires new ones; the UI and API show `applies_to_current_revision`.
+
+**Export readiness.** `export_blockers` refuses generate/release/submit/transmit while follow-up
+decisions, unknown receipts, awaiting criteria or essential fields remain. Non-accepted exports are
+superseded on case revision; the worker revalidates and cancels stale queued attempts. ACK history is
+append-only. An accepted import completes only the clocks listed in `export.covered_clocks`.
 
 **Audit.** Append-only table, hash-chained (`prev_hash` → `hash`), serialised with a transaction-scoped
 advisory lock, written in the business transaction. Runtime role has INSERT/SELECT only; a trigger
@@ -91,3 +97,6 @@ Extraction runs and clocks record the exact configuration revision used.
 Append-only (runtime INSERT/SELECT, triggers block mutation): `audit_events`, `signatures`,
 `case_revisions`, `medical_assessments`, `followup_decisions`, `receipt_corrections`, `case_sources`,
 `intake_source_repeats`, `extraction_runs`.
+
+Immutable source evidence (UPDATE of narrative/raw_record/checksum/source_id blocked by trigger):
+`intake_items`. Quarantine raw/error columns similarly protected; status/resolution remain updatable.

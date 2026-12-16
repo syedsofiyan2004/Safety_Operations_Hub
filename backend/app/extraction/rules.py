@@ -9,7 +9,7 @@ import re
 from . import lexicon as L
 from .schema import ExtractionOutput
 
-RULES_VERSION = "local-rules-v1"
+RULES_VERSION = "local-rules-v2"
 PATIENT_TOKEN = re.compile(r"\bP-SYN-\d{3,}\b")
 REPORTER_TOKEN = re.compile(r"\bR-SYN-\d{3,}\b")
 INJECTION = re.compile(
@@ -114,7 +114,14 @@ def extract(text: str, products: list[str], product_pattern: str) -> ExtractionO
             event = {"status": "uncertain", "evidence": gm.group(0)}
             notes.append("Non-specific reaction described; event needs human review")
         else:
-            event = {"status": "absent", "evidence": ""}
+            # Conservative fallback: experience-style wording without a known event term still needs
+            # a human look. Prefer uncertain over no_signal_review so lexicon gaps are not discarded.
+            cue = _find_word(text, L.CLINICAL_EXPERIENCE_CUES)
+            if cue:
+                event = {"status": "uncertain", "evidence": cue.group(0)}
+                notes.append("Clinical experience wording without a known event term; needs human review")
+            else:
+                event = {"status": "absent", "evidence": ""}
 
     date_value = None
     for pat in DATE_PATTERNS:

@@ -189,6 +189,7 @@ const MEANING_TEXT: Record<string, string> = {
   intake_exclusion: "I confirm this intake item is excluded from case processing for the stated reason.",
   export_release: "I release this exact export revision to the SafetyOne import simulator.",
   config_approval: "I independently approve this tested configuration revision.",
+  quarantine_disposition: "I authorise disposition or recovery of this quarantined source row.",
 };
 
 export function SignatureFields({ meaning, password, setPassword }: {

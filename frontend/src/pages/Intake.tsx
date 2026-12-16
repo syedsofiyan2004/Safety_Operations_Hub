@@ -2,7 +2,7 @@ import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { api, type Dict } from "../api";
 import { useAuth } from "../auth";
-import { Badge, Card, Empty, ErrorBox, Notice, ReasonForm, fmtTime, label } from "../components";
+import { Badge, Card, Empty, ErrorBox, Notice, SignatureFields, fmtTime, label } from "../components";
 import { useAction, useResource } from "../hooks";
 
 const FILTERS: [string, string][] = [
@@ -51,6 +51,68 @@ function Upload({ onDone }: { onDone: () => void }) {
       </button>
       <ErrorBox error={act.error} />
       <Notice message={act.message} />
+    </form>
+  );
+}
+
+function QuarantineResolveForm({
+  qid,
+  busy,
+  run,
+  onDone,
+}: {
+  qid: number;
+  busy?: boolean;
+  run: (fn: () => Promise<unknown>, msg?: string) => Promise<unknown>;
+  onDone: () => void;
+}) {
+  const [resolution, setResolution] = useState("");
+  const [kind, setKind] = useState("authorised_disposition");
+  const [password, setPassword] = useState("");
+  return (
+    <form
+      className="stack"
+      data-testid="quarantine-resolve-form"
+      onSubmit={async (e) => {
+        e.preventDefault();
+        const r = await run(
+          () =>
+            api.post(`/api/intake/quarantine/${qid}/resolve`, {
+              resolution,
+              resolution_kind: kind,
+              password,
+            }),
+          "Quarantine disposition signed.",
+        );
+        if (r) {
+          setResolution("");
+          setPassword("");
+          onDone();
+        }
+      }}
+    >
+      <label>
+        Resolution kind
+        <select value={kind} onChange={(e) => setKind(e.target.value)} data-testid="quarantine-kind">
+          <option value="authorised_disposition">Authorised disposition (close without intake)</option>
+          <option value="recover_for_reprocessing">Recover for reprocessing</option>
+        </select>
+      </label>
+      <label>
+        Resolution note
+        <textarea
+          value={resolution}
+          minLength={10}
+          maxLength={2000}
+          required
+          onChange={(e) => setResolution(e.target.value)}
+          data-testid="quarantine-resolution"
+        />
+      </label>
+      <SignatureFields meaning="quarantine_disposition" password={password} setPassword={setPassword} />
+      <button type="submit" disabled={busy}>
+        Sign and resolve
+      </button>
     </form>
   );
 }
@@ -201,17 +263,18 @@ export default function Intake() {
                   <div className="small">{q.error_detail}</div>
                   <pre className="raw">{q.raw_record}</pre>
                   {q.status === "open" && can("intake.review") ? (
-                    <ReasonForm
-                      label="Resolution (what was done with this row)"
-                      button="Resolve"
+                    <QuarantineResolveForm
+                      qid={q.id}
                       busy={qAct.busy}
-                      onSubmit={async (resolution) => {
-                        const r = await qAct.run(() => api.post(`/api/intake/quarantine/${q.id}/resolve`, { resolution }));
-                        if (r) reload();
-                      }}
+                      run={qAct.run}
+                      onDone={reload}
                     />
                   ) : (
-                    q.resolution && <div className="small muted">Resolution: {q.resolution}</div>
+                    q.resolution && (
+                      <div className="small muted">
+                        {label(q.resolution_kind)}: {q.resolution}
+                      </div>
+                    )
                   )}
                 </li>
               ))}

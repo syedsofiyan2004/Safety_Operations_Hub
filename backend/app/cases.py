@@ -8,6 +8,7 @@ reviewer through a re-authenticated signature.
 import copy
 import hashlib
 from typing import Literal
+from zoneinfo import ZoneInfo
 
 from fastapi import HTTPException
 from pydantic import BaseModel, ConfigDict, Field
@@ -31,7 +32,7 @@ from .models import (
     Signature,
     User,
 )
-from .signatures import sign
+from .signatures import canonical_decision_hash, sign
 
 CRITERIA = clocks.CRITERIA
 REVIEWABLE_ITEM_STATES = ("in_review", "info_requested")
@@ -129,6 +130,32 @@ def linked_items(db: Session, case: Case) -> list[IntakeItem]:
                            .where(CaseSource.case_id == case.id).order_by(IntakeItem.id)).scalars())
 
 
+def supersede_stale_exports(db: Session, case: Case) -> list[str]:
+    """Mark non-accepted released/validated exports as superseded when the case revision advances.
+
+    Historical import attempts and acknowledgements on those exports are retained (append-only).
+    Queued attempts on superseded exports are cancelled so they are never transmitted.
+    """
+    refs: list[str] = []
+    for exp in db.execute(select(Export).where(
+            Export.case_id == case.id,
+            Export.status.in_(("validated", "failed_validation", "released", "pending")))).scalars():
+        accepted = db.execute(select(ImportAttempt.id).where(
+            ImportAttempt.export_id == exp.id, ImportAttempt.status == "accepted")).first()
+        if accepted:
+            continue
+        if exp.status != "superseded":
+            refs.append(exp.export_ref)
+            exp.status = "superseded"
+        for att in db.execute(select(ImportAttempt).where(
+                ImportAttempt.export_id == exp.id, ImportAttempt.status.in_(("queued", "sending")))).scalars():
+            att.status = "cancelled"
+            att.completed_at = utcnow()
+            att.simulator_response = {"error": "export_superseded",
+                                      "detail": "Case changed; queued attempt cancelled without transmission"}
+    return refs
+
+
 def _new_revision(db: Session, user: User, case: Case, data: dict, reason: str) -> CaseRevision:
     case.current_revision += 1
     case.updated_at = utcnow()
@@ -136,7 +163,47 @@ def _new_revision(db: Session, user: User, case: Case, data: dict, reason: str) 
                        change_reason=reason, created_by=user.id, created_at=case.updated_at)
     db.add(rev)
     db.flush()
+    superseded = supersede_stale_exports(db, case)
+    if superseded:
+        audit.record(db, user, "exports_superseded", "case", case.id, entity_ref=case.case_ref,
+                     revision=rev.revision, reason=reason, after={"exports": superseded})
     return rev
+
+
+def export_blockers(db: Session, case: Case) -> list[str]:
+    """Reasons an export must not be generated, released or transmitted for the current revision."""
+    blockers: list[str] = []
+    rev = current_revision(db, case)
+    if case.status not in ("assessed", "released"):
+        blockers.append(f"case status is {case.status}; verified medical assessment required")
+    if not _valid_signature(db, case, rev, "case_verification"):
+        blockers.append("current revision lacks a valid verification signature")
+    if not valid_assessment(db, case, rev):
+        blockers.append("current revision lacks a valid medical assessment signature")
+    pending_fu = [i for i in rev.data.get("followups", []) if not db.execute(
+        select(FollowupDecision.id).where(FollowupDecision.case_id == case.id,
+                                          FollowupDecision.intake_item_id == i)).first()]
+    if pending_fu:
+        blockers.append(f"follow-up decision required for item(s) {pending_fu}")
+    for clk in db.execute(select(ReportingClock).where(
+            ReportingClock.case_id == case.id, ReportingClock.superseded_at.is_(None),
+            ReportingClock.completed_at.is_(None))).scalars():
+        if clk.status == "unknown_start":
+            blockers.append(f"{clk.clock_type} clock has unresolved company receipt (unknown_start)")
+        if clk.status == "awaiting_criteria":
+            blockers.append(f"{clk.clock_type} clock is awaiting minimum criteria")
+    for item in linked_items(db, case):
+        if item.receipt_status not in clocks.KNOWN_RECEIPT and item.receipt_status != "date_only":
+            # date_only is usable; unknown/ambiguous/unparseable on a linked source blocks export
+            if item.receipt_status in ("unknown", "ambiguous_offset", "unparseable", "future"):
+                blockers.append(f"linked source {item.item_ref} has unresolved receipt ({item.receipt_status})")
+    missing_fields = [k for k in ("patient_token", "reporter_token", "suspect_product")
+                      if not (rev.data.get("fields") or {}).get(k)]
+    if missing_fields:
+        blockers.append("essential fields missing: " + ", ".join(missing_fields))
+    if not (rev.data.get("fields") or {}).get("event_terms"):
+        blockers.append("essential fields missing: event_terms")
+    return blockers
 
 
 def lock_case(db: Session, case_id: int, expected_revision: int) -> Case:
@@ -279,6 +346,16 @@ def _valid_signature(db: Session, case: Case, rev: CaseRevision, meaning: str) -
     ).order_by(Signature.id.desc())).scalars().first()
 
 
+def _assessment_decision(a: MedicalAssessment) -> dict:
+    return {
+        "seriousness": a.seriousness,
+        "seriousness_criteria": list(a.seriousness_criteria or []),
+        "expectedness": a.expectedness,
+        "causality": a.causality,
+        "rationale": a.rationale,
+    }
+
+
 def valid_assessment(db: Session, case: Case, rev: CaseRevision) -> MedicalAssessment | None:
     a = db.execute(select(MedicalAssessment).where(MedicalAssessment.case_id == case.id,
                                                    MedicalAssessment.case_revision == rev.revision)
@@ -286,7 +363,10 @@ def valid_assessment(db: Session, case: Case, rev: CaseRevision) -> MedicalAsses
     if a is None:
         return None
     sig = db.get(Signature, a.signature_id)
-    return a if sig and sig.content_hash == rev.content_hash else None
+    if sig is None:
+        return None
+    expected = canonical_decision_hash(rev.content_hash, _assessment_decision(a))
+    return a if sig.content_hash == expected else None
 
 
 def verify_case(db: Session, user: User, case_id: int, expected_revision: int, password: str) -> Case:
@@ -317,7 +397,15 @@ def assess(db: Session, user: User, case_id: int, body: AssessmentInput) -> Case
         raise HTTPException(409, "Case revision must be verified by a processor before medical assessment")
     if valid_assessment(db, case, rev):
         raise HTTPException(409, "This revision already has a signed medical assessment")
-    sig = sign(db, user, body.password, "medical_assessment", "case", case.id, rev.revision, rev.content_hash)
+    decision = {
+        "seriousness": body.seriousness,
+        "seriousness_criteria": list(body.seriousness_criteria),
+        "expectedness": body.expectedness,
+        "causality": body.causality,
+        "rationale": body.rationale,
+    }
+    sig = sign(db, user, body.password, "medical_assessment", "case", case.id, rev.revision, rev.content_hash,
+               decision=decision)
     a = MedicalAssessment(case_id=case.id, case_revision=rev.revision, seriousness=body.seriousness,
                           seriousness_criteria=list(body.seriousness_criteria), expectedness=body.expectedness,
                           causality=body.causality, rationale=body.rationale, assessed_by=user.id,
@@ -344,14 +432,34 @@ def decide_followup(db: Session, user: User, case_id: int, expected_revision: in
     if db.execute(select(FollowupDecision.id).where(FollowupDecision.case_id == case.id,
                                                     FollowupDecision.intake_item_id == item_id)).first():
         raise HTTPException(409, "A decision has already been recorded for this follow-up")
-    sig = sign(db, user, password, "followup_significance", "case", case.id, rev.revision, rev.content_hash)
+    assessment = valid_assessment(db, case, rev)
+    rules = config_control.active(db, "clock_rules")
+    item = db.get(IntakeItem, item_id)
+    receipt = clocks.receipt_point(item, ZoneInfo(rules.content["timezone"]))
+    receipt_snapshot = {
+        "item_ref": item.item_ref,
+        "receipt_status": item.receipt_status,
+        "company_received_at": item.company_received_at.isoformat() if item.company_received_at else None,
+        "company_received_date": item.company_received_date.isoformat() if item.company_received_date else None,
+        "receipt_kind": receipt.status,
+        "evidence": item.receipt_evidence,
+    }
+    assessment_snapshot = _assessment_dict(assessment)
+    decision = {"item_id": item_id, "changes_seriousness": changes_seriousness, "rationale": rationale,
+                "assessment_snapshot": assessment_snapshot, "receipt_snapshot": receipt_snapshot,
+                "rule_version": rules.content["rule_version"]}
+    sig = sign(db, user, password, "followup_significance", "case", case.id, rev.revision, rev.content_hash,
+               decision=decision)
     db.add(FollowupDecision(case_id=case.id, intake_item_id=item_id, case_revision=rev.revision,
-                            changes_seriousness=changes_seriousness, rationale=rationale, decided_by=user.id,
-                            decided_at=sig.signed_at, signature_id=sig.id))
+                            changes_seriousness=changes_seriousness, rationale=rationale,
+                            assessment_snapshot=assessment_snapshot, receipt_snapshot=receipt_snapshot,
+                            rule_version=rules.content["rule_version"], config_revision_id=rules.id,
+                            decided_by=user.id, decided_at=sig.signed_at, signature_id=sig.id))
     db.flush()
     audit.record(db, user, "followup_decision_signed", "case", case.id, entity_ref=case.case_ref,
                  revision=rev.revision, reason=rationale, signature_id=sig.id,
-                 after={"item_id": item_id, "changes_seriousness": changes_seriousness})
+                 after={"item_id": item_id, "changes_seriousness": changes_seriousness,
+                        "rule_version": rules.content["rule_version"]})
     refresh(db, case, user)
     return case
 
@@ -372,7 +480,13 @@ def compute_clock_set(db: Session, case: Case) -> list[dict]:
     decisions = db.execute(select(FollowupDecision).where(FollowupDecision.case_id == case.id,
                                                           FollowupDecision.changes_seriousness.is_(True))).scalars()
     for d in decisions:
-        fu = clocks.compute_followup(items[d.intake_item_id], _assessment_dict(assessment), verified, rules.content)
+        # Prefer the assessment context frozen at the follow-up decision so initial and follow-up
+        # obligations remain independent if later assessments change.
+        snap = d.assessment_snapshot if d.assessment_snapshot is not None else _assessment_dict(assessment)
+        fu = clocks.compute_followup(items[d.intake_item_id], snap, verified, rules.content)
+        if d.receipt_snapshot:
+            fu["basis"] = {**fu.get("basis", {}), "decision_receipt_snapshot": d.receipt_snapshot,
+                           "decision_rule_version": d.rule_version}
         out.append({**fu, "clock_type": "followup", "source_intake_item_id": d.intake_item_id})
     for c in out:
         c["rule_version"] = rules.content["rule_version"]
