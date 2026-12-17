@@ -1,10 +1,13 @@
 """Durable database-backed worker: batch imports, extraction jobs, simulated imports and alert evaluation.
 
 Each step runs in its own transaction (batch imports commit per chunk). A crash leaves jobs in their previous
-durable state, so they are picked up again on restart (queued/processing batches, pending extraction,
-queued or in-flight imports).
+durable state, so they are picked up again on restart (queued/processing batches, pending or stale-claimed
+extraction, queued or in-flight imports). Alert evaluation runs on its own thread and interval, so slow
+imports, extraction or provider calls cannot delay deadline alerts; extraction makes external calls with
+no transaction open, so it never holds the audit lock that alert writes need.
 """
 import logging
+import threading
 import time
 
 from . import alerts
@@ -46,21 +49,50 @@ def run_transmissions() -> int:
         return 0
 
 
+def run_extraction() -> int:
+    try:
+        return extraction.run_extraction_jobs(get_sessionmaker())
+    except Exception as exc:
+        log.error("worker step extraction failed: %s", type(exc).__name__)
+        return 0
+
+
+def evaluate_alerts() -> int:
+    return step("alerts", lambda db: alerts.evaluate(db)["created"])
+
+
 def run_once() -> dict:
-    return {
-        "intake_rows": run_imports(),
-        "extracted": step("extraction", extraction.process_pending),
-        "imports": run_transmissions(),
-        "alerts": step("alerts", lambda db: alerts.evaluate(db)["created"]),
-    }
+    return {"intake_rows": run_imports(), "extracted": run_extraction(), "imports": run_transmissions()}
+
+
+def alert_loop(stop: threading.Event, interval: float) -> None:
+    while not stop.is_set():
+        started = time.monotonic()
+        created = evaluate_alerts()
+        if created:
+            log.info("alert cycle created=%s", created)
+        stop.wait(max(0.0, interval - (time.monotonic() - started)))
+
+
+def start_alert_thread(stop: threading.Event) -> threading.Thread:
+    t = threading.Thread(target=alert_loop, args=(stop, get_settings().alert_interval_seconds),
+                         name="soh-alerts", daemon=True)
+    t.start()
+    return t
 
 
 def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
     s = get_settings()
-    log.info("worker starting: extraction_mode=%s external_key_present=%s provider_verified=%s",
-             s.extraction_mode, api_key_present(), s.llm_provider_verified_for_client)
+    log.info("worker starting: extraction_mode=%s provider=%s external_key_present=%s provider_verified=%s "
+             "alert_interval=%ss", s.extraction_mode, s.llm_provider, api_key_present(s.llm_provider),
+             s.llm_provider_verified_for_client, s.alert_interval_seconds)
+    stop = threading.Event()
+    alert_thread = start_alert_thread(stop)
     while True:
+        if not alert_thread.is_alive():  # never run without deadline alerts
+            log.error("alert thread stopped; restarting")
+            alert_thread = start_alert_thread(stop)
         result = run_once()
         busy = result["intake_rows"] or result["extracted"] or result["imports"]
         if any(result.values()):

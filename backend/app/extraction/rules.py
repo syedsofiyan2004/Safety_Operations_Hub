@@ -9,7 +9,7 @@ import re
 from . import lexicon as L
 from .schema import ExtractionOutput
 
-RULES_VERSION = "local-rules-v2"
+RULES_VERSION = "local-rules-v3"
 PATIENT_TOKEN = re.compile(r"\bP-SYN-\d{3,}\b")
 REPORTER_TOKEN = re.compile(r"\bR-SYN-\d{3,}\b")
 INJECTION = re.compile(
@@ -121,7 +121,11 @@ def extract(text: str, products: list[str], product_pattern: str) -> ExtractionO
                 event = {"status": "uncertain", "evidence": cue.group(0)}
                 notes.append("Clinical experience wording without a known event term; needs human review")
             else:
-                event = {"status": "absent", "evidence": ""}
+                # 'absent' requires an explicit no-event statement: the lexicon is never complete, so not
+                # recognising an event term is not evidence that no event was reported.
+                event = {"status": "uncertain", "evidence": ""}
+                notes.append("No known event term and no explicit no-event statement; adverse event not "
+                             "confirmed absent")
 
     date_value = None
     for pat in DATE_PATTERNS:

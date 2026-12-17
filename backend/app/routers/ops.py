@@ -7,7 +7,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import and_, case, func, or_, select
 from sqlalchemy.orm import Session
 
-from .. import alerts, assignments, audit, work
+from .. import alerts, assignments, audit, timings, work
 from ..paging import Page, count
 from ..clock import utcnow
 from ..config import get_settings
@@ -32,6 +32,9 @@ def queue(response: Response, q: str | None = None, risk: str | None = None, kin
           assignee: str | None = None, role: str | None = None, page: Page = Depends(),
           user: User = Depends(require("read")), db: Session = Depends(get_db)):
     rows = work.filter_queue(work.queue(db), user, q=q, risk=risk, kind=kind, assignee=assignee, role=role)
+    manual = timings.manual_item_ids(db, user)
+    rows = [r | {"stage": "hidden (manual timing)", "urgent": None} if r["kind"] == "intake" and r["id"] in manual
+            else r for r in rows]
     page.headers(response, len(rows))
     return page.slice(rows)
 
@@ -124,9 +127,9 @@ def evaluate(user: User = Depends(require("alert.evaluate")), db: Session = Depe
     return result
 
 
-def _item_brief(db: Session, item_id: int) -> dict:
+def _item_brief(db: Session, item_id: int, hidden: set[int] = frozenset()) -> dict:
     i = db.get(IntakeItem, item_id)
-    run = db.get(ExtractionRun, i.latest_extraction_id) if i.latest_extraction_id else None
+    run = db.get(ExtractionRun, i.latest_extraction_id) if i.latest_extraction_id and i.id not in hidden else None
     case = db.get(Case, i.case_id) if i.case_id else None
     return {"id": i.id, "item_ref": i.item_ref, "source_id": i.source_id, "channel": i.channel,
             "language": i.language, "narrative": i.narrative, "status": i.status, "version": i.version,
@@ -136,12 +139,14 @@ def _item_brief(db: Session, item_id: int) -> dict:
 
 
 @router.get("/duplicates")
-def duplicates(status: str | None = None, _: User = Depends(require("read")), db: Session = Depends(get_db)):
+def duplicates(status: str | None = None, user: User = Depends(require("read")), db: Session = Depends(get_db)):
     q = select(DuplicateCandidate).order_by(DuplicateCandidate.status.desc(), DuplicateCandidate.score.desc())
     if status:
         q = q.where(DuplicateCandidate.status == status)
+    hidden = timings.manual_item_ids(db, user)
     return {"algorithm_version": ALGORITHM_VERSION, "threshold": THRESHOLD,
-            "candidates": [row(d) | {"left": _item_brief(db, d.left_item_id), "right": _item_brief(db, d.right_item_id)}
+            "candidates": [row(d) | {"left": _item_brief(db, d.left_item_id, hidden),
+                                     "right": _item_brief(db, d.right_item_id, hidden)}
                            for d in db.execute(q).scalars()]}
 
 

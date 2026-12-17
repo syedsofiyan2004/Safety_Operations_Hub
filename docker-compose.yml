@@ -3,7 +3,9 @@ name: safety-ops-hub
 x-backend-env: &backend-env
   SOH_DATABASE_URL: postgresql+pg8000://soh_app:${SOH_APP_DB_PASSWORD:?run scripts/init_env.py}@db:5432/soh
   SOH_EXTRACTION_MODE: ${SOH_EXTRACTION_MODE:-fixture}
+  SOH_LLM_PROVIDER: ${SOH_LLM_PROVIDER:-anthropic}
   SOH_LLM_MODEL: ${SOH_LLM_MODEL:-}
+  SOH_LLM_BASE_URL: ${SOH_LLM_BASE_URL:-}
   SOH_LLM_PROVIDER_VERIFIED_FOR_CLIENT: "false"
   SOH_SIMULATOR_URL: http://simulator:8100
   OTEL_SDK_DISABLED: "true"
@@ -53,7 +55,9 @@ services:
     command: ["python", "-m", "app.worker"]
     environment:
       <<: *backend-env
+      SOH_LLM_API_KEY: ${SOH_LLM_API_KEY:-}
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
     depends_on:
       migrate: { condition: service_completed_successfully }
     networks: [core, egress]

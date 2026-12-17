@@ -3,7 +3,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import Text, cast, or_, select
 from sqlalchemy.orm import Session
 
-from .. import cases
+from .. import cases, evidence
 from ..db import get_db
 from ..paging import Page, count, text_filter
 from .intake import assignee_filter
@@ -170,3 +170,11 @@ def create_export(case_id: int, body: ExportIn, user: User = Depends(require("ex
 def linkable(case_id: int, _: User = Depends(require("read")), db: Session = Depends(get_db)):
     return [row(i, {"raw_record", "narrative"}) for i in db.execute(
         select(IntakeItem).where(IntakeItem.status.in_(cases.REVIEWABLE_ITEM_STATES))).scalars()]
+
+
+@router.post("/{case_id}/evidence-pack")
+def evidence_pack(case_id: int, user: User = Depends(require("read")), db: Session = Depends(get_db)):
+    data, digest, name = evidence.case_pack(db, user, case_id)
+    db.commit()
+    return Response(data, media_type="application/zip",
+                    headers={"content-disposition": f'attachment; filename="{name}"', "x-content-sha256": digest})

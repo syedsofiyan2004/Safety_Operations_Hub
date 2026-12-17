@@ -19,7 +19,7 @@ from . import audit, clocks
 from .audit import canonical
 from .clock import utcnow
 from .extraction import rules as local_rules
-from .extraction.provider import PROMPT_VERSION
+from .extraction.provider import PROMPT_VERSION, PROVIDERS
 from .extraction.schema import SCHEMA_VERSION
 from .models import ConfigRevision, User
 from .signatures import sign
@@ -33,8 +33,9 @@ class ExtractionConfig(Strict):
     prompt_version: str
     schema_version: str
     local_rules_version: str
-    external_provider: Literal["anthropic"]
+    external_provider: Literal["anthropic", "openai_compatible"]
     external_model: str = Field(default="", max_length=128)
+    external_base_url: str = Field(default="", max_length=256)
     known_products: list[str] = Field(min_length=1)
     product_pattern: str = ""
 
@@ -42,6 +43,13 @@ class ExtractionConfig(Strict):
     @classmethod
     def compiles(cls, v: str) -> str:
         re.compile(v)
+        return v
+
+    @field_validator("external_base_url")
+    @classmethod
+    def https_endpoint(cls, v: str) -> str:
+        if v and not re.match(r"^https://[A-Za-z0-9.-]+(:\d+)?(/[\w./-]*)?$", v):
+            raise ValueError("external_base_url must be an https:// URL without credentials or query")
         return v
 
 
@@ -75,14 +83,15 @@ class AlertPolicy(Strict):
 SCHEMAS = {"extraction": ExtractionConfig, "clock_rules": ClockRules, "alert_policy": AlertPolicy}
 
 
-def defaults(llm_model: str) -> dict[str, dict]:
+def defaults(llm_model: str, llm_provider: str = "anthropic", llm_base_url: str = "") -> dict[str, dict]:
     return {
         "extraction": {
             "prompt_version": PROMPT_VERSION,
             "schema_version": SCHEMA_VERSION,
             "local_rules_version": local_rules.RULES_VERSION,
-            "external_provider": "anthropic",
+            "external_provider": llm_provider if llm_provider in PROVIDERS else "anthropic",
             "external_model": llm_model,
+            "external_base_url": llm_base_url,
             "known_products": ["Biologic-X", "Biologic-Y", "Biologic-Z"],
             "product_pattern": r"Biologic-[A-Z]",
         },
@@ -124,9 +133,9 @@ def active(db: Session, key: str) -> ConfigRevision:
     return rev
 
 
-def seed(db: Session, llm_model: str) -> None:
+def seed(db: Session, llm_model: str, llm_provider: str = "anthropic", llm_base_url: str = "") -> None:
     now = utcnow()
-    for key, content in defaults(llm_model).items():
+    for key, content in defaults(llm_model, llm_provider, llm_base_url).items():
         exists = db.execute(select(ConfigRevision.id).where(ConfigRevision.config_key == key)).first()
         if exists:
             continue
@@ -232,6 +241,10 @@ def _extraction_suite(content: dict) -> list[dict]:
         for crit, exp in expected.items():
             got = getattr(out.criteria, crit).status
             results.append({"check": f"local rules {crit} on smoke text", "passed": got == exp})
+    unseen = local_rules.extract("Reporter R-SYN-902 says P-SYN-902 developed hiccups after %s." % products[0],
+                                 products, pattern)
+    results.append({"check": "unrecognised event wording is never marked absent",
+                    "passed": unseen.criteria.adverse_event.status != "absent"})
     return results
 
 

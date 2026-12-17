@@ -126,10 +126,7 @@ def login():
 def run_worker_extraction():
     from app.extraction import service
 
-    with get_sessionmaker()() as s:
-        n = service.process_pending(s, limit=1000)
-        s.commit()
-    return n
+    return service.run_extraction_jobs(get_sessionmaker(), budget_seconds=300)
 
 
 def simulator_transport():

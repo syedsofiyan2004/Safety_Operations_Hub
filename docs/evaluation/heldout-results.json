@@ -10,7 +10,7 @@
   "authorship": "Agent-authored synthetic data; same author as the rules (held-out, not independent)."
  },
  "system_under_test": {
-  "extraction": "local-rules-v2",
+  "extraction": "local-rules-v3",
   "duplicates": "dup-rules-v1",
   "duplicate_threshold": 0.5,
   "mode": "fixture (local rules, no AI)"
@@ -44,12 +44,12 @@
    ]
   },
   "adverse_event": {
-   "k": 360,
+   "k": 345,
    "n": 360,
-   "rate": 1.0,
+   "rate": 0.958,
    "ci95": [
-    0.989,
-    1.0
+    0.932,
+    0.975
    ]
   }
  },
@@ -66,23 +66,25 @@
    "present->present": 285
   },
   "adverse_event": {
-   "absent->absent": 45,
+   "absent->absent": 30,
+   "absent->uncertain": 15,
    "present->present": 270,
    "uncertain->uncertain": 45
   }
  },
  "screening_queue_accuracy": {
-  "k": 360,
+  "k": 345,
   "n": 360,
-  "rate": 1.0,
+  "rate": 0.958,
   "ci95": [
-   0.989,
-   1.0
+   0.932,
+   0.975
   ]
  },
  "screening_confusion": {
   "incomplete->incomplete": 60,
-  "no_signal_review->no_signal_review": 45,
+  "no_signal_review->no_signal_review": 30,
+  "no_signal_review->uncertain": 15,
   "potential->potential": 200,
   "potential_urgent_date->potential_urgent_date": 10,
   "uncertain->uncertain": 45
@@ -149,19 +151,19 @@
   },
   "en": {
    "n": 72,
-   "queue_accuracy": 1.0,
+   "queue_accuracy": 0.944,
    "patient_accuracy": 1.0,
    "reporter_accuracy": 1.0,
    "suspect_product_accuracy": 1.0,
-   "adverse_event_accuracy": 1.0
+   "adverse_event_accuracy": 0.944
   },
   "es": {
    "n": 73,
-   "queue_accuracy": 1.0,
+   "queue_accuracy": 0.849,
    "patient_accuracy": 1.0,
    "reporter_accuracy": 1.0,
    "suspect_product_accuracy": 1.0,
-   "adverse_event_accuracy": 1.0
+   "adverse_event_accuracy": 0.849
   },
   "fr": {
    "n": 73,
@@ -181,5 +183,5 @@
   }
  },
  "injection_records": 16,
- "evaluated_at": "2026-12-16T16:53:08+00:00"
+ "evaluated_at": "2026-12-17T03:25:39+00:00"
 }

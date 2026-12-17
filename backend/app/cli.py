@@ -44,7 +44,8 @@ def seed(owner_url: str, credentials_path: str | None) -> list[tuple[str, str, s
                 db.add(User(username=username, display_name=name, role=role, password_hash=hash_password(pw),
                             active=True, failed_attempts=0, created_at=utcnow()))
                 created.append((username, role, pw))
-        config_control.seed(db, get_settings().llm_model)
+        s = get_settings()
+        config_control.seed(db, s.llm_model, s.llm_provider, s.llm_base_url)
         db.commit()
     if created and credentials_path:
         p = Path(credentials_path)

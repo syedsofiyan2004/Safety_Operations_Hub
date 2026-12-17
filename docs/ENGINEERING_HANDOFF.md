@@ -4,18 +4,85 @@ Living note for the next implementer. Prefer this over rediscovering intent from
 Details of behaviour and limits live in `README.md`, `docs/architecture.md`, `docs/user-guide.md`,
 `docs/traceability.csv`, and `docs/validation-and-limitations.md`.
 
-## Current state (phase: operational workflows)
+## Current state (phase: AI-assisted workflow and evidence, 17 Dec 2026)
 
 | Item | Value |
 |---|---|
 | Repo | local + `origin` → `https://github.com/syedsofiyan2004/Safety_Operations_Hub.git` |
-| Scope | R01–R15 PASS; R16 PARTIAL (no evidence-pack export, no accessibility audit) |
-| Backend tests | **93 passed** (`docker compose --profile test run --rm tests`, ~90 s) |
-| Frontend | `tsc --noEmit` clean; production build passed in the Docker image |
-| Playwright | **3 passed** against the rebuilt live stack (core path, RBAC, operations workflow) |
-| Load test | 12,600 / 12,600 rows reconciled through the background import path |
-| Migration | `0003_operational_workflows` applied by the `migrate` service |
-| Data | synthetic only; fixture extraction default (`local-rules-v2`) |
+| Scope | R01–R15 PASS; R16 PARTIAL (evidence packs done; WCAG not audited) |
+| Backend tests | **103 passed** in the full suite, plus the new local-rules regression test added afterwards |
+| Frontend | `tsc --noEmit` clean; **not rebuilt in Docker this phase** |
+| Playwright | **not re-run this phase** (last: 3 passed on the 0003 stack) |
+| Migration | `0004_assisted_extraction_and_evidence` passes in the test DB; **not yet applied to the demo DB** |
+| Extraction | fixture default `local-rules-v3`; external dev adapters ready but **no valid key** |
+| Data | synthetic only |
+
+## This phase (AI-assisted pharmacovigilance workflow)
+
+What was done, and where:
+
+1. **Configurable LLM extraction** (`extraction/provider.py`, `extraction/service.py`). Two adapters:
+   `anthropic` (`/v1/messages`) and `openai_compatible` (`/chat/completions`). Select with
+   `SOH_LLM_PROVIDER`, `SOH_LLM_MODEL`, `SOH_LLM_BASE_URL` (https only), and the key in
+   `SOH_LLM_API_KEY` (or the provider-specific variable; worker container only). Extraction is two-phase:
+   claim the item, call the provider with **no DB transaction open**, then record the outcome. Every
+   external result is anchored to the source text and merged with local rules; a disagreement becomes
+   `uncertain`. Timeouts, HTTP errors, invalid output and schema violations fall back to local rules
+   (`fallback_used`, visible in the UI and in the audit). Fixture mode and the policy block send no
+   network calls; approved mode fails closed while the provider is unverified for the client.
+   **No valid key was available**: the Anthropic key is rejected, and the OpenAI probe (one
+   user-approved call) returned 401. No further probes were made. The provider is not verified for
+   EU hosting, zero retention or no training.
+2. **Critical alerts are independent of extraction** (`worker.py`). Alerts run on their own thread
+   (`soh-alerts`, every `SOH_ALERT_INTERVAL_SECONDS`, restarted if it dies); extraction has a time budget.
+   `test_slow_provider_does_not_delay_alerts` blocks the provider call and asserts the alerts are still created.
+3. **Receipt-clock evidence fixes** (`clocks.py`, `screening.py`, `intake/service.py`, `cases.py`).
+   - If the Safety handover is earlier than company receipt, day zero conservatively uses the earlier
+     point, and export is blocked until the receipt is corrected.
+   - Corrections are validated and trigger a re-screen. A correction later than the handover is refused.
+   - The raw Safety receipt and its status are preserved.
+   - The export blocker for implausible future receipts uses the correct status name.
+   - `corrections` is stored as JSONB.
+4. **Manual-versus-assisted timing** (`timings.py`, `routers/intake.py`, ItemWorkbench `TimingPanel`).
+   - The server assigns each timed task to the manual or assisted arm, balanced per processor.
+   - Manual tasks hide all suggestions, screening category and urgency in the item, list, queue and duplicate views.
+   - Server wall time runs to disposition; client-reported active time is capped at wall time.
+   - Sessions can be abandoned with a reason.
+   - The KPI reports `insufficient_sample` until there are 10 tasks per arm, then the reduction with a bootstrap CI.
+     The 40% target counts as met only if the CI lower bound is ≥ 40%.
+   - **No human sessions have been run.**
+5. **KPIs** (`work.metrics`): triage within 24 h at case and item level, with exclusions listed
+   explicitly; handover-delay distribution and channel breakdown; duplicate decision precision; auto-exclusions measured
+   from signatures; effort KPI. Shown on the Operations page.
+6. **Evidence packs** (`evidence.py`):
+   - Case pack: `POST /api/cases/{id}/evidence-pack` (any reader).
+   - Inspection pack: `POST /api/inspection-pack` (auditor, supervisor or admin).
+   - Each is a ZIP with `MANIFEST.json` (per-file SHA-256), a synthetic-data label and an audit chain
+     check. Generating one is audited (`evidence_pack_generated`, with the ZIP hash).
+   - Download buttons are on Case detail and Governance → Audit.
+7. **Held-out v2 and a safety fix.** A new frozen set (committed before evaluation) exposed 107/320
+   safety signals routed to `no_signal_review`. The cause was a closed-world "absent" default. `local-rules-v3`
+   makes "absent" require an explicit no-event statement. The post-hoc re-runs show 0/320 (v2) and 0/315 (v1)
+   at the cost of over-triage. Full disclosure and figures are in `docs/evaluation.md`.
+
+New tests: `test_assisted_workflow.py` (7), `test_extraction.py` (fallback, disagreement, OpenAI adapter,
+slow provider), `test_local_rules.py::test_unrecognised_event_without_cue_is_uncertain_not_absent`,
+and a new config smoke check ("unrecognised event wording is never marked absent").
+
+### Not done this phase (open)
+
+- **End-to-end demonstration dataset** (delayed handovers, incomplete then follow-up, duplicates,
+  follow-ups changing seriousness, at-risk cases near due, unknown receipts, malformed rows). Not built.
+  Planned design: a stdlib host script `scripts/demo/seed_demo.py` that renders scenario definitions
+  with times relative to now and drives the real API through nginx (`/api/auth/login` and the
+  `x-csrf-token` header). It reads passwords from `.local/demo-credentials.txt` and never prints them.
+  Endpoints are listed in `backend/tests/test_workflow.py`.
+- `docker compose up -d --build` (applies 0004 to the demo DB), the frontend Docker build, and the
+  Playwright re-run. New UI elements need e2e coverage (timing panel, evidence pack buttons, metrics).
+- Propose and approve an `extraction` config revision recording `local_rules_version: local-rules-v3`
+  through change control. Existing installs still show v2 in the active config; runs record v3.
+- External-model comparison on held-out v2 (needs a valid, client-approved key).
+- Duplicate detection without shared tokens (0/15 on v2) and recognition of non-token patient and reporter descriptions.
 
 ### Startup
 
@@ -25,7 +92,7 @@ docker compose up -d --build
 # UI http://127.0.0.1:8080 — passwords in .local/demo-credentials.txt (gitignored)
 ```
 
-## What this phase completed
+## Previous phase (operational workflows) completed
 
 1. **Background batch import** (`intake/service.py`). Upload validates and stores the file
    (`intake_batches.source_bytes`, protected by trigger), returns `queued` in ~0.1 s, and the worker
@@ -127,22 +194,22 @@ on tampering `covered_clocks`, which is now refused. It was replaced by
 - Assignment does not restrict who may act; there is no workload balancing or SLA per user.
 - One batch is imported at a time; ingest throughput fell to ≈73 rows/s for per-row isolation.
 - Alerts are in-app only; no e-mail/pager.
-- R16: no evidence-pack export; WCAG not audited; English-only UI.
-- Unchanged from earlier phases: no external LLM comparison (no valid key); held-out set shares its
-  author with the rules; no paired human timing (no effort-reduction claim); demonstrator XML contract,
-  not E2B(R3); simulator ACK is not a regulatory acknowledgement.
+- R16: WCAG not audited; English-only UI.
+- No external LLM comparison (no valid key). Both held-out sets share their author with the rules. The timing study
+  exists, but no sessions have been run, so there is no effort-reduction claim. The XML is a demonstrator contract,
+  not E2B(R3). The simulator ACK is not a regulatory acknowledgement.
+- `local-rules-v3` over-triages non-safety items (54/55 on v2) until a verified model or a broader
+  no-event lexicon reduces it.
 
 ## Next priorities
 
-1. Agree with PV/QA how an initial assessment is corrected after follow-ups exist, then implement it as an
-   explicit, signed "applies to initial report" assessment scope.
-2. Evidence-pack export (case + sources + signatures + audit extract + clock basis) and a WCAG pass — the
-   remaining R16 items.
-3. External-provider comparison once a verified provider key/base URL is available; then a new,
-   independently authored held-out set before any further extraction claims.
-4. Paired manual-versus-assisted timing with processors to substantiate (or not) effort reduction.
-5. If volumes grow: parallel batch workers (the `SKIP LOCKED` claim already allows it) and bulk insert
-   for clean rows with savepoints only on failure.
+1. Build the demonstration dataset and seed script (see "Not done this phase"). Then rebuild the stack,
+   apply 0004 to the demo DB and re-run Playwright with new specs for timing and evidence packs.
+2. Run real timing sessions with processors (at least 10 per arm) to measure the effort reduction against the 40% target.
+3. The external-provider comparison on held-out v2 once a client-approved (EU, zero-retention) key exists.
+   After that, an independently authored held-out set.
+4. Agree with PV/QA how an initial assessment is corrected after follow-ups exist.
+5. Improve duplicate recall without shared tokens, using human-confirmed candidates only. Also a WCAG pass.
 
 ## Decisions and rationale
 

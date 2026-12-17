@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { api, type Dict } from "../api";
 import { useAuth } from "../auth";
+import { EvidencePackButton } from "../EvidencePack";
 import { Badge, Card, Empty, ErrorBox, KV, Notice, ReasonForm, SignatureFields, fmtTime, label } from "../components";
 import { useAction, useResource } from "../hooks";
 
@@ -24,16 +25,24 @@ function AuditTab() {
       <Card
         title="Audit trail (append-only, hash-chained)"
         actions={
-          <button
-            disabled={verify.busy}
-            data-testid="verify-chain"
-            onClick={async () => {
-              const r = await verify.run(() => api.get<Dict>("/api/audit/verify"));
-              if (r) setChain(r);
-            }}
-          >
-            Verify chain integrity
-          </button>
+          <div className="toolbar">
+            <button
+              disabled={verify.busy}
+              data-testid="verify-chain"
+              onClick={async () => {
+                const r = await verify.run(() => api.get<Dict>("/api/audit/verify"));
+                if (r) setChain(r);
+              }}
+            >
+              Verify chain integrity
+            </button>
+            <EvidencePackButton
+              path="/api/inspection-pack"
+              fallbackName="inspection-pack.zip"
+              text="Download inspection pack"
+              testId="inspection-pack"
+            />
+          </div>
         }
       >
         {chain && (
@@ -406,7 +415,12 @@ export default function Governance() {
               ["Data mode", system.data_mode],
               ["Pilot timezone", system.pilot_timezone],
               ["Extraction mode", `${system.extraction.mode} — ${system.extraction.label}`],
-              ["Extraction provider", system.extraction.provider],
+              [
+                "Extraction provider",
+                [system.extraction.provider, system.extraction.model, system.extraction.endpoint].filter(Boolean).join(" · "),
+              ],
+              ["Fallback", system.extraction.fallback],
+              ["Provider credential", system.extraction.credential],
               ["Provider verified for client", String(system.extraction.provider_verified_for_client)],
               ["Gateway", `${system.gateway.target} · ${system.gateway.contract}`],
               ["E2B(R3) validation", label(system.gateway.e2b_r3_validation)],

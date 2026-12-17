@@ -85,6 +85,30 @@ export const api = {
   post: <T>(path: string, body: unknown = {}) => request<T>("POST", path, body),
   put: <T>(path: string, body: unknown) => request<T>("PUT", path, body),
   upload: <T>(path: string, form: FormData) => request<T>("POST", path, undefined, form),
+  /** POST and save the binary response as a file; returns the server-reported SHA-256. */
+  download: async (path: string, fallbackName: string): Promise<string> => {
+    const res = await fetch(path, { method: "POST", headers: { "x-csrf-token": csrfToken() }, credentials: "same-origin" });
+    if (!res.ok) {
+      if (res.status === 401) onUnauthorized();
+      let parsed: unknown = null;
+      try {
+        parsed = await res.json();
+      } catch {
+        parsed = null;
+      }
+      throw new ApiError(res.status, detail(parsed, `${res.status} ${res.statusText}`));
+    }
+    const name = /filename="([^"]+)"/.exec(res.headers.get("content-disposition") ?? "")?.[1] ?? fallbackName;
+    const url = URL.createObjectURL(await res.blob());
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    return res.headers.get("x-content-sha256") ?? "";
+  },
 };
 
 export type Dict = Record<string, any>;

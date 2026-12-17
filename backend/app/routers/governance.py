@@ -1,11 +1,11 @@
 from datetime import datetime
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Response
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from .. import audit, config_control
+from .. import audit, config_control, evidence
 from ..config import get_settings
 from ..db import get_db
 from ..extraction.service import mode_description
@@ -26,7 +26,7 @@ def system(_: User = Depends(require("read")), db: Session = Depends(get_db)):
         "product": "Safety Operations Hub (local pilot)",
         "data_mode": "SYNTHETIC DATA ONLY",
         "pilot_timezone": get_settings().pilot_timezone,
-        "extraction": mode_description(),
+        "extraction": mode_description(config_control.active(db, "extraction").content),
         "gateway": {"contract": xml_contract.CONTRACT, "target": "Local SafetyOne import SIMULATOR",
                     "e2b_r3_validation": xml_contract.E2B_STATUS},
         "active_configuration": active,
@@ -160,3 +160,11 @@ def unlock(user_id: int, body: ReasonIn, admin: User = Depends(require("user.adm
                  before={"failed_attempts": before}, after={"failed_attempts": 0})
     db.commit()
     return {"ok": True}
+
+
+@router.post("/inspection-pack")
+def inspection_pack(user: User = Depends(require("audit.read")), db: Session = Depends(get_db)):
+    data, digest, name = evidence.inspection_pack(db, user)
+    db.commit()
+    return Response(data, media_type="application/zip",
+                    headers={"content-disposition": f'attachment; filename="{name}"', "x-content-sha256": digest})

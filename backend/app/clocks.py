@@ -1,10 +1,13 @@
 """Deterministic reporting-clock rules (pilot rule set, versioned through change control).
 
 Day zero = the latest of the per-criterion earliest company receipt times, using only items whose
-criterion a human verified as present. Safety receipt and import time are never used. Unknown or
-offset-ambiguous receipt on a contributing item yields 'unknown_start' (urgent human review), never
-an invented date. The 15-calendar-day rule is applied only to cases a medical reviewer assessed as
-serious and unexpected; before assessment it is shown as a provisional, conservative exposure.
+criterion a human verified as present. Import time is never used. The Safety handover time is used only
+when it is earlier than the recorded company receipt: Safety is part of the company, so the recorded
+receipt is contradicted and the earlier documented instant is the conservative start until a human
+corrects the evidence. Unknown or offset-ambiguous receipt on a contributing item yields 'unknown_start'
+(urgent human review), never an invented date. The 15-calendar-day rule is applied only to cases a
+medical reviewer assessed as serious and unexpected; before assessment it is shown as a provisional,
+conservative exposure.
 """
 from dataclasses import dataclass
 from datetime import date, datetime, time, timedelta, timezone
@@ -22,9 +25,10 @@ class ReceiptPoint:
     instant: datetime | None
     local_date: date | None
     sort_key: datetime | None
+    source: str = "company_receipt"  # company_receipt | safety_handover_earlier
 
 
-def receipt_point(item, tz: ZoneInfo) -> ReceiptPoint:
+def company_point(item, tz: ZoneInfo) -> ReceiptPoint:
     if item.receipt_status in KNOWN_RECEIPT and item.company_received_at is not None:
         local = item.company_received_at.astimezone(tz)
         return ReceiptPoint(item.id, item.item_ref, "known", item.company_received_at, local.date(),
@@ -34,6 +38,23 @@ def receipt_point(item, tz: ZoneInfo) -> ReceiptPoint:
         start = datetime.combine(item.company_received_date, time(0), tz).astimezone(timezone.utc)
         return ReceiptPoint(item.id, item.item_ref, "date_only", None, item.company_received_date, start)
     return ReceiptPoint(item.id, item.item_ref, "unknown", None, None, None)
+
+
+def handover_precedes_receipt(item, tz: ZoneInfo) -> bool:
+    """True when Safety's own documented receipt is earlier than the recorded company receipt."""
+    handover = getattr(item, "safety_received_at", None)
+    if handover is None:
+        return False
+    p = company_point(item, tz)
+    return p.sort_key is not None and handover < p.sort_key
+
+
+def receipt_point(item, tz: ZoneInfo) -> ReceiptPoint:
+    p = company_point(item, tz)
+    if handover_precedes_receipt(item, tz):
+        h = item.safety_received_at
+        return ReceiptPoint(item.id, item.item_ref, "known", h, h.astimezone(tz).date(), h, "safety_handover_earlier")
+    return p
 
 
 def due_from(local_date: date, days: int, tz: ZoneInfo) -> tuple[date, datetime]:
@@ -84,14 +105,18 @@ def compute_initial(data: dict, items: dict[int, object], assessment: dict | Non
         points = [receipt_point(items[i], tz) for i in contributors if i in items]
         unknown_points = [p for p in points if p.status == "unknown"]
         if unknown_points:
-            unknown.append({"criterion": crit, "items": [p.item_ref for p in unknown_points]})
+            # The Safety handover is only an upper bound on an unknown company receipt; it never dates a clock.
+            bounds = {p.item_ref: items[p.item_id].safety_received_at.isoformat() for p in unknown_points
+                      if getattr(items[p.item_id], "safety_received_at", None) is not None}
+            unknown.append({"criterion": crit, "items": [p.item_ref for p in unknown_points],
+                            "received_no_later_than": bounds})
         known = [p for p in points if p.status != "unknown"]
         if known:
             per_criterion[crit] = min(known, key=lambda p: p.sort_key)
     basis = {
         "rule_version": rules["rule_version"],
         "criteria_first_receipt": {
-            c: {"item_ref": p.item_ref, "receipt_kind": p.status,
+            c: {"item_ref": p.item_ref, "receipt_kind": p.status, "receipt_source": p.source,
                 "instant": p.instant.isoformat() if p.instant else None,
                 "local_date": p.local_date.isoformat() if p.local_date else None}
             for c, p in per_criterion.items()
@@ -118,6 +143,7 @@ def compute_followup(item, assessment: dict | None, verified: bool, rules: dict)
         "rule_version": rules["rule_version"],
         "followup_item": p.item_ref,
         "receipt_kind": p.status,
+        "receipt_source": p.source,
         "receipt_instant": p.instant.isoformat() if p.instant else None,
         "receipt_local_date": p.local_date.isoformat() if p.local_date else None,
         "assessment_context": assessment,

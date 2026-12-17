@@ -15,7 +15,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from . import audit, clocks, config_control
+from . import audit, clocks, config_control, timings
 from .audit import canonical
 from .clock import utcnow
 from .intake.service import lock_item, temp_ref
@@ -193,11 +193,15 @@ def export_blockers(db: Session, case: Case) -> list[str]:
             blockers.append(f"{clk.clock_type} clock has unresolved company receipt (unknown_start)")
         if clk.status == "awaiting_criteria":
             blockers.append(f"{clk.clock_type} clock is awaiting minimum criteria")
+    tz = ZoneInfo(config_control.active(db, "clock_rules").content["timezone"])
     for item in linked_items(db, case):
+        # date_only is usable; any other unresolved receipt status (unknown, ambiguous_offset, unparseable,
+        # implausible_future) on a linked source blocks export.
         if item.receipt_status not in clocks.KNOWN_RECEIPT and item.receipt_status != "date_only":
-            # date_only is usable; unknown/ambiguous/unparseable on a linked source blocks export
-            if item.receipt_status in ("unknown", "ambiguous_offset", "unparseable", "future"):
-                blockers.append(f"linked source {item.item_ref} has unresolved receipt ({item.receipt_status})")
+            blockers.append(f"linked source {item.item_ref} has unresolved receipt ({item.receipt_status})")
+        elif clocks.handover_precedes_receipt(item, tz):
+            blockers.append(f"linked source {item.item_ref}: company receipt is later than the Safety handover; "
+                            "correct the receipt evidence")
     missing_fields = [k for k in ("patient_token", "reporter_token", "suspect_product")
                       if not (rev.data.get("fields") or {}).get(k)]
     if missing_fields:
@@ -245,6 +249,7 @@ def create_case(db: Session, user: User, item_id: int, expected_version: int, fi
     audit.record(db, user, "case_created", "case", case.id, entity_ref=case.case_ref, revision=rev.revision,
                  reason=reason, after={"content_hash": rev.content_hash, "data": data,
                                        "suggestion_comparison": _compare_to_suggestion(db, item, entries)})
+    timings.on_disposition(db, user, item)
     refresh(db, case, user)
     return case
 
@@ -297,7 +302,9 @@ def link_item(db: Session, user: User, item_id: int, expected_version: int, case
                       linked_by=user.id, linked_at=utcnow(), case_revision=rev.revision))
     _disposition(db, user, item, f"linked_{link_type}", reason, case)
     audit.record(db, user, "case_source_linked", "case", case.id, entity_ref=case.case_ref, revision=rev.revision,
-                 reason=reason, after={"item": item.item_ref, "link_type": link_type, "content_hash": rev.content_hash})
+                 reason=reason, after={"item": item.item_ref, "link_type": link_type, "content_hash": rev.content_hash,
+                                       "suggestion_comparison": _compare_to_suggestion(db, item, entries)})
+    timings.on_disposition(db, user, item)
     refresh(db, case, user)
     return case
 

@@ -118,7 +118,7 @@ def _quarantine(db: Session, batch_id: int, row_number: int, raw: str, code: str
 def _new_item(db: Session, user: User, *, batch_id: int, batch_ref: str, row_number: int, env: dict, raw: str,
               checksum: str, now: datetime, recovered_from: int | None = None) -> IntakeItem:
     status, at, d = parse_receipt(env["company_received_at"], now)
-    _s_status, s_at, _ = parse_receipt(env["safety_received_at"], now)
+    s_status, s_at, _ = parse_receipt(env["safety_received_at"], now)
     item = IntakeItem(
         item_ref=temp_ref(), batch_id=batch_id, row_number=row_number,
         source_id=env["source_id"], channel=env["channel"], language=env["language"] or "und",
@@ -126,6 +126,8 @@ def _new_item(db: Session, user: User, *, batch_id: int, batch_ref: str, row_num
         original_company_received_raw=(str(env["company_received_at"])[:64] if env["company_received_at"] else None),
         company_received_at=at, company_received_date=d, receipt_status=status,
         receipt_evidence=env["receipt_evidence"], safety_received_at=s_at, ingested_at=now,
+        original_safety_received_raw=(str(env["safety_received_at"])[:64] if env["safety_received_at"] else None),
+        safety_receipt_status=s_status,
         status="awaiting_screening", screening_reasons=[], urgent=status not in ("source_timestamp", "date_only"),
         extraction_status="pending", version=1, recovered_from_quarantine_id=recovered_from,
     )
@@ -307,10 +309,17 @@ def correct_receipt(db: Session, user: User, item_id: int, expected_version: int
                     evidence_reference: str, reason: str) -> IntakeItem:
     if len(reason.strip()) < 10 or len(evidence_reference.strip()) < 3:
         raise HTTPException(422, "Evidence reference and a reason of at least 10 characters are required")
+    from ..models import ExtractionRun
+    from ..screening import receipt_flags, screen
+
     item = lock_item(db, item_id, expected_version)
     status, at, _ = parse_receipt(new_value, utcnow())
     if status != "source_timestamp":
         raise HTTPException(422, "Corrected receipt must be a full timestamp with UTC offset, not in the future")
+    if item.safety_received_at is not None and at > item.safety_received_at:
+        raise HTTPException(422, f"Corrected company receipt {at.isoformat()} is later than the documented Safety "
+                                 f"handover {item.safety_received_at.isoformat()}; Safety is part of the company, so "
+                                 "company receipt cannot be later. Check the evidence.")
     before = {"receipt_status": item.receipt_status, "company_received_at": item.company_received_at,
               "company_received_date": item.company_received_date}
     db.add(ReceiptCorrection(intake_item_id=item.id, previous_at=item.company_received_at,
@@ -320,7 +329,12 @@ def correct_receipt(db: Session, user: User, item_id: int, expected_version: int
     item.company_received_at = at
     item.company_received_date = None
     item.receipt_status = "corrected"
-    item.urgent = False
+    run = db.get(ExtractionRun, item.latest_extraction_id) if item.latest_extraction_id else None
+    if run is not None:
+        item.screening_category, item.screening_reasons, item.urgent = screen(
+            item, run.suggestions, run.external_status or run.status, run.fallback_used)
+    else:
+        item.screening_reasons, item.urgent = receipt_flags(item)
     item.version += 1
     audit.record(db, user, "receipt_corrected", "intake_item", item.id, entity_ref=item.item_ref,
                  reason=reason, before=before,

@@ -145,7 +145,125 @@ export function FieldsEditor({ value, onChange }: { value: FieldsState; onChange
   );
 }
 
-function SuggestionPanel({ run, item }: { run: Dict | null; item: Dict }) {
+const SOURCE_LABEL: Record<string, string> = {
+  rules: "local rules",
+  rules_fallback: "local rules (fallback)",
+  "model+rules": "model and rules agree",
+  disagreement: "model and rules disagree",
+};
+
+// Foreground time for the running timed task; reported once after disposition, capped server-side at wall time.
+const activeClock = { timingId: null as number | null, ms: 0, since: null as number | null };
+
+function tick() {
+  if (activeClock.since != null) activeClock.ms += Date.now() - activeClock.since;
+  activeClock.since = document.visibilityState === "visible" ? Date.now() : null;
+}
+
+export async function reportActiveTime() {
+  if (activeClock.timingId == null) return;
+  tick();
+  const id = activeClock.timingId;
+  activeClock.timingId = null;
+  activeClock.since = null;
+  try {
+    await api.post(`/api/intake/timings/${id}/active`, { active_ms: Math.round(activeClock.ms) });
+  } catch {
+    // The server-measured wall time remains the primary measure; a missed active-time report is not fatal.
+  }
+}
+
+function TimingPanel({ d, reload }: { d: Dict; reload: () => void }) {
+  const { can } = useAuth();
+  const current = useResource<Dict | null>("/api/intake/timing/current");
+  const act = useAction();
+  const [reason, setReason] = useState("");
+  const t = current.data;
+  const mine = t && t.intake_item_id === d.item.id;
+  useEffect(() => {
+    if (mine && activeClock.timingId !== t.id) {
+      activeClock.timingId = t.id;
+      activeClock.ms = 0;
+      activeClock.since = document.visibilityState === "visible" ? Date.now() : null;
+    }
+    document.addEventListener("visibilitychange", tick);
+    return () => document.removeEventListener("visibilitychange", tick);
+  }, [mine, t?.id]);
+  if (!can("intake.review")) return null;
+  const open = ["in_review", "info_requested"].includes(d.item.status) && !d.item.case_id;
+  return (
+    <Card title="Effort study (manual vs assisted timing)">
+      {mine ? (
+        <>
+          <p>
+            Timed task running in <Badge value={t.mode} tone={t.mode === "manual" ? "warn" : "ok"} /> mode since{" "}
+            {fmtTime(t.started_at)}.{" "}
+            {t.mode === "manual"
+              ? "Suggestions and the screening category are hidden for you on this item; establish the criteria from the source."
+              : "Suggestions are shown; verify each one against the source."}{" "}
+            The task completes automatically when you create a case, link or exclude this item.
+          </p>
+          <form
+            className="inline-form"
+            onSubmit={async (e) => {
+              e.preventDefault();
+              const r = await act.run(() => api.post(`/api/intake/timings/${t.id}/abandon`, { reason }));
+              if (r) {
+                activeClock.timingId = null;
+                void current.reload();
+                reload();
+              }
+            }}
+          >
+            <input value={reason} onChange={(e) => setReason(e.target.value)} placeholder="Reason for abandoning" minLength={5} required />
+            <button className="btn-ghost" disabled={act.busy}>
+              Abandon timed task
+            </button>
+          </form>
+        </>
+      ) : t ? (
+        <p className="small muted">
+          You have a timed task running on <Link to={`/intake/items/${t.intake_item_id}`}>item #{t.intake_item_id}</Link>.
+        </p>
+      ) : (
+        <>
+          <p className="small muted">
+            {open
+              ? "To avoid bias, timed tasks start from the Operations page, which assigns an unseen item and the mode."
+              : "Only extracted items open for triage can be timed."}
+          </p>
+          <StartNextTimedTask />
+        </>
+      )}
+      <ErrorBox error={act.error} />
+    </Card>
+  );
+}
+
+export function StartNextTimedTask() {
+  const { can } = useAuth();
+  const nav = useNavigate();
+  const act = useAction();
+  if (!can("intake.review")) return null;
+  return (
+    <div className="stack">
+      <button
+        data-testid="timing-next"
+        disabled={act.busy}
+        onClick={async () => {
+          const r = await act.run(() => api.post<Dict>("/api/intake/timing/next"));
+          if (r) nav(`/intake/items/${r.intake_item_id}`);
+        }}
+      >
+        Start next timed task
+      </button>
+      <ErrorBox error={act.error} />
+    </div>
+  );
+}
+
+function SuggestionPanel({ run, item, manual }: { run: Dict | null; item: Dict; manual: boolean }) {
+  if (manual) return <Empty>Hidden during your manual timed task.</Empty>;
   if (!run) return <Empty>No extraction run yet (status: {label(item.extraction_status)}).</Empty>;
   const s = run.suggestions;
   return (
@@ -155,6 +273,8 @@ function SuggestionPanel({ run, item }: { run: Dict | null; item: Dict }) {
         <span className="small">
           {run.provider === "local" ? `Local rules (no AI) · ${run.model}` : `${run.provider} · ${run.model}`}
           {run.development_only && <Badge value="development only" tone="warn" />}
+          {run.fallback_used && <Badge value={`external ${run.external_status}: local-rules fallback`} tone="warn" />}
+          {run.agreement && !run.agreement.all_agree && <Badge value="model/rules disagreement" tone="warn" />}
         </span>
         <span className="small muted">
           prompt {run.prompt_version} · schema {run.schema_version}
@@ -176,17 +296,18 @@ function SuggestionPanel({ run, item }: { run: Dict | null; item: Dict }) {
                     <Badge value={s.criteria?.[c]?.status} />
                   </td>
                   <td className="quote">{s.criteria?.[c]?.evidence || <span className="muted">no evidence</span>}</td>
+                  <td className="small muted">{SOURCE_LABEL[s.criteria?.[c]?.source] ?? ""}</td>
                 </tr>
               ))}
               {(["patient_token", "reporter_token", "suspect_product", "event_date"] as const).map((k) => (
                 <tr key={k}>
                   <th>{label(k)}</th>
-                  <td colSpan={2}>{s[k]?.value ?? <span className="muted">—</span>}</td>
+                  <td colSpan={3}>{s[k]?.value ?? <span className="muted">—</span>}</td>
                 </tr>
               ))}
               <tr>
                 <th>Event terms</th>
-                <td colSpan={2}>{(s.event_terms ?? []).map((t: Dict) => t.value).join(", ") || "—"}</td>
+                <td colSpan={3}>{(s.event_terms ?? []).map((t: Dict) => t.value).join(", ") || "—"}</td>
               </tr>
             </tbody>
           </table>
@@ -236,7 +357,10 @@ function Disposition({ d, reload }: { d: Dict; reload: () => void }) {
           reason,
         }),
       );
-      if (r) nav(`/cases/${r.case_id}`);
+      if (r) {
+        await reportActiveTime();
+        nav(`/cases/${r.case_id}`);
+      }
     } else if (tab === "link") {
       const target = (cases.data ?? []).find((c) => String(c.id) === caseId);
       if (!target) return act.setError("Choose a case");
@@ -250,7 +374,10 @@ function Disposition({ d, reload }: { d: Dict; reload: () => void }) {
           reason,
         }),
       );
-      if (r) nav(`/cases/${r.case_id}`);
+      if (r) {
+        await reportActiveTime();
+        nav(`/cases/${r.case_id}`);
+      }
     } else if (tab === "info") {
       const r = await act.run(() => api.post(`/api/intake/items/${item.id}/request-info`, { expected_version: v, reason }));
       if (r) reload();
@@ -259,7 +386,10 @@ function Disposition({ d, reload }: { d: Dict; reload: () => void }) {
         api.post(`/api/intake/items/${item.id}/exclude`, { expected_version: v, reason, password }),
       );
       setPassword("");
-      if (r) reload();
+      if (r) {
+        await reportActiveTime();
+        reload();
+      }
     }
   };
 
@@ -358,6 +488,12 @@ function ReceiptPanel({ d, reload }: { d: Dict; reload: () => void }) {
   const { can } = useAuth();
   const item = d.item;
   const known = ["source_timestamp", "corrected"].includes(item.receipt_status);
+  const handoverEarlier =
+    known && item.safety_received_at && item.company_received_at && item.safety_received_at < item.company_received_at;
+  const delayHours =
+    known && item.safety_received_at && item.company_received_at
+      ? (Date.parse(item.safety_received_at) - Date.parse(item.company_received_at)) / 3600000
+      : null;
   const [open, setOpen] = useState(false);
   const [at, setAt] = useState("");
   const [evidence, setEvidence] = useState("");
@@ -397,12 +533,24 @@ function ReceiptPanel({ d, reload }: { d: Dict; reload: () => void }) {
           item until the original receipt is verified. Urgent review.
         </div>
       )}
+      {handoverEarlier && (
+        <div className="alert alert-error" data-testid="handover-earlier">
+          Safety received this item <strong>before</strong> the recorded company receipt. The evidence is
+          inconsistent: clocks and the triage target use the earlier Safety handover until the company receipt is
+          corrected, and export is blocked.
+        </div>
+      )}
       <KV
         rows={[
           ["Earliest company receipt", item.company_received_at ? fmtTime(item.company_received_at) : item.company_received_date ?? "—"],
           ["Receipt status", <Badge key="s" value={item.receipt_status} tone={known ? "ok" : "danger"} />],
           ["Original source value", <code key="r">{item.original_company_received_raw ?? "(missing)"}</code>],
-          ["Safety handover (not used for clocks)", fmtTime(item.safety_received_at)],
+          [
+            "Safety handover (used for clocks only if earlier)",
+            item.safety_received_at ? fmtTime(item.safety_received_at) : <Badge key="h" value={item.safety_receipt_status ?? "unknown"} tone="warn" />,
+          ],
+          ["Original Safety value", <code key="sr">{item.original_safety_received_raw ?? "(missing)"}</code>],
+          ["Handover delay", delayHours == null ? "not measurable" : `${delayHours.toFixed(1)} h`],
           ["Imported (not used for clocks)", fmtTime(item.ingested_at)],
         ]}
       />
@@ -529,18 +677,25 @@ export default function ItemWorkbench() {
           <ReceiptPanel d={d} reload={() => void res.reload()} />
         </div>
         <div className="stack">
+          <TimingPanel d={d} reload={() => void res.reload()} />
           <Card title="Screening (conservative suggestion)">
-            <div>
-              <Badge value={item.screening_category} />
-            </div>
-            <ul className="notes">
-              {(item.screening_reasons ?? []).map((r: string, i: number) => (
-                <li key={i}>{r}</li>
-              ))}
-            </ul>
+            {d.manual_timing ? (
+              <Empty>Hidden during your manual timed task.</Empty>
+            ) : (
+              <>
+                <div>
+                  <Badge value={item.screening_category} />
+                </div>
+                <ul className="notes">
+                  {(item.screening_reasons ?? []).map((r: string, i: number) => (
+                    <li key={i}>{r}</li>
+                  ))}
+                </ul>
+              </>
+            )}
           </Card>
           <Card title="Extraction suggestions">
-            <SuggestionPanel run={run} item={item} />
+            <SuggestionPanel run={run} item={item} manual={!!d.manual_timing} />
           </Card>
           {open && can("intake.review") && <Disposition d={d} reload={() => void res.reload()} />}
         </div>
@@ -597,6 +752,7 @@ export default function ItemWorkbench() {
                 <td>#{r.id}</td>
                 <td>
                   {r.mode} {r.development_only && <Badge value="development only" tone="warn" />}
+                  {r.fallback_used && <Badge value="fallback" tone="warn" />}
                 </td>
                 <td>
                   <Badge value={r.status} /> {r.error_code && <span className="small muted">{r.error_code}</span>}

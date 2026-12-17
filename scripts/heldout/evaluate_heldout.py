@@ -75,7 +75,8 @@ def main():
         safety = datetime.fromisoformat(rec["safety_received_at"]) if rec.get("safety_received_at") else None
         out = rules.extract(rec["narrative"], cfg["known_products"], cfg["product_pattern"])
         sugg, _ = anchor_output(out, rec["narrative"])
-        item = SimpleNamespace(receipt_status=status, company_received_at=at, safety_received_at=safety,
+        item = SimpleNamespace(id=None, item_ref=rec["source_id"], receipt_status=status,
+                               company_received_at=at, company_received_date=d, safety_received_at=safety,
                                language=rec["language"])
         queue, _, _ = screen(item, sugg, "succeeded")
         for c in CRITERIA:

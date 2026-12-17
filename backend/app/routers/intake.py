@@ -5,10 +5,9 @@ from pydantic import BaseModel, Field
 from sqlalchemy import case, or_, select
 from sqlalchemy.orm import Session
 
-from .. import audit, cases
+from .. import audit, cases, timings
 from ..clock import utcnow
 from ..db import get_db
-from ..screening import screen
 from ..extraction import service as extraction
 from ..intake import service as intake
 from ..intake.adapters import ADAPTERS
@@ -130,12 +129,21 @@ def items(response: Response, status: str | None = None, category: str | None = 
             stmt = stmt.where(cond)
     page.headers(response, count(db, stmt))
     names = _users(db)
-    return [row(i, {"raw_record", "narrative"}) | {"assignee": names.get(i.assignee_id)}
+    manual = timings.manual_item_ids(db, user)
+    return [_masked(row(i, {"raw_record", "narrative"}), i.id in manual) | {"assignee": names.get(i.assignee_id)}
             for i in db.execute(stmt.offset(page.offset).limit(page.page_size)).scalars()]
 
 
+MASKED = {"screening_category": "hidden (manual timing)", "screening_reasons": [], "urgent": None}
+
+
+def _masked(view: dict, manual: bool) -> dict:
+    """During a manual timed session the processor sees no AI/local-rules output for that item."""
+    return view | {k: v for k, v in MASKED.items() if k in view} if manual else view
+
+
 @router.get("/items/{item_id}")
-def item_detail(item_id: int, _: User = Depends(require("read")), db: Session = Depends(get_db)):
+def item_detail(item_id: int, user: User = Depends(require("read")), db: Session = Depends(get_db)):
     item = db.get(IntakeItem, item_id)
     if item is None:
         raise HTTPException(404, "Item not found")
@@ -147,11 +155,16 @@ def item_detail(item_id: int, _: User = Depends(require("read")), db: Session = 
     events = db.execute(select(AuditEvent).where(AuditEvent.entity_type == "intake_item", AuditEvent.entity_id == item.id)
                         .order_by(AuditEvent.id)).scalars()
     recovered = db.get(IntakeQuarantine, item.recovered_from_quarantine_id) if item.recovered_from_quarantine_id else None
+    manual = item.id in timings.manual_item_ids(db, user)
+    latest = row(runs[0]) if runs else None
+    if manual and latest:
+        latest |= {"suggestions": None, "agreement": None}
     return {
-        "item": row(item) | {"assignee": _users(db).get(item.assignee_id)},
+        "item": _masked(row(item), manual) | {"assignee": _users(db).get(item.assignee_id)},
+        "manual_timing": manual,
         "recovered_from": row(recovered) if recovered else None,
-        "latest_extraction": row(runs[0]) if runs else None,
-        "extraction_history": [row(r, {"suggestions"}) for r in runs],
+        "latest_extraction": latest,
+        "extraction_history": [row(r, {"suggestions", "agreement"}) for r in runs],
         "duplicate_candidates": [_dup_view(db, d) for d in dups],
         "receipt_corrections": [row(c) for c in db.execute(select(ReceiptCorrection)
                                                            .where(ReceiptCorrection.intake_item_id == item.id)).scalars()],
@@ -160,6 +173,48 @@ def item_detail(item_id: int, _: User = Depends(require("read")), db: Session = 
         "signatures": [to_dict(s) for s in signatures_for(db, "intake_item", item.id)],
         "audit": [row(e, {"before", "after"}) | {"after": e.after} for e in events],
     }
+
+
+@router.get("/timing/current")
+def timing_current(user: User = Depends(require("read")), db: Session = Depends(get_db)):
+    t = timings.current(db, user)
+    return row(t) if t else None
+
+
+@router.post("/timing/next")
+def timing_next(user: User = Depends(require("intake.review")), db: Session = Depends(get_db)):
+    t = timings.start_next(db, user)
+    db.commit()
+    return row(t)
+
+
+@router.post("/items/{item_id}/timing/start")
+def timing_start(item_id: int, user: User = Depends(require("intake.review")), db: Session = Depends(get_db)):
+    t = timings.start(db, user, item_id)
+    db.commit()
+    return row(t)
+
+
+class ActiveIn(BaseModel):
+    active_ms: int = Field(ge=0, le=24 * 3600 * 1000)
+
+
+@router.post("/timings/{timing_id}/active")
+def timing_active(timing_id: int, body: ActiveIn, user: User = Depends(require("intake.review")),
+                  db: Session = Depends(get_db)):
+    t = timings.report_active(db, user, timing_id, body.active_ms)
+    db.commit()
+    return row(t)
+
+
+@router.post("/timings/{timing_id}/abandon")
+def timing_abandon(timing_id: int, body: ReasonOnlyIn, user: User = Depends(require("intake.review")),
+                   db: Session = Depends(get_db)):
+    if len(body.reason.strip()) < 5:
+        raise HTTPException(422, "A reason is required")
+    t = timings.abandon(db, user, timing_id, body.reason)
+    db.commit()
+    return row(t)
 
 
 def _dup_view(db: Session, d: DuplicateCandidate) -> dict:
@@ -225,6 +280,7 @@ def exclude(item_id: int, body: ExcludeIn, user: User = Depends(require("intake.
     item.version += 1
     audit.record(db, user, "intake_excluded", "intake_item", item.id, entity_ref=item.item_ref, reason=body.reason,
                  signature_id=sig.id, before=before, after={"status": "excluded"})
+    timings.on_disposition(db, user, item)
     db.commit()
     return row(item, {"raw_record", "narrative"})
 
@@ -283,9 +339,6 @@ def correct_receipt(item_id: int, body: ReceiptIn, user: User = Depends(require(
                     db: Session = Depends(get_db)):
     item = intake.correct_receipt(db, user, item_id, body.expected_version, body.company_received_at,
                                   body.evidence_reference, body.reason)
-    if item.latest_extraction_id:
-        run = db.get(ExtractionRun, item.latest_extraction_id)
-        item.screening_category, item.screening_reasons, item.urgent = screen(item, run.suggestions, run.status)
     cases.snapshot_receipt_change(db, user, item, body.reason)
     db.commit()
     return row(item, {"raw_record", "narrative"})

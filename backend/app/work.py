@@ -1,5 +1,6 @@
 """Prioritised at-risk work queue, operations counters and target measurements (all from live data)."""
 from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
 
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
@@ -19,6 +20,7 @@ from .models import (
     IntakeItem,
     IntakeQuarantine,
     ReportingClock,
+    Signature,
     User,
 )
 
@@ -91,7 +93,8 @@ def queue(db: Session, now: datetime | None = None) -> list[dict]:
             "channel": item.channel, "language": item.language,
             "stage": item.screening_category or item.status, "status": item.status,
             "receipt": item.company_received_at or item.company_received_date, "receipt_status": item.receipt_status,
-            "due_at": due, "due_kind": f"internal triage target ({rules['triage_target_hours']}h from company receipt)",
+            "due_at": due, "due_kind": (f"internal triage target ({rules['triage_target_hours']}h from earliest "
+                                        "documented company receipt)"),
             "risk": risk_band(due, now, unknown=due is None), "urgent": item.urgent,
             "next_action": "Verify receipt evidence and triage" if due is None else "Triage: verify criteria and disposition",
             "action_role": "processor",
@@ -223,32 +226,83 @@ def overview(db: Session, now: datetime | None = None) -> dict:
             "batches_failed": by_batch_status.get("failed", (0, 0))[0],
             "batches_unreconciled": unreconciled,
             "items_by_status": by_status,
-            "auto_excluded": 0,
+            "auto_excluded": auto_excluded(db),
         },
         "pending_by_screening": by_category,
         "work_by_stage": stage,
     }
 
 
+def _pct(values: list[float], q: float) -> float | None:
+    if not values:
+        return None
+    s = sorted(values)
+    return round(s[min(len(s) - 1, max(0, int(round(q * (len(s) - 1)))))], 1)
+
+
+def _rate(num: int, den: int) -> float | None:
+    return round(num / den, 3) if den else None
+
+
+def handover_delay(db: Session) -> dict:
+    """Company receipt to Safety handover, from source timestamps only (never imputed)."""
+    hours, by_channel = [], {}
+    no_safety_time = inconsistent = date_only = 0
+    for item in db.execute(select(IntakeItem)).scalars():
+        if item.receipt_status not in clocks.KNOWN_RECEIPT or item.company_received_at is None:
+            date_only += item.receipt_status == "date_only"
+            continue
+        if item.safety_received_at is None:
+            no_safety_time += 1
+            continue
+        h = (item.safety_received_at - item.company_received_at).total_seconds() / 3600
+        if h < 0:
+            inconsistent += 1
+            continue
+        hours.append(h)
+        by_channel.setdefault(item.channel, []).append(h)
+    return {
+        "measured_items": len(hours), "median_hours": _pct(hours, 0.5), "p90_hours": _pct(hours, 0.9),
+        "over_24h": sum(1 for h in hours if h > 24), "over_72h": sum(1 for h in hours if h > 72),
+        "by_channel": {c: {"n": len(v), "median_hours": _pct(v, 0.5), "over_24h": sum(1 for h in v if h > 24)}
+                       for c, v in sorted(by_channel.items())},
+        "excluded_no_safety_timestamp": no_safety_time,
+        "excluded_company_receipt_date_only": date_only,
+        "inconsistent_handover_before_receipt": inconsistent,
+        "definition": ("Safety handover time minus documented company receipt time, for items where both are "
+                       "source timestamps. Inconsistent records (handover earlier) are counted, not measured."),
+    }
+
+
 def metrics(db: Session, now: datetime | None = None) -> dict:
     """Pilot measurements, defined as in docs/evaluation.md. Simulated handoffs are labelled as such."""
+    from . import timings
+
     now = now or utcnow()
-    triage = {"cases_with_day_zero": 0, "triaged_within_24h": 0, "triaged_late": 0, "basis": []}
+    rules = config_control.active(db, "clock_rules").content
+    tz = ZoneInfo(rules["timezone"])
+    triage = {"cases_with_day_zero": 0, "triaged_within_24h": 0, "triaged_late": 0,
+              "excluded_day_zero_date_only": 0, "excluded_day_zero_unknown": 0, "awaiting_triage": 0}
     handoff = {"eligible_due_clocks": 0, "on_time_simulated": 0, "late_simulated": 0, "overdue_open": 0,
                "pending_not_due": 0, "label": "Simulated SafetyOne handoff only - not regulatory submission"}
     items_by_ref = {}
     for clk in db.execute(select(ReportingClock).where(ReportingClock.superseded_at.is_(None))).scalars():
-        if clk.clock_type == "initial" and clk.day_zero_local_date is not None:
-            ref = clk.basis.get("completing_item")
-            item = items_by_ref.get(ref) or db.execute(select(IntakeItem).where(IntakeItem.item_ref == ref)).scalar_one_or_none()
-            items_by_ref[ref] = item
-            start = clk.day_zero_at
-            if start is not None and item is not None and item.triaged_at is not None:
-                triage["cases_with_day_zero"] += 1
-                if item.triaged_at - start <= timedelta(hours=24):
-                    triage["triaged_within_24h"] += 1
+        if clk.clock_type == "initial":
+            if clk.status == "unknown_start":
+                triage["excluded_day_zero_unknown"] += 1
+            elif clk.day_zero_local_date is not None and clk.day_zero_at is None:
+                triage["excluded_day_zero_date_only"] += 1
+            elif clk.day_zero_at is not None:
+                ref = clk.basis.get("completing_item")
+                item = items_by_ref.get(ref) or db.execute(
+                    select(IntakeItem).where(IntakeItem.item_ref == ref)).scalar_one_or_none()
+                items_by_ref[ref] = item
+                if item is None or item.triaged_at is None:
+                    triage["awaiting_triage"] += 1
                 else:
-                    triage["triaged_late"] += 1
+                    triage["cases_with_day_zero"] += 1
+                    late = item.triaged_at - clk.day_zero_at > timedelta(hours=24)
+                    triage["triaged_late" if late else "triaged_within_24h"] += 1
         if clk.status == "verified" and clk.due_at is not None:
             handoff["eligible_due_clocks"] += 1
             if clk.completed_at is not None:
@@ -257,16 +311,48 @@ def metrics(db: Session, now: datetime | None = None) -> dict:
                 handoff["overdue_open"] += 1
             else:
                 handoff["pending_not_due"] += 1
+    triage["rate_within_24h"] = _rate(triage["triaged_within_24h"], triage["cases_with_day_zero"])
     pending_late = 0
-    rules = config_control.active(db, "clock_rules").content
     for item in db.execute(select(IntakeItem).where(IntakeItem.status.in_(PENDING_ITEM_STATES))).scalars():
         due = clocks.triage_due(item, rules)
         if due is not None and now > due:
             pending_late += 1
     triage["pending_items_past_internal_target"] = pending_late
-    triage["note"] = ("Triage time = disposition time of the item that completed day zero minus day zero; "
-                      "date-only receipts excluded from the hour-level measure.")
+    # Item level: every dispositioned item against its own documented receipt instant.
+    item_hours, item_date_only, item_unknown = [], 0, 0
+    for item in db.execute(select(IntakeItem).where(IntakeItem.triaged_at.is_not(None))).scalars():
+        p = clocks.receipt_point(item, tz)
+        if p.status == "known":
+            item_hours.append(max(0.0, (item.triaged_at - p.instant).total_seconds() / 3600))
+        elif p.status == "date_only":
+            item_date_only += 1
+        else:
+            item_unknown += 1
+    within = sum(1 for h in item_hours if h <= 24)
+    triage["items"] = {"measured": len(item_hours), "within_24h": within, "late": len(item_hours) - within,
+                       "rate_within_24h": _rate(within, len(item_hours)),
+                       "median_hours": _pct(item_hours, 0.5), "p90_hours": _pct(item_hours, 0.9),
+                       "excluded_date_only": item_date_only, "excluded_unknown_receipt": item_unknown}
+    triage["note"] = ("Case level: disposition time of the item that completed day zero minus day zero (cases whose "
+                      "day zero is date-only or unknown are counted as excluded, not measured). Item level: each "
+                      "dispositioned item against its earliest documented receipt instant.")
     dup = dict(db.execute(select(DuplicateCandidate.status, func.count()).group_by(DuplicateCandidate.status)).all())
-    return {"as_of": now, "triage_24h": triage, "simulated_handoff": handoff, "duplicate_candidates": dup,
-            "processor_effort": {"status": "unverified",
-                                 "note": "Requires paired manual vs assisted human task timing; not measured."}}
+    confirmed, rejected = dup.get("confirmed_same_case", 0), dup.get("rejected", 0)
+    return {"as_of": now, "triage_24h": triage, "simulated_handoff": handoff,
+            "handover_delay": handover_delay(db),
+            "duplicate_candidates": dup,
+            "duplicate_decisions": {
+                "confirmed": confirmed, "rejected": rejected, "undecided": dup.get("open", 0) + dup.get("deferred", 0),
+                "candidate_precision": _rate(confirmed, confirmed + rejected),
+                "note": ("Share of human-decided candidates confirmed as the same case. Recall cannot be measured "
+                         "on live data (unflagged duplicates are unknown); see the frozen held-out evaluation.")},
+            "auto_excluded": auto_excluded(db),
+            "processor_effort": timings.kpi(db)}
+
+
+def auto_excluded(db: Session) -> int:
+    """Items in 'excluded' state without a signed human exclusion; must be 0."""
+    signed = select(Signature.record_id).where(Signature.record_type == "intake_item",
+                                               Signature.meaning == "intake_exclusion")
+    return db.execute(select(func.count()).select_from(IntakeItem).where(
+        IntakeItem.status == "excluded", IntakeItem.id.not_in(signed))).scalar_one()

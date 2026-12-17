@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { Link, useParams } from "react-router-dom";
 import { api, type Dict } from "../api";
 import { AssignControl } from "../Assign";
+import { EvidencePackButton } from "../EvidencePack";
 import { useAuth } from "../auth";
 import { Badge, Card, Empty, ErrorBox, KV, Notice, SignatureFields, fmtDate, fmtTime, label, relative } from "../components";
 import { useAction, useResource } from "../hooks";
@@ -365,9 +366,17 @@ export default function CaseDetail() {
             Owner: <AssignControl kind="case" id={c.id} assigneeId={c.assignee_id} assignee={c.assignee} onDone={reload} compact />
           </div>
         </div>
-        <button className="btn-ghost" onClick={reload}>
-          Refresh
-        </button>
+        <div className="toolbar">
+          <EvidencePackButton
+            path={`/api/cases/${c.id}/evidence-pack`}
+            fallbackName={`${c.case_ref}-evidence-pack.zip`}
+            text="Download evidence pack"
+            testId="case-evidence-pack"
+          />
+          <button className="btn-ghost" onClick={reload}>
+            Refresh
+          </button>
+        </div>
       </div>
 
       <Card title="Reporting clocks (deterministic pilot rule; AI never sets deadlines)">

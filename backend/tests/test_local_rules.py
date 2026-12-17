@@ -58,6 +58,19 @@ def test_unknown_clinical_experience_routes_to_uncertain_not_absent():
     assert queue == "uncertain"
 
 
+def test_unrecognised_event_without_cue_is_uncertain_not_absent():
+    # Held-out v2 finding: phrasing with no lexicon term and no experience cue was closed-world 'absent'
+    # and routed to no_signal_review. Only an explicit no-event statement may yield 'absent'.
+    for text in ("Reporter R-SYN-001 says patient P-SYN-001 developed persistent hiccups after Biologic-X.",
+                 "Meldung von R-SYN-002: P-SYN-002 klagt über Nasenbluten seit Biologic-Y.",
+                 "R-SYN-003 riferisce che P-SYN-003 ha singhiozzo dopo Biologic-Z."):
+        out = rules.extract(text, PRODUCTS, PATTERN)
+        assert out.criteria.adverse_event.status == "uncertain", text
+        item = SimpleNamespace(id=None, item_ref="T", receipt_status="source_timestamp", company_received_at=None,
+                               safety_received_at=None, language="en")
+        assert screen(item, out.model_dump(), "succeeded")[0] != "no_signal_review"
+
+
 def test_explicit_no_event_stays_absent():
     text = "Request from R-SYN-009: please send the updated product brochure. No adverse event is reported."
     assert _ae(text).status == "absent"

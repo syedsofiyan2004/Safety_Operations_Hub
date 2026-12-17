@@ -5,6 +5,11 @@ import { AssignControl } from "../Assign";
 import { useAuth } from "../auth";
 import { Badge, Card, Empty, ErrorBox, Notice, Pager, fmtTime, label, relative } from "../components";
 import { useAction, usePaged, usePolling, useResource } from "../hooks";
+import { StartNextTimedTask } from "./ItemWorkbench";
+
+const pct = (v: number | null | undefined) => (v == null ? "" : `${Math.round(v * 1000) / 10}%`);
+const hrs = (v: number | null | undefined) => (v == null ? "n/a" : `${v} h`);
+const secs = (v: number | null | undefined) => (v == null ? "n/a" : `${v} s`);
 
 function refLink(r: Dict) {
   if (r.kind === "intake") return <Link to={`/intake/items/${r.id}`}>{r.ref}</Link>;
@@ -207,19 +212,64 @@ export default function Operations() {
               .join(" · ") || "none"}
           </div>
         </Card>
-        <Card title="Pilot measurements">
+        <Card title="Pilot measurements (measured from live records)" actions={<StartNextTimedTask />}>
           {metrics.data ? (
-            <table className="compact">
+            <table className="compact" data-testid="metrics">
               <tbody>
                 <tr>
                   <th>Cases triaged within 24h of day zero</th>
                   <td>
-                    {metrics.data.triage_24h.triaged_within_24h} / {metrics.data.triage_24h.cases_with_day_zero}
+                    {metrics.data.triage_24h.triaged_within_24h} / {metrics.data.triage_24h.cases_with_day_zero}{" "}
+                    {pct(metrics.data.triage_24h.rate_within_24h)}
+                    <div className="small muted">
+                      not measurable: {metrics.data.triage_24h.excluded_day_zero_date_only} date-only,{" "}
+                      {metrics.data.triage_24h.excluded_day_zero_unknown} unknown day zero;{" "}
+                      {metrics.data.triage_24h.awaiting_triage} awaiting triage
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <th>Items triaged within 24h of receipt</th>
+                  <td>
+                    {metrics.data.triage_24h.items.within_24h} / {metrics.data.triage_24h.items.measured}{" "}
+                    {pct(metrics.data.triage_24h.items.rate_within_24h)}
+                    <div className="small muted">
+                      median {hrs(metrics.data.triage_24h.items.median_hours)}, p90 {hrs(metrics.data.triage_24h.items.p90_hours)};
+                      excluded {metrics.data.triage_24h.items.excluded_date_only} date-only,{" "}
+                      {metrics.data.triage_24h.items.excluded_unknown_receipt} unknown receipt
+                    </div>
                   </td>
                 </tr>
                 <tr>
                   <th>Pending intake past internal target</th>
                   <td>{metrics.data.triage_24h.pending_items_past_internal_target}</td>
+                </tr>
+                <tr>
+                  <th>Company receipt → Safety handover</th>
+                  <td>
+                    median {hrs(metrics.data.handover_delay.median_hours)}, p90 {hrs(metrics.data.handover_delay.p90_hours)} (n=
+                    {metrics.data.handover_delay.measured_items}); &gt;24h: {metrics.data.handover_delay.over_24h}, &gt;72h:{" "}
+                    {metrics.data.handover_delay.over_72h}
+                    <div className="small muted">
+                      {Object.entries<Dict>(metrics.data.handover_delay.by_channel ?? {})
+                        .map(([ch, v]) => `${label(ch)} ${hrs(v.median_hours)} (n=${v.n})`)
+                        .join(" · ")}
+                      {metrics.data.handover_delay.inconsistent_handover_before_receipt > 0 &&
+                        ` · ${metrics.data.handover_delay.inconsistent_handover_before_receipt} inconsistent (handover before receipt)`}
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <th>Duplicate candidates confirmed by humans</th>
+                  <td>
+                    {metrics.data.duplicate_decisions.confirmed} confirmed / {metrics.data.duplicate_decisions.rejected} rejected{" "}
+                    {pct(metrics.data.duplicate_decisions.candidate_precision)}
+                    <div className="small muted">{metrics.data.duplicate_decisions.undecided} undecided; recall is not measurable on live data</div>
+                  </td>
+                </tr>
+                <tr>
+                  <th>Auto-excluded by system (measured)</th>
+                  <td>{metrics.data.auto_excluded}</td>
                 </tr>
                 <tr>
                   <th>Due clocks handed off on time (simulated)</th>
@@ -233,9 +283,22 @@ export default function Operations() {
                   <td>{metrics.data.simulated_handoff.overdue_open}</td>
                 </tr>
                 <tr>
-                  <th>Processor effort reduction</th>
-                  <td>
-                    <Badge value={metrics.data.processor_effort.status} tone="muted" />
+                  <th>Processor effort reduction (manual vs assisted)</th>
+                  <td data-testid="effort-kpi">
+                    <Badge
+                      value={metrics.data.processor_effort.status}
+                      tone={metrics.data.processor_effort.status === "measured" ? "ok" : "muted"}
+                    />{" "}
+                    {metrics.data.processor_effort.effort_reduction != null &&
+                      `${pct(metrics.data.processor_effort.effort_reduction)} (95% CI ${metrics.data.processor_effort.effort_reduction_ci95
+                        .map((x: number) => pct(x))
+                        .join(" to ")})`}
+                    <div className="small muted">
+                      manual: {metrics.data.processor_effort.arms.manual.completed} sessions, median{" "}
+                      {secs(metrics.data.processor_effort.arms.manual.median_wall_seconds)} · assisted:{" "}
+                      {metrics.data.processor_effort.arms.assisted.completed} sessions, median{" "}
+                      {secs(metrics.data.processor_effort.arms.assisted.median_wall_seconds)}
+                    </div>
                     <div className="small muted">{metrics.data.processor_effort.note}</div>
                   </td>
                 </tr>

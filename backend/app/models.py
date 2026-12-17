@@ -86,12 +86,15 @@ class IntakeItem(Base):
     receipt_status: Mapped[str] = mapped_column(String(32))
     receipt_evidence: Mapped[Any] = mapped_column(JSONB, nullable=True)
     safety_received_at: Mapped[datetime | None] = mapped_column(TS, nullable=True)
+    original_safety_received_raw: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    safety_receipt_status: Mapped[str | None] = mapped_column(String(32), nullable=True)
     ingested_at: Mapped[datetime] = mapped_column(TS)
     status: Mapped[str] = mapped_column(String(32))
     screening_category: Mapped[str | None] = mapped_column(String(32), nullable=True)
     screening_reasons: Mapped[Any] = mapped_column(JSONB, default=list)
     urgent: Mapped[bool] = mapped_column(Boolean, default=False)
     extraction_status: Mapped[str] = mapped_column(String(32))
+    extraction_claimed_at: Mapped[datetime | None] = mapped_column(TS, nullable=True)
     latest_extraction_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
     match_patient: Mapped[str | None] = mapped_column(String(64), nullable=True, index=True)
     match_product: Mapped[str | None] = mapped_column(String(64), nullable=True, index=True)
@@ -172,6 +175,28 @@ class ExtractionRun(Base):
     outbound_chars: Mapped[int | None] = mapped_column(Integer, nullable=True)
     outbound_sha256: Mapped[str | None] = mapped_column(String(64), nullable=True)
     suggestions: Mapped[Any] = mapped_column(JSONB, nullable=True)
+    external_status: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    fallback_used: Mapped[bool] = mapped_column(Boolean, default=False)
+    agreement: Mapped[Any] = mapped_column(JSONB, nullable=True)
+
+
+class TaskTiming(Base):
+    __tablename__ = "task_timings"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    intake_item_id: Mapped[int] = mapped_column(ForeignKey("intake_items.id"))
+    task_type: Mapped[str] = mapped_column(String(32))
+    mode: Mapped[str] = mapped_column(String(16))
+    assignment_basis: Mapped[str] = mapped_column(String(64))
+    extraction_run_id: Mapped[int | None] = mapped_column(ForeignKey("extraction_runs.id"), nullable=True)
+    status: Mapped[str] = mapped_column(String(16))
+    started_at: Mapped[datetime] = mapped_column(TS)
+    completed_at: Mapped[datetime | None] = mapped_column(TS, nullable=True)
+    wall_ms: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    active_ms: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    outcome: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    corrections: Mapped[Any] = mapped_column(JSONB, nullable=True)
+    note: Mapped[str | None] = mapped_column(Text, nullable=True)
 
 
 class Case(Base):
