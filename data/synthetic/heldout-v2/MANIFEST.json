@@ -1,0 +1,10 @@
+{
+ "frozen": true,
+ "generator_version": "heldout-gen-v2",
+ "seed": 73312026,
+ "note": "Frozen and committed before the first evaluation run. Any rule, prompt or threshold change made after viewing v2 results must be reported as such and does not count as held-out evidence.",
+ "files": {
+  "inputs/intake-heldout-v2.jsonl": "c8708f9d4386231903f8271b119f9eabf0d864cf9873da922c6218991883afaa",
+  "labels/expected-heldout-v2.json": "ca2240cf4a976e4741b2eb1d759c636b376bf7d5cbd86fbf0de31781018e0013"
+ }
+}
