@@ -115,11 +115,21 @@ test("intake to simulated SafetyOne ACK, with signatures, RBAC and audit", async
   await page.goto(caseUrl);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("import accepted");
   await expect(page.getByTestId("clock-initial")).toContainText("simulated import ack");
+  const caseDownload = page.waitForEvent("download");
+  await page.getByTestId("case-evidence-pack").click();
+  const casePack = await caseDownload;
+  expect(casePack.suggestedFilename()).toMatch(/\.zip$/);
+  expect(await casePack.failure()).toBeNull();
 
   // 8. Audit chain verifies intact.
   await page.goto("/governance");
   await page.getByTestId("verify-chain").click();
   await expect(page.getByTestId("chain-result")).toContainText("Chain intact");
+  const inspectionDownload = page.waitForEvent("download");
+  await page.getByTestId("inspection-pack").click();
+  const inspectionPack = await inspectionDownload;
+  expect(inspectionPack.suggestedFilename()).toMatch(/\.zip$/);
+  expect(await inspectionPack.failure()).toBeNull();
   await capture(page, "05-audit-chain-verified");
   await page.goto("/");
   await expect(page.getByTestId("work-queue")).toBeVisible();

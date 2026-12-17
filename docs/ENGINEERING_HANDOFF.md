@@ -4,18 +4,56 @@ Living note for the next implementer. Prefer this over rediscovering intent from
 Details of behaviour and limits live in `README.md`, `docs/architecture.md`, `docs/user-guide.md`,
 `docs/traceability.csv`, and `docs/validation-and-limitations.md`.
 
-## Current state (phase: AI-assisted workflow and evidence, 17 Dec 2026)
+## Current state (phase: synthetic walkthrough and live verification, 17 Dec 2026)
 
 | Item | Value |
 |---|---|
 | Repo | local + `origin` → `https://github.com/syedsofiyan2004/Safety_Operations_Hub.git` |
 | Scope | R01–R15 PASS; R16 PARTIAL (evidence packs done; WCAG not audited) |
-| Backend tests | **103 passed** in the full suite, plus the new local-rules regression test added afterwards |
-| Frontend | `tsc --noEmit` clean; **not rebuilt in Docker this phase** |
-| Playwright | **not re-run this phase** (last: 3 passed on the 0003 stack) |
-| Migration | `0004_assisted_extraction_and_evidence` passes in the test DB; **not yet applied to the demo DB** |
+| Backend tests | **104 passed**, one upstream Starlette/httpx deprecation warning |
+| Frontend | Docker production build passed (`tsc --noEmit` + Vite) |
+| Playwright | **4 passed** against the rebuilt 0004 stack; timing test rechecked after adding its own input |
+| Migration | **0004 (head)** verified on the preserved demo database |
 | Extraction | fixture default `local-rules-v3`; external dev adapters ready but **no valid key** |
 | Data | synthetic only |
+
+### Completed follow-through (17 Dec 2026)
+
+- Added `scripts/demo/seed_demo.py` and its README: stdlib API client via nginx,
+  cookie authentication and CSRF, fixture-mode/local-host guard, relative receipt
+  dates, unique run IDs, and no credential output. Each run reconciles nine rows
+  (eight accepted, one quarantined), builds five cases and checks source/clock outcomes.
+  Covers delayed handover, a duplicate source, incomplete criteria completed later,
+  non-serious initial assessment then a serious follow-up, a verified case due today,
+  and an unknown company receipt. No real timing measurements or exports are seeded.
+- Ran the seeder twice successfully: batch 13 / cases 5–9 and batch 16 / cases 11–15.
+  The latter run included all final clock assertions. These are local synthetic IDs,
+  not fixtures guaranteed on other installations.
+- Optional `--update-rules-config` exercised proposal, automated smoke tests,
+  separate-demo-account approval and activation. Extraction config ID 4 / version 2
+  is active locally and records `local-rules-v3`; the second run skipped it as current.
+  Audit rationales explicitly label these automated demo actions. This is not human
+  independent QA review or production authorization.
+- Rebuilt the Docker stack without removing volumes. Migration 0004 applied;
+  `docker compose run --rm --no-deps migrate alembic current` reports `0004 (head)`.
+  Backend/worker/simulator/frontend run and the database is healthy. An initial
+  `alembic current` in the runtime backend failed because that service deliberately
+  has no owner credential; the migration service verification above succeeded.
+- Backend suite: `docker compose --profile test run --rm tests`: **104 passed**
+  in 103.89 seconds, one upstream deprecation warning.
+- Browser suite: `cd e2e; npx playwright test`: **4 passed** in 1.5 minutes.
+  Added server-selected timing task/mode visibility/abandonment/metrics coverage;
+  extended the full simulated-ACK path to download case and inspection ZIPs.
+  Backend tests continue to verify ZIP manifests, hashes and audit evidence.
+  Automated browser timing is abandoned with an explicit reason and contributes
+  no completed human-effort samples. Screenshots were not refreshed this phase.
+- Checked tracked paths and history for private handoff, starter/FDE prompts,
+  `.env` and demo credentials: no matches. No external provider was probed.
+
+Remaining work requiring outside input: real processor timing sessions (≥10 per
+arm), a valid client-approved provider and its comparison, a new independently
+authored held-out set, and PV/QA agreement on initial-assessment corrections after
+follow-ups. Other known product gaps remain listed below.
 
 ## This phase (AI-assisted pharmacovigilance workflow)
 
@@ -69,7 +107,7 @@ New tests: `test_assisted_workflow.py` (7), `test_extraction.py` (fallback, disa
 slow provider), `test_local_rules.py::test_unrecognised_event_without_cue_is_uncertain_not_absent`,
 and a new config smoke check ("unrecognised event wording is never marked absent").
 
-### Not done this phase (open)
+### Prior phase open list (first three completed by follow-through above)
 
 - **End-to-end demonstration dataset** (delayed handovers, incomplete then follow-up, duplicates,
   follow-ups changing seriousness, at-risk cases near due, unknown receipts, malformed rows). Not built.
@@ -203,13 +241,11 @@ on tampering `covered_clocks`, which is now refused. It was replaced by
 
 ## Next priorities
 
-1. Build the demonstration dataset and seed script (see "Not done this phase"). Then rebuild the stack,
-   apply 0004 to the demo DB and re-run Playwright with new specs for timing and evidence packs.
-2. Run real timing sessions with processors (at least 10 per arm) to measure the effort reduction against the 40% target.
-3. The external-provider comparison on held-out v2 once a client-approved (EU, zero-retention) key exists.
+1. Run real timing sessions with processors (at least 10 per arm) to measure the effort reduction against the 40% target.
+2. The external-provider comparison on held-out v2 once a client-approved (EU, zero-retention) key exists.
    After that, an independently authored held-out set.
-4. Agree with PV/QA how an initial assessment is corrected after follow-ups exist.
-5. Improve duplicate recall without shared tokens, using human-confirmed candidates only. Also a WCAG pass.
+3. Agree with PV/QA how an initial assessment is corrected after follow-ups exist.
+4. Improve duplicate recall without shared tokens, using human-confirmed candidates only. Also a WCAG pass.
 
 ## Decisions and rationale
 

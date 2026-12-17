@@ -52,22 +52,28 @@ docker compose exec backend python -m app.cli import-file /tmp/adapters/crm-expo
 
 Or upload them in the UI under **Intake & triage → Import a source batch**.
 
+For a complete walkthrough with receipts relative to today, run
+`python scripts/demo/seed_demo.py`. It creates five synthetic cases covering delayed
+handover, duplicates, completion of missing criteria, a serious follow-up, a case
+due today and an unknown receipt, plus one quarantined row. See
+[demo instructions](scripts/demo/README.md) for the optional controlled rules-version update.
+
 Reset all local data: `docker compose down -v` (removes only this project's volumes).
 
 ## Extraction modes
 
 | `SOH_EXTRACTION_MODE` | Behaviour |
 |---|---|
-| `fixture` (default) | Deterministic local rules (`local-rules-v2`). No AI inference, no network. |
-| `external_dev` | Anthropic Messages API, **development only**, synthetic data only, pseudonymised payload, fail-closed identifier gate. Not described as the client-approved provider. |
+| `fixture` (default) | Deterministic local rules (`local-rules-v3`). No AI inference, no network. |
+| `external_dev` | Anthropic or OpenAI-compatible API, **development only**, synthetic data only, pseudonymised payload, fail-closed identifier gate, local-rules fallback. Not described as the client-approved provider. |
 | `approved` | Fails closed (no external call) unless `SOH_LLM_PROVIDER_VERIFIED_FOR_CLIENT` is set after verification of EU hosting, retention and training terms. |
 
-Only the `worker` container receives `ANTHROPIC_API_KEY` and only it is attached to an egress network.
+Only the `worker` container receives provider API keys and only it is attached to an egress network.
 
 ## Tests
 
 ```powershell
-docker compose --profile test run --rm tests                 # backend: 93 tests (pytest)
+docker compose --profile test run --rm tests                 # backend: 104 tests (pytest)
 cd frontend; npm ci; npm run build                           # type-check and production build
 cd e2e; npm ci; npx playwright test                          # browser path against the running stack (uses local Edge)
 ```
