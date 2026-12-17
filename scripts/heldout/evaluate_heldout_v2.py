@@ -166,7 +166,7 @@ def rules_arm(inputs, labels, cfg):
         queue, _, urgent = screen(item, sugg, "succeeded")
         latencies.append((time.perf_counter() - t0) * 1000)
         sc.add(lab, sugg, queue, urgent)
-        feats[rec["source_id"]] = duplicates.features(sugg)
+        feats[rec["source_id"]] = duplicates.features(sugg, rec["narrative"])
         local[rec["source_id"]] = (sugg, queue)
     res = sc.result()
     res["receipt_classification_by_variant"] = {v: prop(receipt_ok[v], receipt_n[v]) for v in sorted(receipt_n)}
@@ -268,6 +268,8 @@ def llm_arm(inputs, labels, cfg):
                 "reason": os.environ.get("SOH_EVAL_LLM_NOTE",
                                          "Not requested. No valid permitted provider key was available for this "
                                          "evaluation; the integration is exercised by the fault arm and unit tests.")}
+    if name in ("bedrock", "ollama"):
+        return {"status": "not_run", "reason": "Use compare_providers.py for the bounded Bedrock and Ollama benchmark"}
     if not provider.api_key_present(name) or not model:
         return {"status": "not_run", "reason": "SOH_EVAL_LLM=1 but no provider key or model is configured"}
     s.extraction_mode = "external_dev"

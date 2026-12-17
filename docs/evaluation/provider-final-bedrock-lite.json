@@ -1,0 +1,247 @@
+{
+  "arm": "bedrock",
+  "model": "amazon.nova-lite-v1:0",
+  "endpoint": "https://bedrock-runtime.us-east-1.amazonaws.com",
+  "outcomes": {
+    "succeeded_with_rejections": 3,
+    "succeeded": 8
+  },
+  "median_latency_ms": 1998,
+  "criteria_accuracy": {
+    "patient": {
+      "k": 7,
+      "n": 11,
+      "rate": 0.636,
+      "ci95": [
+        0.354,
+        0.848
+      ]
+    },
+    "reporter": {
+      "k": 2,
+      "n": 11,
+      "rate": 0.182,
+      "ci95": [
+        0.051,
+        0.477
+      ]
+    },
+    "suspect_product": {
+      "k": 10,
+      "n": 11,
+      "rate": 0.909,
+      "ci95": [
+        0.623,
+        0.984
+      ]
+    },
+    "adverse_event": {
+      "k": 3,
+      "n": 11,
+      "rate": 0.273,
+      "ci95": [
+        0.097,
+        0.566
+      ]
+    }
+  },
+  "queue_accuracy": {
+    "k": 4,
+    "n": 11,
+    "rate": 0.364,
+    "ci95": [
+      0.152,
+      0.646
+    ]
+  },
+  "unsafe_routes": {
+    "k": 0,
+    "n": 9,
+    "rate": 0.0,
+    "ci95": [
+      0.0,
+      0.299
+    ],
+    "source_ids": []
+  },
+  "duplicates": {
+    "labelled_same_case_pairs": 2,
+    "predicted_candidate_pairs": 1,
+    "recall": {
+      "k": 1,
+      "n": 2,
+      "rate": 0.5,
+      "ci95": [
+        0.095,
+        0.905
+      ]
+    },
+    "precision": {
+      "k": 1,
+      "n": 1,
+      "rate": 1.0,
+      "ci95": [
+        0.207,
+        1.0
+      ]
+    },
+    "recall_by_stratum": {
+      "token": {
+        "k": 1,
+        "n": 1,
+        "rate": 1.0,
+        "ci95": [
+          0.207,
+          1.0
+        ]
+      },
+      "no_token": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.793
+        ]
+      },
+      "followup": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "ci95": null
+      }
+    },
+    "hard_negative_false_candidates": {
+      "k": 0,
+      "n": 1,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.793
+      ]
+    }
+  },
+  "records": [
+    {
+      "id": "V2-CALL-0199",
+      "language": "it",
+      "status": "succeeded_with_rejections",
+      "queue": "uncertain",
+      "fallback": false,
+      "latency_ms": 2336,
+      "error": null,
+      "input_tokens": 379,
+      "output_tokens": 322
+    },
+    {
+      "id": "V2-SOCIAL-0326",
+      "language": "fr",
+      "status": "succeeded_with_rejections",
+      "queue": "uncertain",
+      "fallback": false,
+      "latency_ms": 1957,
+      "error": null,
+      "input_tokens": 385,
+      "output_tokens": 283
+    },
+    {
+      "id": "V2-CALL-0244",
+      "language": "fr",
+      "status": "succeeded",
+      "queue": "uncertain",
+      "fallback": false,
+      "latency_ms": 1917,
+      "error": null,
+      "input_tokens": 378,
+      "output_tokens": 266
+    },
+    {
+      "id": "V2-EMAIL-0301",
+      "language": "de",
+      "status": "succeeded",
+      "queue": "uncertain",
+      "fallback": false,
+      "latency_ms": 2073,
+      "error": null,
+      "input_tokens": 376,
+      "output_tokens": 328
+    },
+    {
+      "id": "V2-CALL-0279",
+      "language": "pt",
+      "status": "succeeded",
+      "queue": "uncertain",
+      "fallback": false,
+      "latency_ms": 1998,
+      "error": null,
+      "input_tokens": 382,
+      "output_tokens": 313
+    },
+    {
+      "id": "V2-SALES-0356",
+      "language": "pt",
+      "status": "succeeded",
+      "queue": "uncertain",
+      "fallback": false,
+      "latency_ms": 1942,
+      "error": null,
+      "input_tokens": 382,
+      "output_tokens": 314
+    },
+    {
+      "id": "V2-CRM-0076",
+      "language": "en",
+      "status": "succeeded",
+      "queue": "uncertain",
+      "fallback": false,
+      "latency_ms": 1764,
+      "error": null,
+      "input_tokens": 358,
+      "output_tokens": 200
+    },
+    {
+      "id": "V2-EMAIL-0057",
+      "language": "de",
+      "status": "succeeded_with_rejections",
+      "queue": "uncertain",
+      "fallback": false,
+      "latency_ms": 2435,
+      "error": null,
+      "input_tokens": 377,
+      "output_tokens": 283
+    },
+    {
+      "id": "V2-EMAIL-0022",
+      "language": "fr",
+      "status": "succeeded",
+      "queue": "uncertain",
+      "fallback": false,
+      "latency_ms": 2128,
+      "error": null,
+      "input_tokens": 378,
+      "output_tokens": 283
+    },
+    {
+      "id": "V2-SOCIAL-0013",
+      "language": "it",
+      "status": "succeeded",
+      "queue": "incomplete",
+      "fallback": false,
+      "latency_ms": 2013,
+      "error": null,
+      "input_tokens": 372,
+      "output_tokens": 276
+    },
+    {
+      "id": "V2-SALES-0015",
+      "language": "es",
+      "status": "succeeded",
+      "queue": "uncertain",
+      "fallback": false,
+      "latency_ms": 1908,
+      "error": null,
+      "input_tokens": 374,
+      "output_tokens": 267
+    }
+  ]
+}

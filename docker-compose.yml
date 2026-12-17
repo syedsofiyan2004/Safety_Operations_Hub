@@ -5,6 +5,9 @@ x-backend-env: &backend-env
   SOH_EXTRACTION_MODE: ${SOH_EXTRACTION_MODE:-fixture}
   SOH_LLM_PROVIDER: ${SOH_LLM_PROVIDER:-anthropic}
   SOH_LLM_MODEL: ${SOH_LLM_MODEL:-}
+  SOH_BEDROCK_REGION: ${SOH_BEDROCK_REGION:-}
+  SOH_OLLAMA_BASE_URL: ${SOH_OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+  SOH_LLM_TIMEOUT_SECONDS: ${SOH_LLM_TIMEOUT_SECONDS:-30}
   SOH_LLM_BASE_URL: ${SOH_LLM_BASE_URL:-}
   SOH_LLM_PROVIDER_VERIFIED_FOR_CLIENT: "false"
   SOH_SIMULATOR_URL: http://simulator:8100
@@ -55,6 +58,8 @@ services:
     command: ["python", "-m", "app.worker"]
     environment:
       <<: *backend-env
+      AWS_BEARER_TOKEN_BEDROCK: ${AWS_BEARER_TOKEN_BEDROCK:-}
+      BEDROCK_API_KEY: ${BEDROCK_API_KEY:-}
       SOH_LLM_API_KEY: ${SOH_LLM_API_KEY:-}
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}

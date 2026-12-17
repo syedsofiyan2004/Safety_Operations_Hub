@@ -11,7 +11,7 @@ from types import SimpleNamespace
 from typing import Literal
 
 from fastapi import HTTPException
-from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator, model_validator
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -33,11 +33,17 @@ class ExtractionConfig(Strict):
     prompt_version: str
     schema_version: str
     local_rules_version: str
-    external_provider: Literal["anthropic", "openai_compatible"]
+    external_provider: Literal["anthropic", "openai_compatible", "bedrock", "ollama"]
     external_model: str = Field(default="", max_length=128)
     external_base_url: str = Field(default="", max_length=256)
     known_products: list[str] = Field(min_length=1)
     product_pattern: str = ""
+
+    @model_validator(mode="after")
+    def fixed_provider_endpoint(self):
+        if self.external_provider in ("bedrock", "ollama") and self.external_base_url:
+            raise ValueError("Leave external_base_url empty for Bedrock or Ollama; the deployment sets the endpoint")
+        return self
 
     @field_validator("product_pattern")
     @classmethod
@@ -91,7 +97,7 @@ def defaults(llm_model: str, llm_provider: str = "anthropic", llm_base_url: str 
             "local_rules_version": local_rules.RULES_VERSION,
             "external_provider": llm_provider if llm_provider in PROVIDERS else "anthropic",
             "external_model": llm_model,
-            "external_base_url": llm_base_url,
+            "external_base_url": "" if llm_provider in ("bedrock", "ollama") else llm_base_url,
             "known_products": ["Biologic-X", "Biologic-Y", "Biologic-Z"],
             "product_pattern": r"Biologic-[A-Z]",
         },

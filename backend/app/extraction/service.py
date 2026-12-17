@@ -33,16 +33,21 @@ log = logging.getLogger("soh.extraction")
 
 def external_enabled() -> bool:
     s = get_settings()
-    return s.extraction_mode == "external_dev" or (s.extraction_mode == "approved" and s.llm_provider_verified_for_client)
+    return s.extraction_mode in ("external_dev", "local_ollama") or (s.extraction_mode == "approved" and s.llm_provider_verified_for_client)
 
 
 def mode_description(cfg: dict | None = None) -> dict:
     s = get_settings()
     mode = s.extraction_mode
     name = (cfg or {}).get("external_provider", s.llm_provider)
-    if mode == "external_dev":
+    if mode == "local_ollama":
+        label = ("Local Ollama inference with deterministic fallback" if name == "ollama" else
+                 "Local Ollama mode requires the active Ollama config; using local rules")
+    elif mode == "external_dev":
         label = ("External LLM - DEVELOPMENT ONLY (synthetic data), local-rules fallback. Provider not verified "
                  "against the client's EU-hosting / zero-retention / no-training restriction.")
+    elif mode == "approved" and name == "bedrock":
+        label = "Bedrock is restricted to synthetic development mode; using local rules"
     elif mode == "approved":
         label = ("Approved-provider mode" if s.llm_provider_verified_for_client
                  else "Approved-provider mode requested but provider NOT verified: external calls disabled "
@@ -68,6 +73,7 @@ class Job:
     cfg_rev_id: int
     cfg: dict
     external: bool
+    synthetic: bool = False
 
 
 @dataclass
@@ -121,7 +127,9 @@ def merge(model: dict, local: dict) -> tuple[dict, dict]:
             out["criteria"][c] = {**entry, "status": "uncertain", "source": "disagreement"}
             notes.append(f"{c}: model says {a['status']}, local rules say {b['status']}; human decision required")
     for k in ("patient_token", "reporter_token", "suspect_product", "event_date"):
-        if out.get(k) is None and local.get(k) is not None:
+        # The deterministic identifier parser only supplies explicit identifiers. Keep these
+        # for matching when a model suggests a description in the same field.
+        if local.get(k) is not None and (k in ("patient_token", "reporter_token") or out.get(k) is None):
             out[k] = local[k]
     seen = {t["value"].lower() for t in out["event_terms"]}
     out["event_terms"] += [t for t in local["event_terms"] if t["value"].lower() not in seen]
@@ -161,6 +169,12 @@ def compute(job: Job) -> Outcome:
     name = cfg["external_provider"]
     o = Outcome(s.extraction_mode, name, cfg["external_model"] or "unset", cfg["prompt_version"],
                 s.extraction_mode == "external_dev", "running", None, started_at=started)
+    if name == "ollama" and s.extraction_mode != "local_ollama":
+        return _fallback(o, local, "policy_blocked", "ollama_requires_local_mode")
+    if s.extraction_mode == "local_ollama" and name != "ollama":
+        return _fallback(o, local, "policy_blocked", "local_mode_blocks_cloud")
+    if name == "bedrock" and (s.extraction_mode != "external_dev" or not job.synthetic):
+        return _fallback(o, local, "policy_blocked", "bedrock_development_only")
     proj = project(job.narrative)
     o.outbound_chars = len(proj.text)
     o.outbound_sha256 = hashlib.sha256(proj.text.encode()).hexdigest()
@@ -225,7 +239,7 @@ def record(db: Session, item: IntakeItem, job: Job, o: Outcome) -> ExtractionRun
 
 def _job(item: IntakeItem, cfg_rev, claimed_at: datetime | None) -> Job:
     return Job(item.id, item.item_ref, item.narrative, claimed_at, cfg_rev.id, dict(cfg_rev.content),
-               external_enabled())
+               external_enabled(), synthetic=True)  # all intake adapters require an explicit synthetic marker
 
 
 def extract_item(db: Session, item: IntakeItem) -> ExtractionRun:

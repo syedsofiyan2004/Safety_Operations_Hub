@@ -19,8 +19,8 @@ class Settings(BaseSettings):
 
     pilot_timezone: str = "Europe/Zurich"
 
-    # Extraction: fixture (local rules, no network), external_dev (synthetic-only development test
-    # against an unverified provider) or approved (requires provider verification flag).
+    # Extraction: fixture, local_ollama, external_dev (synthetic cloud development), or
+    # approved (requires verification and excludes Bedrock).
     # Provider, model and base URL seed the controlled extraction configuration at first bootstrap;
     # afterwards they change only through change control. The key is read from SOH_LLM_API_KEY (or the
     # provider's conventional variable) in the worker only.

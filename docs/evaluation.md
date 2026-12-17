@@ -183,6 +183,61 @@ The Operations page reports, from live data:
   tasks. After that it reports the reduction with a bootstrap 95% CI, and the 40% target counts as met only if
   the lower bound is ≥ 40%. **No human sessions have been run; no effort figure is claimed.**
 
-## External extraction comparison
+## Bedrock, Ollama and rules comparison (17–18 Dec 2026)
 
-Not performed; see "External-model arm: not run" above.
+The bounded comparison uses 11 records selected deterministically from frozen v2. The same set covers
+English, German, French, Italian and Spanish, including one linked same-case pair with tokens, one
+same-case pair without shared tokens, one paired hard negative, an inquiry, a vague event, a negated
+event, a missing patient and a missing product. The models received only pseudonymised synthetic
+narratives. Counts below measure the **model-plus-rules output** used by the product. Disagreements
+stay uncertain. This small, author-shared sample provides a development comparison.
+
+| Arm | Valid model responses | Patient / reporter / product / event status correct | Queue matches | Median call latency |
+|---|---:|---:|---:|---:|
+| Deterministic rules | — | 7 / 2 / 10 / 3 of 11 | 4/11 | No inference call |
+| Nova Micro, in-region | 11/11 | 7 / 2 / 10 / 3 of 11 | 4/11 | 1.85 s |
+| Nova Lite, in-region | 11/11 | 7 / 2 / 10 / 3 of 11 | 4/11 | 2.00 s |
+| Ollama Qwen2.5 1.5B, CPU | 5/11 | 6 / 2 / 8 / 3 of 11 | 4/11 | 39.72 s for successful responses |
+
+Both Bedrock arms rejected at least one unsupported quote or value on 3 of 11 responses. Neither
+routed any of the nine labeled safety signals to `no_signal_review`. Both tied with deterministic rules
+on all measured criteria and queue accuracy. Micro is the preferred Bedrock development model on this
+sample, given the lower latency and listed rate. In-region US list rates per million input/output tokens are $0.035/$0.14 (Micro) and $0.06/$0.24
+(Lite). The recorded comparison used 4,141 input and 3,087 output tokens for Micro (about $0.00058)
+and 4,141 input and 3,135 output tokens for Lite (about $0.00100). See
+[AWS Nova pricing](https://aws.amazon.com/nova/pricing/). Estimates use metered tokens and list rates.
+
+Paid requests were limited to four initial 32-output-token smoke calls and three 11-record Nova runs
+(two Lite runs, one after quote validation changed, and one Micro run), with 1,200 maximum output
+tokens per extraction and no automatic retry. Account model discovery was separate and sent no reports.
+
+The Ollama worker reached a dedicated loopback server with cloud disabled. The 1.5B model returned five
+validated responses in 30.95–57.34 seconds. Three contained evidence or values rejected by the source
+checks. The server exited during report six, and all six affected reports fell back to rules. The
+Ollama row therefore measures the behavior of the whole pipeline under that interruption. A clean
+Ollama run was left pending when the follow-up regression was stopped. No hosted token charges apply
+to the local inference. Rules remain the default given these measurements.
+
+All four arms proposed the token-matched pair, missed the tokenless pair and skipped the labeled hard
+negative. They kept all nine labeled safety signals out of `no_signal_review`. Per-record outcomes are
+available for [rules](evaluation/provider-final-rules.json), [Nova Micro](evaluation/provider-final-bedrock-micro.json),
+[Nova Lite](evaluation/provider-final-bedrock-lite.json), and [Ollama](evaluation/provider-final-ollama.json).
+
+### Duplicate matching post-hoc rerun
+
+The tighter value check requires the proposed structured value to occur within its own verbatim quote,
+so a quote from elsewhere in the narrative cannot support it. Rules retain explicit synthetic tokens
+for matching when a model proposes a description instead. The new candidate tier requires an
+unambiguous explicit age and sex, matching suspect product, shared event concept, and matching onset
+date. It normalizes month spellings and recognizes explicit German numeric onset dates. It adds
+candidate evidence for human review. The indexed product lookup for this tier considers up to 2,000
+recent eligible rows, independently of token blocking.
+
+On all 375 frozen v2 records, deterministic duplicate recall rose from **47/62 to 51/62**, with
+**4/15** no-token pairs recovered (previously **0/15**), **51/51** predicted pairs labeled positive and
+**0/20** labeled hard negatives proposed. Reporting-clock and queue evaluation on the same rules arm
+still found **0/320** safety signals routed to no-signal review and **94/94** urgent flags recovered.
+The new matcher was designed after v2 results were available. These measurements are post-hoc and need
+an independently authored test with age/sex collisions and cross-language paraphrases. The live model
+sample's tokenless pair uses blurred-vision wording outside the configured event concepts, so the new
+tier still requires a human to recognize that pair.

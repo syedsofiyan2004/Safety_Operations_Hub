@@ -228,3 +228,93 @@ def test_fixture_mode_makes_no_network_calls_and_logs_no_narrative(login, monkey
     for line in DEV.read_text(encoding="utf-8").splitlines():
         narrative = json.loads(line)["narrative"]
         assert narrative[:30] not in logs
+
+
+def test_bedrock_adapter_and_cloud_policy(monkeypatch):
+    from app import config_control
+    from app.extraction import service
+
+    requests = []
+    def respond(request):
+        requests.append(request)
+        return httpx.Response(200, json={"stopReason": "end_turn", "usage": {"inputTokens": 5, "outputTokens": 7},
+                                        "output": {"message": {"content": [{"text": json.dumps(GOOD)}]}}})
+
+    monkeypatch.setenv("BEDROCK_API_KEY", "test-bearer")
+    monkeypatch.delenv("AWS_BEARER_TOKEN_BEDROCK", raising=False)
+    monkeypatch.setenv("SOH_BEDROCK_REGION", "us-east-1")
+    monkeypatch.setattr(provider, "_transport", httpx.MockTransport(respond))
+    cfg = config_control.defaults("amazon.nova-lite-v1:0", "bedrock")["extraction"]
+    job = service.Job(1, "IN-1", "R-SYN-012 reports P-SYN-012 had headache after taking Biologic-Z.", None, 1, cfg, True)
+    settings = get_settings()
+    monkeypatch.setattr(settings, "extraction_mode", "local_ollama")
+    assert service.compute(job).error_code == "local_mode_blocks_cloud"
+    monkeypatch.setattr(settings, "extraction_mode", "approved")
+    assert service.compute(job).error_code == "bedrock_development_only"
+    monkeypatch.setattr(settings, "extraction_mode", "external_dev")
+    assert service.compute(job).error_code == "bedrock_development_only"
+    assert not requests
+    job.synthetic = True
+    assert service.compute(job).external_status == "succeeded"
+    request = requests[0]
+    assert request.url.host == "bedrock-runtime.us-east-1.amazonaws.com"
+    assert request.headers["authorization"] == "Bearer test-bearer"
+    assert b"P-SYN-012" not in request.content
+    assert provider.call_provider("bedrock", "test", cfg["external_model"], "https://example.org", 1).status == "not_configured"
+    assert len(requests) == 1
+
+
+def test_ollama_checks_local_metadata_before_sending_text(monkeypatch):
+    requests = []
+    metadata = {"remote_model": "remote"}
+    def respond(request):
+        requests.append(request)
+        if request.url.path == "/api/show":
+            return httpx.Response(200, json=metadata)
+        return httpx.Response(200, json={"done": True, "done_reason": "stop",
+                                        "message": {"content": json.dumps(GOOD)}})
+
+    monkeypatch.setattr(provider, "_transport", httpx.MockTransport(respond))
+    endpoint = "http://host.docker.internal:11434"
+    assert provider.call_provider("ollama", "test", "qwen:cloud", endpoint, 1).status == "not_configured"
+    assert provider.call_provider("ollama", "test", "qwen:3b", endpoint, 1).error_code == "ollama_model_not_local"
+    assert [r.url.path for r in requests] == ["/api/show"]
+    metadata.clear()
+    metadata.update({"model_info": {"general.architecture": "qwen2"}, "details": {"quantization_level": "Q4_K_M"}})
+    assert provider.call_provider("ollama", "test", "qwen:3b", endpoint, 1).status == "succeeded"
+    assert json.loads(requests[-1].content)["format"]["properties"]["criteria"]
+    assert "authorization" not in requests[-1].headers
+
+
+def test_value_must_be_inside_its_own_quote():
+    output = ExtractionOutput.model_validate(GOOD | {"event_date": {"value": "1 December", "evidence": "headache"}})
+    suggestions, problems = anchor_output(output, "headache on 1 December")
+    assert suggestions["event_date"] is None
+    assert any(problem.startswith("event_date:") for problem in problems)
+
+
+@pytest.mark.parametrize(("name", "model"), [
+    ("bedrock", "us.amazon.nova-lite-v1:0"),
+    ("ollama", "qwen2.5:3b-instruct-q4_K_M"),
+])
+def test_provider_and_model_selection_through_change_control(login, name, model):
+    from conftest import PASSWORD
+
+    proposer, approver = login("sup.lena"), login("sup.marco")
+    current = proposer.get("/api/config").json()["extraction"][0]["content"]
+    revision = dict(current, external_provider=name, external_model=model, external_base_url="")
+    bad_revision = dict(revision, external_base_url="https://example.org")
+    assert proposer.post("/api/config/extraction/propose", {
+        "content": bad_revision, "rationale": "Test rejection of an overriding endpoint",
+    }).status_code == 422
+    proposed = proposer.post("/api/config/extraction/propose", {
+        "content": revision, "rationale": "Switch the synthetic extraction adapter",
+    })
+    assert proposed.status_code == 200
+    path = f"/api/config/revisions/{proposed.json()['id']}"
+    assert proposer.post(path + "/test").json()["test_status"] == "passed"
+    assert approver.post(path + "/approve", {
+        "password": PASSWORD, "reason": "Independent review of synthetic adapter settings",
+    }).status_code == 200
+    assert proposer.post(path + "/activate").json()["status"] == "active"
+    assert proposer.get("/api/config").json()["extraction"][0]["content"] == revision

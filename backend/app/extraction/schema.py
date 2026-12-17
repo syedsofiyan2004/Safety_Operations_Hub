@@ -74,8 +74,8 @@ def anchor_output(out: ExtractionOutput, text: str) -> tuple[dict, list[str]]:
         if v.value is None:
             return None
         span = locate(text, v.evidence)
-        if span is None or v.value.lower() not in text.lower():
-            problems.append(f"{label}: value or evidence not present verbatim in source; rejected")
+        if span is None or not v.value.strip() or v.value.casefold() not in v.evidence.casefold():
+            problems.append(f"{label}: value not supported by its verbatim evidence; rejected")
             return None
         return {"value": v.value, "evidence": v.evidence, "start": span[0], "end": span[1]}
 

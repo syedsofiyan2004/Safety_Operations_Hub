@@ -31,3 +31,18 @@ def test_duplicate_blocking_is_lossless():
 def test_hard_negative_different_patient_never_candidate():
     a, b = _pair("conflict", "match", "match", True, "match")
     assert duplicates.score(a, b)[0] < duplicates.THRESHOLD
+
+
+def test_descriptor_duplicate_requires_product_event_and_date_without_identity_conflict():
+    a, b = _pair("missing", "missing", "match", True, "match")
+    a["patient"] = None
+    a["reporter"] = None
+    a["demographic"] = duplicates.demographic("a 42-year-old woman")
+    b["demographic"] = duplicates.demographic("une patiente de 42 ans")
+    assert a["demographic"] == b["demographic"] == ("f", 42)
+    assert duplicates.blocked(a, b)
+    assert duplicates.score(a, b)[0] >= duplicates.THRESHOLD
+    assert duplicates.score(a, dict(b, demographic=("m", 42)))[0] < duplicates.THRESHOLD
+    assert duplicates.score(a, dict(b, event_date=(2, 12)))[0] < duplicates.THRESHOLD
+    assert duplicates.score(a, dict(b, demographic=None))[0] < duplicates.THRESHOLD
+    assert duplicates.demographic("a 42-year-old woman and a 71-year-old man") is None

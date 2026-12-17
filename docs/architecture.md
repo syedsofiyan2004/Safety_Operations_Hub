@@ -19,7 +19,7 @@
 source files ──► adapter (5 formats) ──► import_batch ──► intake_items │ intake_source_repeats │ intake_quarantine
                                               │ reconciliation: received = accepted + exact repeats + quarantined
                                               ▼
-                                   worker: extraction (local rules | external_dev) ──► extraction_runs (exact config revision)
+                                   worker: extraction (rules | local Ollama | cloud development) ──► extraction_runs (exact config revision)
                                               │ evidence anchoring, schema rejects clinical fields
                                               ▼
                                    screening category (suggestion) + duplicate candidates (local, explainable)

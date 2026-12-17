@@ -15,15 +15,20 @@ boundary for production use and have not been independently penetration-tested.
 
 ## External extraction (development only)
 
-- Only the `worker` container receives `ANTHROPIC_API_KEY` and only it has an outbound network.
+- Only the worker receives inference credentials or connects to an inference endpoint.
+- Bedrock accepts the Bedrock bearer key at the AWS runtime endpoint built from the deployment region.
+  Bedrock inference requires synthetic intake and `external_dev` mode.
+- `local_ollama` accepts only the configured loopback or Docker host endpoint and checks for a
+  locally installed model before sending a report. Start the local server with `OLLAMA_NO_CLOUD=1`.
+  A local inference failure goes to deterministic rules.
 - Payload minimisation: the narrative only (no source metadata), `P-SYN-*` / `R-SYN-*` tokens replaced
   by `[PATIENT_n]` / `[REPORTER_n]` and restored locally after validation.
 - Fail-closed identifier gate: e-mail addresses, phone numbers, long numeric identifiers, IBANs, URLs,
   date-of-birth cues, honorific + name and name labels block the call (`policy_blocked`); the item
   remains visible for manual extraction.
 - Strict output schema (`extra="forbid"`): a model response containing seriousness, causality,
-  exclusion or deadline fields is rejected. Values and evidence must appear verbatim in the source or
-  are downgraded/rejected.
+  exclusion or deadline fields is rejected. Evidence must match a source span, and a structured value must
+  occur inside its own evidence quote.
 - `approved` mode makes no external call unless `SOH_LLM_PROVIDER_VERIFIED_FOR_CLIENT` is set. A
   configured key is not evidence of EU hosting, zero retention, no training or client authorisation.
 - Untrusted instructions inside reports are treated as data; tests cover injected text.

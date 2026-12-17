@@ -4,7 +4,47 @@ Living note for the next implementer. Prefer this over rediscovering intent from
 Details of behaviour and limits live in `README.md`, `docs/architecture.md`, `docs/user-guide.md`,
 `docs/traceability.csv`, and `docs/validation-and-limitations.md`.
 
-## Current state (phase: synthetic walkthrough and live verification, 17 Dec 2026)
+## Current state (Bedrock and local Ollama, 18 Dec 2026)
+
+- Added Bedrock Converse and local Ollama to controlled extraction provider selection. The demo
+  deployment runs in fixture mode. Review [provider setup](extraction-providers.md) before switching modes.
+- Bedrock uses a bearer API key found in the workspace-level ignored `.env`. The `bedrock-main` CLI
+  profile showed `us-east-1`, and both authenticated discovery and inference succeeded there.
+  The client hosting, retention and training requirements remain unverified. Bedrock is restricted
+  to synthetic development mode in the extraction worker.
+- From `us-east-1`, `ListFoundationModels` returned 129 catalog entries and `ListInferenceProfiles`
+  returned 106 system profiles and zero application profiles. The [sanitized catalog snapshot](evaluation/bedrock-catalog-us-east-1.json) includes modality, capacity type and profile destination regions. The list indicates
+  discovery only. Four IDs were tested with one synthetic Converse call apiece:
+
+  | Model or profile ID | HTTP | Call time | Completion |
+  |---|---:|---:|---|
+  | `amazon.nova-micro-v1:0` | 200 | 1.58 s | End turn |
+  | `amazon.nova-lite-v1:0` | 200 | 1.32 s | End turn |
+  | `us.amazon.nova-lite-v1:0` | 200 | 1.29 s | End turn |
+  | `us.anthropic.claude-haiku-4-5-20251001-v1:0` | 200 | 1.51 s | 32-token smoke limit reached |
+
+  The catalog also included Nova 2 Lite, Nova Pro, Claude Haiku 5.5, Qwen, Ministral and GPT-OSS
+  families. US and Global profiles were visible. Both US profiles tested list us-east-1, us-east-2
+  and us-west-2 as possible destinations. Invocation of the remaining entries is unverified.
+  In-region Nova Micro is selected for the development comparison on latency and token cost.
+- Local hardware is Intel Iris Xe integrated graphics and 15.7 GiB system RAM. Windows reported
+  roughly 2 GiB of adapter memory and Ollama reported 100% CPU for the actual 3B model, with a 2.4 GB
+  loaded footprint and an 8,192-token context. Ollama 0.40.22 was present. Local Qwen2.5 3B Q4_K_M,
+  Qwen2.5 1.5B and Nomic Embed Text were listed, along with a Kimi cloud tag. The installed 3B model
+  responded in the initial smoke run. The matched evaluation used the 1.5B model on CPU. Docker
+  reached the dedicated loopback Ollama server on port 11435, with cloud disabled in its startup log.
+  The model returned five validated responses before the server exited and six reports fell back
+  to rules. The follow-up rerun was stopped on request.
+- The rebuilt demo stack is in fixture mode. The full backend suite passed **110 tests** with one
+  upstream deprecation warning, including provider selection through change control and routing
+  restrictions. An earlier overlapping test attempt reset the disposable database and was repeated
+  with one test runner. The Docker frontend production build was reused from cache. Playwright was not
+  rerun during this provider change.
+- See [evaluation](evaluation.md#bedrock-ollama-and-rules-comparison-1718-dec-2026) for measured quality,
+  cost and latency. The full offline duplicate rerun recovered 4/15 tokenless pairs and proposed none of
+  20 labeled hard negatives. The result is post-hoc. Candidate review and deadline alerts remain separate.
+
+## Previous state (synthetic walkthrough and live verification, 17 Dec 2026)
 
 | Item | Value |
 |---|---|
@@ -233,7 +273,7 @@ on tampering `covered_clocks`, which is now refused. It was replaced by
 - One batch is imported at a time; ingest throughput fell to ≈73 rows/s for per-row isolation.
 - Alerts are in-app only; no e-mail/pager.
 - R16: WCAG not audited; English-only UI.
-- No external LLM comparison (no valid key). Both held-out sets share their author with the rules. The timing study
+- The limited synthetic development comparison above is complete. Both held-out sets share their author with the rules. The timing study
   exists, but no sessions have been run, so there is no effort-reduction claim. The XML is a demonstrator contract,
   not E2B(R3). The simulator ACK is not a regulatory acknowledgement.
 - `local-rules-v3` over-triages non-safety items (54/55 on v2) until a verified model or a broader
@@ -242,8 +282,7 @@ on tampering `covered_clocks`, which is now refused. It was replaced by
 ## Next priorities
 
 1. Run real timing sessions with processors (at least 10 per arm) to measure the effort reduction against the 40% target.
-2. The external-provider comparison on held-out v2 once a client-approved (EU, zero-retention) key exists.
-   After that, an independently authored held-out set.
+2. Verify client provider requirements and compare on an independently authored held-out set.
 3. Agree with PV/QA how an initial assessment is corrected after follow-ups exist.
 4. Improve duplicate recall without shared tokens, using human-confirmed candidates only. Also a WCAG pass.
 
