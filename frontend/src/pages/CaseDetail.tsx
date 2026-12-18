@@ -379,6 +379,11 @@ export default function CaseDetail() {
         </div>
       </div>
 
+      <section className="review-path" aria-label="Case review progress" data-testid="case-progress">
+        <div><span>1 · Verification</span><strong>{verifiedNow ? "Signed for this revision" : "Processor verification required"}</strong></div>
+        <div><span>2 · Medical review</span><strong>{validAssessment ? "Assessment recorded" : verifiedNow ? "Medical reviewer action required" : "Awaiting verification"}</strong></div>
+        <div><span>3 · SafetyOne handoff</span><strong>{label(c.status)}</strong><Link to="/gateway">Open gateway</Link></div>
+      </section>
       <Card title="Reporting clocks (deterministic pilot rule; AI never sets deadlines)">
         {(d.clocks ?? []).length === 0 ? (
           <Empty>No clocks.</Empty>

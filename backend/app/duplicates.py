@@ -47,9 +47,9 @@ def _date_key(text: str | None) -> tuple[int, int] | None:
 # and ambiguous reports with multiple descriptors stay out of this candidate path.
 DEMOGRAPHICS = (
     ("f", re.compile(r"\b(?:(\d{1,3})[- ]year[- ]old woman|(\d{1,3})[- ]j[äa]hrige Patientin|"
-                     r"(?:une|una) patiente? (?:de|di) (\d{1,3}) (?:ans|anni|a[ñn]os))\b", re.I)),
+                     r"(?:une|una) (?:patiente?|paciente|paziente) (?:de|di) (\d{1,3}) (?:ans|anni|a[ñn]os))\b", re.I)),
     ("m", re.compile(r"\b(?:(\d{1,3})[- ]year[- ]old man|(\d{1,3})[- ]j[äa]hriger Patient|"
-                     r"un patient(?:e)? (?:de|di) (\d{1,3}) (?:ans|anni|a[ñn]os))\b", re.I)),
+                     r"un (?:patient|paciente|paziente) (?:de|di) (\d{1,3}) (?:ans|anni|a[ñn]os))\b", re.I)),
 )
 
 

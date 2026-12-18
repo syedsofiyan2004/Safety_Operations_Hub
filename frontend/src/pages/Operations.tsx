@@ -142,6 +142,10 @@ export default function Operations() {
       <ErrorBox error={overview.error || queue.error || alerts.error || evalAct.error} />
       <Notice message={evalAct.message} />
 
+      <div className="priority-links" aria-label="Work priorities">
+        <button onClick={() => { setRisk("overdue,due_24h,unknown"); setQPage(1); document.getElementById("priority-queue")?.scrollIntoView({ behavior: "smooth" }); }}>Review deadline risks</button>
+        <Link to="/intake">Triage incoming reports</Link><Link to="/gateway">Review SafetyOne handoffs</Link>
+      </div>
       <div className="tiles" data-testid="counters">
         <Tile n={c.overdue} text="Overdue" tone="danger" />
         <Tile n={c.due_within_24h} text="Due within 24h" tone="warn" />
@@ -162,6 +166,94 @@ export default function Operations() {
         </div>
       )}
 
+      <div id="priority-queue" />
+      <Card title="Prioritised work queue (risk first)" className="queue-card">
+        <div className="filters">
+          <input className="search" placeholder="Search ref, source, stage, owner" value={qText}
+                 onChange={(e) => filter(setQText)(e.target.value)} data-testid="queue-search" />
+          <select value={risk} onChange={(e) => filter(setRisk)(e.target.value)} aria-label="Risk">
+            <option value="">Any risk</option>
+            <option value="overdue,due_24h,unknown">Overdue, due in 24h or unknown</option>
+            <option value="overdue">Overdue</option>
+            <option value="due_24h">Due within 24h</option>
+            <option value="unknown">Unknown date</option>
+            <option value="due_72h">Due within 72h</option>
+          </select>
+          <select value={kind} onChange={(e) => filter(setKind)(e.target.value)} aria-label="Work type">
+            <option value="">All work</option>
+            <option value="intake">Intake triage</option>
+            <option value="case">Cases</option>
+            <option value="quarantine">Quarantine</option>
+          </select>
+          <select value={owner} onChange={(e) => filter(setOwner)(e.target.value)} aria-label="Owner"
+                  data-testid="queue-owner">
+            <option value="">Any owner</option>
+            <option value="me">My work</option>
+            <option value="unassigned">Unassigned</option>
+          </select>
+          <label className="check">
+            <input type="checkbox" checked={myRole} onChange={(e) => filter(setMyRole)(e.target.checked)} /> needs my
+            role
+          </label>
+        </div>
+        <ErrorBox error={queue.error} />
+        {!queue.data ? (<Empty>{queue.error ? "Records could not be loaded. Refresh to retry." : "Loading records…"}</Empty>) : (queue.data ?? []).length === 0 ? (
+          <Empty>No open work in this view.</Empty>
+        ) : (
+          <table data-testid="work-queue">
+            <thead>
+              <tr>
+                <th>Risk</th>
+                <th>Ref</th>
+                <th>Stage</th>
+                <th>Company receipt</th>
+                <th>Due</th>
+                <th>Next action</th>
+                <th>Owner</th>
+              </tr>
+            </thead>
+            <tbody>
+              {(queue.data ?? []).map((r) => (
+                <tr key={`${r.kind}-${r.id}`} className={r.urgent ? "row-urgent" : ""}>
+                  <td>
+                    <Badge value={r.risk} />
+                  </td>
+                  <td>
+                    {refLink(r)}
+                    <div className="small muted">
+                      {r.kind}
+                      {r.channel ? ` · ${label(r.channel)} · ${r.language}` : ""}
+                      {r.source_id ? ` · ${r.source_id}` : ""}
+                    </div>
+                  </td>
+                  <td>
+                    <Badge value={r.stage} />
+                  </td>
+                  <td>
+                    {r.receipt ? (String(r.receipt).length > 10 ? fmtTime(r.receipt) : r.receipt) : "—"}
+                    <div className="small muted">{label(r.receipt_status)}</div>
+                  </td>
+                  <td>
+                    {fmtTime(r.due_at)}
+                    <div className="small muted">
+                      {relative(r.due_at)} {r.due_kind}
+                    </div>
+                  </td>
+                  <td>
+                    {r.next_action}
+                    <div className="small muted">needs {label(r.action_role)}</div>
+                  </td>
+                  <td>
+                    <AssignControl kind={r.kind} id={r.id} assigneeId={r.assignee_id} assignee={r.owner}
+                                   onDone={reloadAll} compact />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+        <Pager page={qPage} pageSize={QUEUE_PAGE} total={queue.total} onPage={setQPage} testId="queue-pager" />
+      </Card>
       <div className="grid-2">
         <Card title="Intake reconciliation (no silent loss)">
           <table className="compact">
@@ -350,93 +442,7 @@ export default function Operations() {
         <Pager page={aPage} pageSize={ALERT_PAGE} total={alerts.total} onPage={setAPage} />
       </Card>
 
-      <Card title="Prioritised work queue (risk first)">
-        <div className="filters">
-          <input className="search" placeholder="Search ref, source, stage, owner" value={qText}
-                 onChange={(e) => filter(setQText)(e.target.value)} data-testid="queue-search" />
-          <select value={risk} onChange={(e) => filter(setRisk)(e.target.value)} aria-label="Risk">
-            <option value="">Any risk</option>
-            <option value="overdue,due_24h,unknown">Overdue, due in 24h or unknown</option>
-            <option value="overdue">Overdue</option>
-            <option value="due_24h">Due within 24h</option>
-            <option value="unknown">Unknown date</option>
-            <option value="due_72h">Due within 72h</option>
-          </select>
-          <select value={kind} onChange={(e) => filter(setKind)(e.target.value)} aria-label="Work type">
-            <option value="">All work</option>
-            <option value="intake">Intake triage</option>
-            <option value="case">Cases</option>
-            <option value="quarantine">Quarantine</option>
-          </select>
-          <select value={owner} onChange={(e) => filter(setOwner)(e.target.value)} aria-label="Owner"
-                  data-testid="queue-owner">
-            <option value="">Any owner</option>
-            <option value="me">My work</option>
-            <option value="unassigned">Unassigned</option>
-          </select>
-          <label className="check">
-            <input type="checkbox" checked={myRole} onChange={(e) => filter(setMyRole)(e.target.checked)} /> needs my
-            role
-          </label>
-        </div>
-        <ErrorBox error={queue.error} />
-        {(queue.data ?? []).length === 0 ? (
-          <Empty>No open work in this view.</Empty>
-        ) : (
-          <table data-testid="work-queue">
-            <thead>
-              <tr>
-                <th>Risk</th>
-                <th>Ref</th>
-                <th>Stage</th>
-                <th>Company receipt</th>
-                <th>Due</th>
-                <th>Next action</th>
-                <th>Owner</th>
-              </tr>
-            </thead>
-            <tbody>
-              {(queue.data ?? []).map((r) => (
-                <tr key={`${r.kind}-${r.id}`} className={r.urgent ? "row-urgent" : ""}>
-                  <td>
-                    <Badge value={r.risk} />
-                  </td>
-                  <td>
-                    {refLink(r)}
-                    <div className="small muted">
-                      {r.kind}
-                      {r.channel ? ` · ${label(r.channel)} · ${r.language}` : ""}
-                      {r.source_id ? ` · ${r.source_id}` : ""}
-                    </div>
-                  </td>
-                  <td>
-                    <Badge value={r.stage} />
-                  </td>
-                  <td>
-                    {r.receipt ? (String(r.receipt).length > 10 ? fmtTime(r.receipt) : r.receipt) : "—"}
-                    <div className="small muted">{label(r.receipt_status)}</div>
-                  </td>
-                  <td>
-                    {fmtTime(r.due_at)}
-                    <div className="small muted">
-                      {relative(r.due_at)} {r.due_kind}
-                    </div>
-                  </td>
-                  <td>
-                    {r.next_action}
-                    <div className="small muted">needs {label(r.action_role)}</div>
-                  </td>
-                  <td>
-                    <AssignControl kind={r.kind} id={r.id} assigneeId={r.assignee_id} assignee={r.owner}
-                                   onDone={reloadAll} compact />
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        )}
-        <Pager page={qPage} pageSize={QUEUE_PAGE} total={queue.total} onPage={setQPage} testId="queue-pager" />
-      </Card>
+
     </div>
   );
 }

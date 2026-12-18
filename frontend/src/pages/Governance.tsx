@@ -262,6 +262,15 @@ function ProposeForm({ k, active, onDone }: { k: string; active: Dict | undefine
   const [text, setText] = useState(JSON.stringify(active?.content ?? {}, null, 2));
   const [rationale, setRationale] = useState("");
   const act = useAction();
+  let proposed: Dict = {};
+  try { proposed = JSON.parse(text); } catch { /* JSON editor reports errors on submission. */ }
+  const updateProvider = (changes: Dict) => {
+    try {
+      setText(JSON.stringify({ ...JSON.parse(text), ...changes }, null, 2));
+    } catch {
+      act.setError("Correct the JSON before changing provider settings");
+    }
+  };
   return (
     <form
       className="stack"
@@ -277,6 +286,23 @@ function ProposeForm({ k, active, onDone }: { k: string; active: Dict | undefine
         if (r) onDone();
       }}
     >
+      {k === "extraction" && <fieldset className="provider-form"><legend>Extraction provider and model</legend>
+        <p className="small muted">Fixture mode uses deterministic rules. Local Ollama mode blocks cloud providers. Bedrock requires synthetic development mode. Deployment mode is managed by the operator.</p>
+        <label>Provider
+          <select data-testid="config-provider" value={proposed.external_provider ?? ""}
+            onChange={e => updateProvider({ external_provider: e.target.value, external_base_url: "" })}>
+            <option value="anthropic">Anthropic</option>
+            <option value="openai_compatible">OpenAI-compatible</option>
+            <option value="bedrock">Amazon Bedrock · synthetic development</option>
+            <option value="ollama">Ollama · local workstation</option>
+          </select>
+        </label>
+        <label>Model or inference profile
+          <input data-testid="config-model" value={proposed.external_model ?? ""}
+            onChange={e => updateProvider({ external_model: e.target.value })} />
+        </label>
+        <p className="small muted">Use a full installed Ollama tag or Bedrock model/profile ID. Rules provide fallback. Activation requires passing checks and an independent signature.</p>
+      </fieldset>}
       <label>
         Proposed content (JSON, validated against the strict schema)
         <textarea className="code" rows={12} value={text} onChange={(e) => setText(e.target.value)} />

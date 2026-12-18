@@ -46,3 +46,10 @@ def test_descriptor_duplicate_requires_product_event_and_date_without_identity_c
     assert duplicates.score(a, dict(b, event_date=(2, 12)))[0] < duplicates.THRESHOLD
     assert duplicates.score(a, dict(b, demographic=None))[0] < duplicates.THRESHOLD
     assert duplicates.demographic("a 42-year-old woman and a 71-year-old man") is None
+
+
+def test_spanish_and_italian_demographics_are_explicit_and_consistent():
+    assert duplicates.demographic("una paciente de 42 a\u00f1os") == ("f", 42)
+    assert duplicates.demographic("un paciente de 42 a\u00f1os") == ("m", 42)
+    assert duplicates.demographic("una paziente di 42 anni") == ("f", 42)
+    assert duplicates.demographic("un paziente di 42 anni") == ("m", 42)

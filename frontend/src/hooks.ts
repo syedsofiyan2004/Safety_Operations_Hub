@@ -6,21 +6,29 @@ export function useResource<T>(path: string | null) {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
+  const generation = useRef(0);
   const reload = useCallback(async () => {
+    const request = ++generation.current;
     if (!path) return;
     setLoading(true);
     try {
-      setData(await api.get<T>(path));
+      const result = await api.get<T>(path);
+      if (request !== generation.current) return;
+      setData(result);
       setError(null);
     } catch (e) {
-      setError((e as Error).message);
+      if (request === generation.current) setError((e as Error).message);
     } finally {
-      setLoading(false);
+      if (request === generation.current) setLoading(false);
     }
   }, [path]);
 
   useEffect(() => {
+    setData(null);
+    setError(null);
+    setLoading(true);
     void reload();
+    return () => { generation.current++; };
   }, [reload]);
 
   return { data, error, loading, reload };
@@ -32,21 +40,29 @@ export function usePaged<T>(path: string | null) {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
+  const generation = useRef(0);
   const reload = useCallback(async () => {
+    const request = ++generation.current;
     if (!path) return;
     setLoading(true);
     try {
-      setPage(await api.getPage<T>(path));
+      const result = await api.getPage<T>(path);
+      if (request !== generation.current) return;
+      setPage(result);
       setError(null);
     } catch (e) {
-      setError((e as Error).message);
+      if (request === generation.current) setError((e as Error).message);
     } finally {
-      setLoading(false);
+      if (request === generation.current) setLoading(false);
     }
   }, [path]);
 
   useEffect(() => {
+    setPage(null);
+    setError(null);
+    setLoading(true);
     void reload();
+    return () => { generation.current++; };
   }, [reload]);
 
   return { data: page?.rows ?? null, total: page?.total ?? 0, error, loading, reload };

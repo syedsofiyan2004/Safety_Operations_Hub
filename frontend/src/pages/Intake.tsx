@@ -475,7 +475,7 @@ export default function Intake() {
           )}
         </div>
         <ErrorBox error={items.error} />
-        {(items.data ?? []).length === 0 ? (
+        {!items.data ? (<Empty>{items.error ? "Records could not be loaded. Refresh to retry." : "Loading records…"}</Empty>) : (items.data ?? []).length === 0 ? (
           <Empty>No items in this view.</Empty>
         ) : (
           <table data-testid="items-table">

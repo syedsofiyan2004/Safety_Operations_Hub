@@ -96,7 +96,7 @@ export function ErrorBox({ error }: { error: string | null | undefined }) {
   if (!error) return null;
   return (
     <div className="alert alert-error" role="alert">
-      {error}
+      <strong>Unable to complete this request</strong><div>{error}</div>
     </div>
   );
 }
@@ -124,7 +124,7 @@ export function Card({ title, actions, children, className }: {
           {actions && <div className="card-actions">{actions}</div>}
         </header>
       )}
-      <div className="card-body">{children}</div>
+      <div className="card-body" tabIndex={0}>{children}</div>
     </section>
   );
 }
@@ -143,7 +143,7 @@ export function KV({ rows }: { rows: [string, ReactNode][] }) {
 }
 
 export function Empty({ children }: { children: ReactNode }) {
-  return <p className="empty">{children}</p>;
+  return <p className="empty" role="status">{children}</p>;
 }
 
 interface Span {

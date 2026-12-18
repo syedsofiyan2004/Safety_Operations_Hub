@@ -58,6 +58,8 @@ def mode_description(cfg: dict | None = None) -> dict:
            "credential": "worker environment only; never stored, logged or shown",
            "fallback": "deterministic local rules on any external failure",
            "provider_verified_for_client": s.llm_provider_verified_for_client}
+    if cfg:
+        out["local_rules_version"] = cfg.get("local_rules_version", rules.RULES_VERSION)
     if cfg and mode != "fixture":
         out |= {"model": cfg.get("external_model") or "unset",
                 "endpoint": provider.resolve_base_url(name, cfg.get("external_base_url") or s.llm_base_url)}

@@ -37,6 +37,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       .finally(() => setLoading(false));
   }, [loadSystem]);
 
+  useEffect(() => {
+    if (!me) return;
+    const timer = window.setInterval(() => { if (!document.hidden) void loadSystem(); }, 15000);
+    return () => window.clearInterval(timer);
+  }, [me, loadSystem]);
+
   const login = async (username: string, password: string) => {
     const r = await api.post<{ user: Me }>("/api/auth/login", { username, password });
     setMe(r.user);

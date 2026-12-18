@@ -1,4 +1,5 @@
-import { Link, NavLink, Navigate, Route, Routes } from "react-router-dom";
+import { useEffect } from "react";
+import { useLocation, Link, NavLink, Navigate, Route, Routes } from "react-router-dom";
 import type { Dict } from "./api";
 import { useAuth } from "./auth";
 import { label } from "./components";
@@ -20,7 +21,7 @@ function Banner() {
     <div className="banner" data-testid="mode-banner">
       <span className="banner-strong">{system?.data_mode ?? "SYNTHETIC DATA ONLY"}</span>
       <span className={`banner-chip ${ext?.mode === "fixture" ? "" : "banner-chip-warn"}`}>
-        Extraction: {ext ? `${ext.mode} — ${ext.label}` : "loading"}
+        Extraction: {ext ? `${ext.mode === "fixture" ? "Deterministic rules" : label(ext.provider)} · ${ext.model ?? ext.local_rules_version ?? "loading model"}` : "loading"}
       </span>
       <span className="banner-chip">Gateway: local SafetyOne import simulator (demonstrator contract, not E2B(R3))</span>
       <span className="banner-chip">Prototype — not a validated GxP system</span>
@@ -57,19 +58,28 @@ const NAV: { to: string; text: string; permission?: string }[] = [
   { to: "/governance", text: "Audit & governance" },
 ];
 
+function RouteContext() {
+  const { pathname } = useLocation();
+  const section = NAV.find(n => n.to !== "/" && pathname.startsWith(n.to));
+  useEffect(() => { document.title = `${section?.text ?? "Operations"} · Safety Operations Hub`; }, [section]);
+  if (!/\/\d+$/.test(pathname)) return null;
+  return <nav className="breadcrumbs" aria-label="Breadcrumb"><Link to="/">Operations</Link><span>/</span><Link to={section?.to ?? "/"}>{section?.text}</Link><span>/ Record review</span></nav>;
+}
+
 export default function App() {
   const { me, loading, logout } = useAuth();
   if (loading) return <div className="loading">Loading…</div>;
   if (!me) return <Login />;
   return (
     <div className="shell">
+      <a className="skip-link" href="#main-content">Skip to workspace</a>
       <Banner />
       <header className="topbar">
         <div className="brand">
           <strong>Safety Operations Hub</strong>
           <span className="muted">Dr. Lukas Brenner · pharmacovigilance intake pilot</span>
         </div>
-        <nav>
+        <nav aria-label="Primary navigation">
           {NAV.map((n) => (
             <NavLink key={n.to} to={n.to} end={n.to === "/"}>
               {n.text}
@@ -86,7 +96,8 @@ export default function App() {
           </button>
         </div>
       </header>
-      <main>
+      <main id="main-content" tabIndex={-1}>
+        <RouteContext />
         <Routes>
           <Route path="/" element={<Operations />} />
           <Route path="/intake" element={<Intake />} />

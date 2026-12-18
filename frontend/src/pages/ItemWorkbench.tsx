@@ -282,6 +282,7 @@ function SuggestionPanel({ run, item, manual }: { run: Dict | null; item: Dict; 
           {run.error_code && ` · ${run.error_code}`}
         </span>
       </div>
+      {run.fallback_used && <div className="alert alert-info" role="status">Model extraction was unavailable or blocked. Review the deterministic suggestions against the source before recording your decision.</div>}
       <p className="small muted">
         Suggestions only. The system does not decide seriousness, causality, exclusion, reportability or deadlines.
       </p>

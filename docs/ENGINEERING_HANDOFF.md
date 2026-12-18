@@ -4,7 +4,39 @@ Living note for the next implementer. Prefer this over rediscovering intent from
 Details of behaviour and limits live in `README.md`, `docs/architecture.md`, `docs/user-guide.md`,
 `docs/traceability.csv`, and `docs/validation-and-limitations.md`.
 
-## Current state (Bedrock and local Ollama, 18 Dec 2026)
+## Current iteration (enterprise workspace UX, 18 Dec 2026)
+
+- Reviewed the approved R01-R16 acceptance matrix and scope, then improved the existing React/CSS
+  interface without additional packages. Navigation now has a clear active section, a keyboard skip
+  link, contextual breadcrumbs and page titles. The restrained teal palette, consistent form spacing,
+  readable table headers and contained overflow apply across intake, review, gateway and governance.
+- Operations places prioritized work before measurements, with a bounded scroll area, sticky queue
+  headers and shortcuts for deadline risks, triage and handoff review. Existing risk filters and
+  server ordering still determine the queue. Case review now shows revision verification, medical
+  assessment and handoff progress together. Workbench fallback has an explicit review instruction.
+- Governance provides labeled provider and model/profile controls synchronized with the existing
+  JSON proposal. Mode restrictions and independent approval requirements are explained there. The
+  header displays the effective model or local-rules version. System configuration refreshes every
+  15 seconds while visible so activation is reflected without signing in again.
+- Fixed stale responses overwriting newer search/filter results, cleared stale records on route/filter
+  changes, distinguished initial loading from empty lists, surfaced simulator read errors and handled
+  XML-download failures. Gateway polling now includes scheduled retries. Duplicate decision fields
+  have accessible names, and Spanish/Italian explicit age/sex descriptors are now recognized by the
+  existing conservative matcher. Added a regression for that parsing defect.
+- Validation includes the production TypeScript/Vite build and Docker frontend rebuild, 30 passing
+  backend tests covering duplicates, extraction safety, timing and evidence packs (one existing
+  upstream deprecation warning). Browser scenarios cover intake through signed simulated ACK,
+  evidence downloads and audit verification, RBAC, quarantine recovery, assignment, timing, provider
+  form editing and six-route narrow viewport checks. The initial workspace locator used an outdated
+  tab name and was corrected before its successful standalone rerun. The final full Playwright run
+  passed all **5 scenarios in 43.8 seconds**. Desktop and mobile screenshots were captured locally
+  in the ignored e2e/test-results directory. The full backend suite was not repeated this iteration.
+- Remaining gaps: independent accessibility audit and screen-reader review, real processor timing
+  sessions, client provider qualification, an independent duplicate benchmark, and the previously
+  documented initial-assessment correction procedure after follow-ups. These UI changes do not
+  establish production validation or remove the documented extraction/duplicate recall limitations.
+
+## Previous iteration (Bedrock and local Ollama, 18 Dec 2026)
 
 - Added Bedrock Converse and local Ollama to controlled extraction provider selection. The demo
   deployment runs in fixture mode. Review [provider setup](extraction-providers.md) before switching modes.

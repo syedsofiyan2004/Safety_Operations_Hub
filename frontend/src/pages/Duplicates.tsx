@@ -54,12 +54,12 @@ function Candidate({ c, onDone }: { c: Dict; onDone: () => void }) {
       ) : null}
       {!decided && can("duplicate.decide") && (
         <div className="row-form">
-          <select value={decision} onChange={(e) => setDecision(e.target.value)}>
+          <select aria-label="Duplicate decision" value={decision} onChange={(e) => setDecision(e.target.value)}>
             <option value="confirmed_same_case">Same case</option>
             <option value="rejected">Not the same case</option>
             <option value="deferred">Defer</option>
           </select>
-          <input placeholder="Reason (at least 10 characters)" value={reason} onChange={(e) => setReason(e.target.value)} />
+          <input aria-label="Duplicate decision reason" placeholder="Reason (at least 10 characters)" value={reason} onChange={(e) => setReason(e.target.value)} />
           <button disabled={act.busy || reason.trim().length < 10} onClick={() => void decide()}>
             Record decision
           </button>
@@ -103,7 +103,7 @@ export default function Duplicates() {
           </div>
         }
       >
-        {(res.data?.candidates ?? []).length === 0 ? (
+        {!res.data ? <Empty>{res.error ? "Records could not be loaded. Use Refresh to retry." : "Loading records…"}</Empty> : (res.data.candidates ?? []).length === 0 ? (
           <Empty>No candidates in this view.</Empty>
         ) : (
           (res.data?.candidates as Dict[]).map((c) => <Candidate key={c.id} c={c} onDone={() => void res.reload()} />)

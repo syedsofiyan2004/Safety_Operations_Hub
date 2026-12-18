@@ -23,8 +23,12 @@ function ExportRow({ e, onDone }: { e: Dict; onDone: () => void }) {
 
   const showXml = async () => {
     if (xml !== null) return setXml(null);
-    const r = await fetch(`/api/gateway/exports/${e.id}/xml`, { credentials: "same-origin" });
-    setXml(r.ok ? await r.text() : `Unable to load XML (${r.status})`);
+    const result = await act.run(async () => {
+      const response = await fetch(`/api/gateway/exports/${e.id}/xml`, { credentials: "same-origin" });
+      if (!response.ok) throw new Error(`Unable to load XML (${response.status}). Refresh and try again.`);
+      return response.text();
+    });
+    if (result !== undefined) setXml(result);
   };
 
   return (
@@ -158,7 +162,7 @@ export default function Gateway() {
     void sim.reload();
   };
   const inFlight = ((exports.data?.exports ?? []) as Dict[]).some((e) =>
-    (e.attempts ?? []).some((a: Dict) => a.status === "sending" || (a.status === "queued" && !a.not_before)),
+    (e.attempts ?? []).some((a: Dict) => a.status === "sending" || a.status === "queued"),
   );
   usePolling(reload, 3000, inFlight);
   return (
@@ -176,7 +180,7 @@ export default function Gateway() {
       </div>
       <ErrorBox error={exports.error} />
       <Card title="Exports">
-        {(exports.data?.exports ?? []).length === 0 ? (
+        {!exports.data ? <Empty>{exports.error ? "Records could not be loaded. Use Refresh to retry." : "Loading records…"}</Empty> : (exports.data.exports ?? []).length === 0 ? (
           <Empty>No exports yet. Generate one from an assessed case.</Empty>
         ) : (
           (exports.data?.exports as Dict[]).map((e) => <ExportRow key={e.id} e={e} onDone={reload} />)
@@ -205,7 +209,7 @@ export default function Gateway() {
           )
         }
       >
-        <ErrorBox error={ctl.error} />
+        <ErrorBox error={ctl.error || sim.error} />
         {!sim.data ? (
           <Empty>Loading…</Empty>
         ) : !sim.data.reachable ? (
