@@ -1,5 +1,13 @@
 # Engineering handoff — Safety Operations Hub
 
+## Presentation cutover and rehearsal readiness (20 Dec 2026)
+
+- 8081: deployed backend/worker/simulator image safety-ops-hub-backend:capstone-1a558c0 and frontend safety-ops-hub-frontend:capstone-rollback-0f67796 using the release override, --no-build and --pull never; restarted frontend.
+- Pre- and post-cutover baseline check: 1 batch, 5 cases, 8 accepted, 1 quarantined, 0 exports, valid audit chain, reachable simulator and fixture mode. Signed-in Operations reports local-rules-v4.
+- Private backup: .local/capstone/backup-20261220-184736.dump and .local/capstone/simulator-20261220-184736. Retain volumes and rollback image safety-ops-hub-backend:capstone-rollback-0f67796.
+- 8082 was resumed using the release override and candidate tags on retained volumes. DB healthy, migration exited, app services started. Browser sign-in and Operations loaded synthetic data, local-rules-v4 and the local simulator.
+- Rehearsal clean-baseline check failed its one-batch/five-case assertion because the rehearsal already contained records; do not reseed. Interactive UAT has not been performed. No commands targeted 8080 or 8083.
+
 Living note for the next implementer. Prefer this over rediscovering intent from chat.
 Details of behaviour and limits live in `README.md`, `docs/architecture.md`, `docs/user-guide.md`,
 `docs/traceability.csv`, and `docs/validation-and-limitations.md`.

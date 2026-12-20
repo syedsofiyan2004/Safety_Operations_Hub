@@ -1,0 +1,13 @@
+Safety Operations Hub — readiness and UI review
+20 December 2026 | Read-only review of localhost:8082
+
+Summary: The UI has a solid workflow structure, with a risk-first queue, labeled statuses, side-by-side duplicate evidence and a clearly simulated gateway. Focused improvements are preferable to a wholesale redesign.
+
+Scope: Brief read-only review at 1024 x 576. Existing records only; no ingestion, decisions, signatures, handoff or audit workflow tested. Accessibility and responsiveness were not formally tested.
+
+P1 — Trust: Operations briefly showed zeros before non-zero counts loaded. Use loading placeholders, an as-of timestamp and explicit error/retry states rather than a false all-clear.
+P1 — Environment: Replace the large banner with a compact “Rehearsal — test data only” indicator and accessible details. Preserve the non-validated and simulator distinctions; do not imply live clinical use.
+P2 — Flow: Balance the dashboard card grid (one card wrapped alone here), reduce nested queue scrolling and enlarge secondary text. In case review show the next action, role and blockers beside the three-stage strip. Do not preselect medical judgments. Intake should explain the adapter, accepted file format and why Import is disabled, with clear validation and progress feedback.
+P2 — Duplicates: Keep side-by-side evidence; explain score and threshold. A v3 heading and v2 candidate appeared: label current versus historical rule provenance and investigate, not assume a defect. Keep gateway simulator and validation limits prominent.
+
+Readiness: 8081 was upgraded with the release override. Pre/post checks matched: 1 batch, 5 cases, 8 accepted, 1 quarantined, 0 exports, valid audit chain and reachable simulator in fixture mode. Private backups and rollback images were retained; see docs/ENGINEERING_HANDOFF.md. 8082 resumed on retained volumes and signed-in Operations loaded with local-rules-v4 and the simulator. Its clean-baseline assertion failed on existing records; it was not reseeded. No commands targeted 8080 or 8083; their readiness was not independently verified.
