@@ -17,14 +17,19 @@ import Governance from "./pages/Governance";
 function Banner() {
   const { system } = useAuth();
   const ext = system?.extraction;
+  const environment = ({ "8081": "Presentation", "8082": "Rehearsal", "8083": "Timing study" } as Record<string, string>)[window.location.port] ?? "Local pilot";
   return (
     <div className="banner" data-testid="mode-banner">
-      <span className="banner-strong">{system?.data_mode ?? "SYNTHETIC DATA ONLY"}</span>
+      <span className="banner-strong">{environment} · {system?.data_mode ?? "SYNTHETIC DATA ONLY"}</span>
       <span className={`banner-chip ${ext?.mode === "fixture" ? "" : "banner-chip-warn"}`}>
-        Extraction: {ext ? `${ext.provider === "local" ? "Deterministic rules" : label(ext.provider)} · ${ext.model ?? ext.local_rules_version ?? "loading model"}` : "loading"}
+        Extraction: {ext ? `${ext.provider === "local" ? "Deterministic rules" : label(ext.provider)} · ${ext.model ?? ext.local_rules_version ?? "loading model"}` : "status unavailable"}
       </span>
-      <span className="banner-chip">Gateway: local SafetyOne import simulator (demonstrator contract, not E2B(R3))</span>
-      <span className="banner-chip">Prototype — not a validated GxP system</span>
+      <span className="banner-chip">Simulator only · Unvalidated prototype</span>
+      <details className="banner-details">
+        <summary>Environment details</summary>
+        <div>Local SafetyOne import simulator · Demonstrator contract, not E2B(R3).</div>
+        <div>Prototype — not a validated GxP system; no Part 11 certification claimed.</div>
+      </details>
     </div>
   );
 }
@@ -34,7 +39,8 @@ function AlertSummary() {
   const summary = useResource<Dict>("/api/alerts/summary");
   usePolling(() => void summary.reload(), 30000);
   const s = summary.data;
-  if (!s) return null;
+  if (summary.error) return <span className="alert-chip alert-chip-warn" data-testid="alert-summary">Alert status unavailable</span>;
+  if (!s) return <span className="muted small" role="status">Loading alerts…</span>;
   const escalated = me?.role === "supervisor" ? s.escalated_open : 0;
   if (!s.open_for_me && !escalated) {
     return <span className="alert-chip alert-chip-ok" data-testid="alert-summary">No open alerts for you</span>;

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { withParams, type Dict } from "../api";
 import { useAuth } from "../auth";
-import { Badge, Card, Empty, ErrorBox, Pager, fmtTime, label, relative } from "../components";
+import { Badge, Card, Empty, Pager, ResourceFeedback, fmtTime, label, relative } from "../components";
 import { usePaged } from "../hooks";
 
 const STATUSES = ["all", "open", "verified", "assessed", "released", "import_accepted"];
@@ -27,7 +27,6 @@ export default function Cases() {
           Refresh
         </button>
       </div>
-      <ErrorBox error={cases.error} />
       <Card
         title={status === "verified" ? "Verified cases awaiting medical assessment" : "Cases"}
         actions={
@@ -41,7 +40,7 @@ export default function Cases() {
         }
       >
         <div className="filters">
-          <input className="search" placeholder="Search case ref, product, patient or event" value={q}
+          <input className="search" aria-label="Search cases" placeholder="Search case ref, product, patient or event" value={q}
                  onChange={(e) => { setQ(e.target.value); setPage(1); }} data-testid="cases-search" />
           <select value={owner} onChange={(e) => { setOwner(e.target.value); setPage(1); }} aria-label="Owner">
             <option value="">Any owner</option>
@@ -49,7 +48,7 @@ export default function Cases() {
             <option value="unassigned">Unassigned</option>
           </select>
         </div>
-        {!cases.data ? (<Empty>{cases.error ? "Cases could not be loaded. Refresh to retry." : "Loading cases…"}</Empty>) : rows.length === 0 ? (
+        {cases.error || !cases.data ? (<ResourceFeedback error={cases.error} retry={() => void cases.reload()} message="Loading cases…" />) : rows.length === 0 ? (
           <Empty>No cases in this view.</Empty>
         ) : (
           <table data-testid="cases-table">
@@ -106,7 +105,7 @@ export default function Cases() {
             </tbody>
           </table>
         )}
-        <Pager page={page} pageSize={PAGE} total={cases.total} onPage={setPage} />
+        {cases.data && !cases.error && <Pager page={page} pageSize={PAGE} total={cases.total} onPage={setPage} />}
       </Card>
     </div>
   );

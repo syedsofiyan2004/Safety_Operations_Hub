@@ -73,6 +73,11 @@ test("intake to simulated SafetyOne ACK, with signatures, RBAC and audit", async
   // 5. Medical reviewer assesses serious + unexpected; the 15-day pilot clock becomes verified.
   await login(page, "med.rhea");
   await page.goto(caseUrl);
+  await expect(page.getByTestId("case-next-action")).toContainText("Medical reviewer");
+  await expect(page.getByTestId("seriousness")).toHaveValue("");
+  await expect(page.getByTestId("expectedness")).toHaveValue("");
+  await expect(page.getByTestId("causality")).toHaveValue("");
+  await expect(page.getByRole("button", { name: "Sign medical assessment" })).toBeDisabled();
   await page.getByTestId("seriousness").selectOption("serious");
   await page.getByTestId("sc-hospitalisation").check();
   await page.getByTestId("expectedness").selectOption("unexpected");

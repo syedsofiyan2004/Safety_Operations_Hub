@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { api, withParams, type Dict } from "../api";
 import { AssignControl } from "../Assign";
@@ -12,6 +12,7 @@ import {
   Pager,
   Progress,
   ReasonForm,
+  ResourceFeedback,
   SignatureFields,
   fmtTime,
   label,
@@ -32,15 +33,29 @@ const QUARANTINE_PAGE = 10;
 const RECOVERY_FIELDS = ["source_id", "channel", "language", "company_received_at", "safety_received_at", "narrative",
   "synthetic"];
 
+const ADAPTER_FORMAT: Record<string, { extension: string; description: string }> = {
+  envelope_jsonl: { extension: ".jsonl", description: "One synthetic JSON record per line, with source ID, channel, language, receipt evidence and narrative." },
+  email_eml: { extension: ".eml", description: "One email message with source headers and X-Synthetic: true." },
+  call_transcript_txt: { extension: ".txt", description: "Synthetic call transcript export with source metadata." },
+  crm_csv: { extension: ".csv", description: "CRM export with the documented synthetic CSV headers." },
+  social_vendor_json: { extension: ".json", description: "Social vendor export in the documented JSON structure." },
+  sales_form_csv: { extension: ".csv", description: "Sales form export with the documented synthetic CSV headers." },
+};
+
 function Upload({ onDone }: { onDone: () => void }) {
   const adapters = useResource<string[]>("/api/intake/adapters");
   const [adapter, setAdapter] = useState("envelope_jsonl");
   const [file, setFile] = useState<File | null>(null);
+  const fileInput = useRef<HTMLInputElement>(null);
   const act = useAction();
   const [queued, setQueued] = useState<string | null>(null);
+  const format = ADAPTER_FORMAT[adapter];
+  const disabledReason = act.busy ? "Uploading file…" : adapters.error ? "Source adapters unavailable. Retry loading them."
+    : !adapters.data ? "Loading source adapters…" : !adapters.data.includes(adapter) ? "Select an available adapter."
+      : !file ? "Choose a source file to enable import." : file.size === 0 ? "Choose a non-empty source file." : null;
   const submit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!file) return;
+    if (!file || disabledReason) return;
     const form = new FormData();
     form.append("adapter", adapter);
     form.append("file", file);
@@ -48,6 +63,8 @@ function Upload({ onDone }: { onDone: () => void }) {
     const b = await act.run(() => api.upload<Dict>("/api/intake/batches", form));
     if (b) {
       setQueued(`Batch ${b.batch_ref} queued: ${b.rows_received} rows will be imported in the background.`);
+      setFile(null);
+      if (fileInput.current) fileInput.current.value = "";
       onDone();
     }
   };
@@ -55,7 +72,7 @@ function Upload({ onDone }: { onDone: () => void }) {
     <form className="upload" onSubmit={submit}>
       <label>
         Source adapter
-        <select value={adapter} onChange={(e) => setAdapter(e.target.value)} data-testid="adapter-select">
+        <select value={adapter} onChange={(e) => setAdapter(e.target.value)} data-testid="adapter-select" disabled={!adapters.data || !!adapters.error || act.busy} aria-describedby="adapter-help">
           {(adapters.data ?? [adapter]).map((a) => (
             <option key={a} value={a}>
               {label(a)}
@@ -65,11 +82,14 @@ function Upload({ onDone }: { onDone: () => void }) {
       </label>
       <label>
         Source file (synthetic only)
-        <input type="file" onChange={(e) => setFile(e.target.files?.[0] ?? null)} data-testid="upload-file" />
+        <input ref={fileInput} type="file" accept={format?.extension} disabled={act.busy} aria-describedby="adapter-help import-help" onChange={(e) => setFile(e.target.files?.[0] ?? null)} data-testid="upload-file" />
       </label>
-      <button type="submit" disabled={!file || act.busy}>
+      <button type="submit" disabled={!!disabledReason} aria-describedby="import-help">
         {act.busy ? "Uploading…" : "Import batch"}
       </button>
+      <div className="upload-help" id="adapter-help"><strong>Expected format: {format?.extension ?? "select adapter"}</strong> · {format?.description} The server validates each row and retains malformed rows in quarantine.</div>
+      <div id="import-help" className="small muted" role="status">{disabledReason ?? (file ? `Ready to import ${file.name} · ${Math.ceil(file.size / 1024)} KB` : "")}</div>
+      {adapters.error && <ResourceFeedback error={adapters.error} retry={() => void adapters.reload()} />}
       <ErrorBox error={act.error} />
       <Notice message={queued} />
     </form>
@@ -103,9 +123,9 @@ function Batches({ onPick, onChanged }: { onPick: (id: number) => void; onChange
   }, 2000, active);
   return (
     <Card title="Batches & reconciliation" actions={<button className="btn-ghost" onClick={() => void batches.reload()}>Refresh</button>}>
-      <ErrorBox error={batches.error || act.error} />
+      <ErrorBox error={act.error} />
       <Notice message={act.message} />
-      {(batches.data ?? []).length === 0 ? (
+      {batches.error || !batches.data ? <ResourceFeedback error={batches.error} retry={() => void batches.reload()} message="Loading batches…" /> : batches.data.length === 0 ? (
         <Empty>No batches imported yet.</Empty>
       ) : (
         <table className="compact" data-testid="batches-table">
@@ -160,7 +180,7 @@ function Batches({ onPick, onChanged }: { onPick: (id: number) => void; onChange
           </tbody>
         </table>
       )}
-      <Pager page={page} pageSize={BATCH_PAGE} total={batches.total} onPage={setPage} />
+      {batches.data && !batches.error && <Pager page={page} pageSize={BATCH_PAGE} total={batches.total} onPage={setPage} />}
     </Card>
   );
 }
@@ -369,7 +389,7 @@ function Quarantine({ refresh }: { refresh: number }) {
       title="Quarantine (rows that could not be imported — never discarded)"
       actions={
         <div className="toolbar">
-          <input className="search" placeholder="Search raw text or error" value={q}
+          <input className="search" aria-label="Search quarantine" placeholder="Search raw text or error" value={q}
                  onChange={(e) => { setQ(e.target.value); setPage(1); }} data-testid="quarantine-search" />
           <label className="check">
             <input type="checkbox" checked={openOnly} onChange={(e) => { setOpenOnly(e.target.checked); setPage(1); }} />{" "}
@@ -379,8 +399,7 @@ function Quarantine({ refresh }: { refresh: number }) {
       }
     >
       <div id="quarantine" />
-      <ErrorBox error={list.error} />
-      {(list.data ?? []).length === 0 ? (
+      {list.error || !list.data ? <ResourceFeedback error={list.error} retry={() => void list.reload()} message="Loading quarantine…" /> : list.data.length === 0 ? (
         <Empty>No quarantined rows in this view.</Empty>
       ) : (
         <ul className="list" data-testid="quarantine-list">
@@ -389,7 +408,7 @@ function Quarantine({ refresh }: { refresh: number }) {
           ))}
         </ul>
       )}
-      <Pager page={page} pageSize={QUARANTINE_PAGE} total={list.total} onPage={setPage} />
+      {list.data && !list.error && <Pager page={page} pageSize={QUARANTINE_PAGE} total={list.total} onPage={setPage} />}
     </Card>
   );
 }
@@ -452,7 +471,7 @@ export default function Intake() {
         }
       >
         <div className="filters">
-          <input className="search" placeholder="Search reference, source ID or narrative" value={q}
+          <input className="search" aria-label="Search intake items" placeholder="Search reference, source ID or narrative" value={q}
                  onChange={(e) => reset(() => setQ(e.target.value))} data-testid="items-search" />
           <select value={channel} onChange={(e) => reset(() => setChannel(e.target.value))} aria-label="Channel">
             <option value="">All channels</option>
@@ -474,8 +493,7 @@ export default function Intake() {
             </button>
           )}
         </div>
-        <ErrorBox error={items.error} />
-        {!items.data ? (<Empty>{items.error ? "Records could not be loaded. Refresh to retry." : "Loading records…"}</Empty>) : (items.data ?? []).length === 0 ? (
+        {items.error || !items.data ? (<ResourceFeedback error={items.error} retry={() => void items.reload()} />) : (items.data ?? []).length === 0 ? (
           <Empty>No items in this view.</Empty>
         ) : (
           <table data-testid="items-table">
@@ -530,7 +548,7 @@ export default function Intake() {
             </tbody>
           </table>
         )}
-        <Pager page={page} pageSize={ITEM_PAGE} total={items.total} onPage={setPage} testId="items-pager" />
+        {items.data && !items.error && <Pager page={page} pageSize={ITEM_PAGE} total={items.total} onPage={setPage} testId="items-pager" />}
       </Card>
 
       <div className="grid-2">

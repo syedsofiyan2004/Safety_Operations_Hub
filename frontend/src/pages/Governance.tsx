@@ -2,7 +2,7 @@ import { useState, type FormEvent } from "react";
 import { api, type Dict } from "../api";
 import { useAuth } from "../auth";
 import { EvidencePackButton } from "../EvidencePack";
-import { Badge, Card, Empty, ErrorBox, KV, Notice, ReasonForm, SignatureFields, fmtTime, label } from "../components";
+import { Badge, Card, Empty, ErrorBox, KV, Notice, ReasonForm, ResourceFeedback, SignatureFields, fmtTime, label } from "../components";
 import { useAction, useResource } from "../hooks";
 
 function AuditTab() {
@@ -51,7 +51,7 @@ function AuditTab() {
             {chain.first_invalid_id ? ` · first invalid event #${chain.first_invalid_id}` : ""} · {chain.note}
           </div>
         )}
-        <ErrorBox error={verify.error || events.error} />
+        <ErrorBox error={verify.error} />
         <form className="filters" onSubmit={apply}>
           {(["actor", "action", "entity_type", "entity_ref"] as const).map((k) => (
             <label key={k}>
@@ -69,7 +69,7 @@ function AuditTab() {
           </label>
           <button type="submit">Filter</button>
         </form>
-        {(events.data ?? []).length === 0 ? (
+        {events.error || !events.data ? <ResourceFeedback error={events.error} retry={() => void events.reload()} message="Loading audit events…" /> : events.data.length === 0 ? (
           <Empty>No events match.</Empty>
         ) : (
           <table className="compact small" data-testid="audit-table">
@@ -123,8 +123,7 @@ function SignaturesTab() {
   const sigs = useResource<Dict[]>("/api/signatures");
   return (
     <Card title="Electronic signatures">
-      <ErrorBox error={sigs.error} />
-      {(sigs.data ?? []).length === 0 ? (
+      {sigs.error || !sigs.data ? <ResourceFeedback error={sigs.error} retry={() => void sigs.reload()} message="Loading signatures…" /> : sigs.data.length === 0 ? (
         <Empty>None.</Empty>
       ) : (
         <table className="compact small">

@@ -1,12 +1,16 @@
 # User guide
 
 The banner at the top of every page states the data mode (synthetic only), the extraction mode and
-that the gateway is a local simulator. Times are shown in Europe/Zurich (CET/CEST).
+that the gateway is a local simulator. On the local workstation it identifies presentation, rehearsal
+or timing study by port. Expand **Environment details** for the demonstrator and validation limits.
+Times are shown in Europe/Zurich (CET/CEST).
 
 ## Operations (everyone)
 
 - **Counters**: overdue, due within 24 h, unknown or unverified dates, uncertain intake, open alerts,
-  duplicate candidates.
+  duplicate candidates. Dashes and a loading message mean counts are unavailable until the overview
+  arrives. The as-of timestamp identifies the last successful snapshot, and during a failed refresh
+  the counts are hidden with retry feedback. A zero is a measured value.
 - **Intake reconciliation**: rows received = accepted + exact source repeats + quarantined. "Auto-excluded
   by system" is always 0.
 - **Alerts**: pre-breach (72 h, 24 h), overdue, unknown day zero, unknown receipt, internal triage
@@ -16,7 +20,7 @@ that the gateway is a local simulator. Times are shown in Europe/Zurich (CET/CES
   condition clears. Supervisors can run **Evaluate alerts now**; the worker also evaluates periodically.
 - **Prioritised work queue**: unknown dates first, then overdue, due within 24 h, 72 h, on track. Each
   row states the next action, the role it needs and its owner. Search and filter by risk, work type,
-  owner (**My work**, **Unassigned**) or "needs my role"; the list is paginated.
+  owner (**My work**, **Unassigned**) or "needs my role"; the list shows ten rows per page. Use **Review alerts** to jump to the alert panel.
 - **Ownership**: processors (and medical reviewers for cases) can **Claim** unowned work and **Release**
   their own. Supervisors can **Assign…** to anyone eligible; reassigning someone else's work needs a
   reason. Alerts follow the owner. At-risk work with no owner escalates to supervisors 24 h before due.
@@ -27,7 +31,8 @@ that the gateway is a local simulator. Times are shown in Europe/Zurich (CET/CES
 ## Intake & triage (processor, supervisor)
 
 1. **Import a source batch**: choose the adapter (envelope JSONL, e-mail .eml, call transcript text,
-   CRM CSV, social-vendor JSON, sales form CSV) and upload a synthetic file. The upload is queued and the
+   CRM CSV, social-vendor JSON, sales form CSV) and upload a synthetic file. The selected adapter
+   displays the expected format and the upload control explains missing or empty files. The upload is queued and the
    worker imports it in the background; the batch table shows live progress and then the
    reconciliation. A failed batch shows where it stopped; **Retry import** (with a reason) resumes from
    the last committed row without duplicating earlier rows. Click a batch reference to list its items.
@@ -55,6 +60,8 @@ that the gateway is a local simulator. Times are shown in Europe/Zurich (CET/CES
 
 ## Cases & medical review
 
+- **Next action** identifies the responsible role, current action and any export blockers from the
+  case state. Follow the review link to the relevant part of the case.
 - **Reporting clocks**: initial and follow-up clocks with day zero, the source that established each
   criterion, due date and due time (end of the due day in Europe/Zurich), rule version and status
   (`awaiting_criteria`, `unknown_start`, `provisional`, `verified`, `no_pilot_rule`). Superseded
@@ -65,7 +72,8 @@ that the gateway is a local simulator. Times are shown in Europe/Zurich (CET/CES
   revision; earlier signatures no longer apply.
 - **Processor verification**: sign the current revision (password re-entry).
 - **Medical assessment** (medical reviewer only, after verification): seriousness and criteria,
-  expectedness, causality, rationale, signature. Medical reviewers default to the
+  expectedness, causality, rationale, signature. The three judgments require explicit selections.
+  Medical reviewers default to the
   "verified, awaiting assessment" list.
 - **Follow-up significance** (medical reviewer): for each follow-up, decide whether it changes
   seriousness, with rationale and signature.
@@ -74,7 +82,9 @@ that the gateway is a local simulator. Times are shown in Europe/Zurich (CET/CES
 
 ## Duplicates
 
-Each candidate shows both sources side by side, the score and the signals that produced it. Record
+Each candidate shows both sources side by side, the score, the signals and the algorithm version
+that generated it. The current threshold and matcher version are separately displayed. A historical
+candidate retains its original provenance; the score is weighted evidence rather than a probability. Record
 **Same case**, **Not the same case** or **Defer** with a reason. Confirming does not merge anything;
 link the newer source to the case from its triage page.
 

@@ -146,6 +146,17 @@ export function Empty({ children }: { children: ReactNode }) {
   return <p className="empty" role="status">{children}</p>;
 }
 
+/** A request without usable data must never render an empty or all-clear result. */
+export function ResourceFeedback({ error, retry, message = "Loading records…" }: {
+  error: string | null | undefined; retry: () => void; message?: string;
+}) {
+  if (!error) return <Empty>{message}</Empty>;
+  return <div className="resource-error">
+    <ErrorBox error={error} />
+    <button className="btn-ghost" onClick={retry}>Retry</button>
+  </div>;
+}
+
 interface Span {
   start: number;
   end: number;

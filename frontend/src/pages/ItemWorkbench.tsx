@@ -7,6 +7,7 @@ import {
   Card,
   Empty,
   ErrorBox,
+  ResourceFeedback,
   EvidenceText,
   KV,
   Notice,
@@ -596,7 +597,7 @@ export default function ItemWorkbench() {
   const res = useResource<Dict>(`/api/intake/items/${id}`);
   const act = useAction();
   const d = res.data;
-  if (res.error) return <ErrorBox error={res.error} />;
+  if (res.error) return <ResourceFeedback error={res.error} retry={() => void res.reload()} />;
   if (!d) return <div className="loading">Loading…</div>;
   const item = d.item;
   const run = d.latest_extraction;

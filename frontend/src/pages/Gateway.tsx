@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { api, type Dict } from "../api";
 import { useAuth } from "../auth";
-import { Badge, Card, Empty, ErrorBox, Notice, SignatureFields, fmtTime, label } from "../components";
+import { Badge, Card, Empty, ErrorBox, Notice, ResourceFeedback, SignatureFields, fmtTime, label } from "../components";
 import { useAction, usePolling, useResource } from "../hooks";
 
 function ExportRow({ e, onDone }: { e: Dict; onDone: () => void }) {
@@ -178,9 +178,8 @@ export default function Gateway() {
         E2B(R3) validation: <strong>{label(exports.data?.e2b_r3_validation ?? "not_performed")}</strong>. The target is a
         local SafetyOne import simulator — not a live safety database and not a regulatory submission.
       </div>
-      <ErrorBox error={exports.error} />
       <Card title="Exports">
-        {!exports.data ? <Empty>{exports.error ? "Records could not be loaded. Use Refresh to retry." : "Loading records…"}</Empty> : (exports.data.exports ?? []).length === 0 ? (
+        {exports.error || !exports.data ? <ResourceFeedback error={exports.error} retry={() => void exports.reload()} /> : (exports.data.exports ?? []).length === 0 ? (
           <Empty>No exports yet. Generate one from an assessed case.</Empty>
         ) : (
           (exports.data?.exports as Dict[]).map((e) => <ExportRow key={e.id} e={e} onDone={reload} />)
@@ -190,7 +189,7 @@ export default function Gateway() {
         title="Simulator status"
         actions={
           can("simulator.control") &&
-          sim.data?.reachable && (
+          !sim.error && sim.data?.reachable && (
             <div className="segmented" data-testid="sim-control">
               {["normal", "reject_next", "error_next"].map((m) => (
                 <button
@@ -209,9 +208,9 @@ export default function Gateway() {
           )
         }
       >
-        <ErrorBox error={ctl.error || sim.error} />
-        {!sim.data ? (
-          <Empty>Loading…</Empty>
+        <ErrorBox error={ctl.error} />
+        {sim.error || !sim.data ? (
+          <ResourceFeedback error={sim.error} retry={() => void sim.reload()} message="Loading simulator status…" />
         ) : !sim.data.reachable ? (
           <div className="alert alert-error">Simulator unreachable.</div>
         ) : (

@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { api, withParams, type Dict } from "../api";
 import { AssignControl } from "../Assign";
 import { useAuth } from "../auth";
-import { Badge, Card, Empty, ErrorBox, Notice, Pager, fmtTime, label, relative } from "../components";
+import { Badge, Card, Empty, ErrorBox, Notice, Pager, ResourceFeedback, fmtTime, label, relative } from "../components";
 import { useAction, usePaged, usePolling, useResource } from "../hooks";
 import { StartNextTimedTask } from "./ItemWorkbench";
 
@@ -61,7 +61,7 @@ function AlertRow({ a, onDone }: { a: Dict; onDone: () => void }) {
       <td>
         {a.status === "open" && can("alert.ack") ? (
           <div className="row-form">
-            <input placeholder="Acknowledgement note" value={note} onChange={(e) => setNote(e.target.value)} />
+            <input aria-label="Acknowledgement note" placeholder="Acknowledgement note" value={note} onChange={(e) => setNote(e.target.value)} />
             <button disabled={act.busy || note.trim().length < 3} onClick={() => void ack()}>
               Acknowledge
             </button>
@@ -73,7 +73,7 @@ function AlertRow({ a, onDone }: { a: Dict; onDone: () => void }) {
   );
 }
 
-const QUEUE_PAGE = 25;
+const QUEUE_PAGE = 10;
 const ALERT_PAGE = 10;
 
 export default function Operations() {
@@ -119,8 +119,9 @@ export default function Operations() {
     setQPage(1);
   };
 
-  const c = overview.data?.counters ?? {};
-  const rec = overview.data?.reconciliation ?? {};
+  const overviewReady = !!overview.data && !overview.error;
+  const c = overviewReady ? overview.data?.counters ?? {} : {};
+  const rec = overviewReady ? overview.data?.reconciliation ?? {} : {};
   const visibleAlerts = alerts.data ?? [];
 
   return (
@@ -128,7 +129,7 @@ export default function Operations() {
       <div className="page-head">
         <h1>Operations</h1>
         <div className="toolbar">
-          <span className="muted small">As of {fmtTime(overview.data?.as_of)}</span>
+          <span className="muted small">{overview.error ? "Overview unavailable" : overview.data ? `As of ${fmtTime(overview.data.as_of)}${overview.loading ? " · refreshing…" : ""}` : "Loading overview…"}</span>
           <button className="btn-ghost" onClick={reloadAll}>
             Refresh
           </button>
@@ -139,14 +140,14 @@ export default function Operations() {
           )}
         </div>
       </div>
-      <ErrorBox error={overview.error || queue.error || alerts.error || evalAct.error} />
+      <ErrorBox error={evalAct.error} />
       <Notice message={evalAct.message} />
 
       <div className="priority-links" aria-label="Work priorities">
         <button onClick={() => { setRisk("overdue,due_24h,unknown"); setQPage(1); document.getElementById("priority-queue")?.scrollIntoView({ behavior: "smooth" }); }}>Review deadline risks</button>
-        <Link to="/intake">Triage incoming reports</Link><Link to="/gateway">Review SafetyOne handoffs</Link>
+        <Link to="/intake">Triage incoming reports</Link><a href="#operations-alerts">Review alerts</a><Link to="/gateway">Review SafetyOne handoffs</Link>
       </div>
-      <div className="tiles" data-testid="counters">
+      <div className="tiles" data-testid="counters" aria-busy={overview.loading}>
         <Tile n={c.overdue} text="Overdue" tone="danger" />
         <Tile n={c.due_within_24h} text="Due within 24h" tone="warn" />
         <Tile n={c.unknown_or_unverified_dates} text="Unknown / unverified dates" tone="danger" />
@@ -156,6 +157,7 @@ export default function Operations() {
         <Tile n={c.open_duplicate_candidates} text="Duplicate candidates" />
         <Tile n={c.open_work_items} text="Open work items" />
       </div>
+      {!overviewReady && <ResourceFeedback error={overview.error} retry={() => void overview.reload()} message="Loading risk and workload counts…" />}
       {(rec.batches_in_progress > 0 || rec.batches_failed > 0 || rec.batches_unreconciled > 0) && (
         <div className={`alert ${rec.batches_failed || rec.batches_unreconciled ? "alert-error" : "alert-info"}`}
              data-testid="import-status">
@@ -169,7 +171,7 @@ export default function Operations() {
       <div id="priority-queue" />
       <Card title="Prioritised work queue (risk first)" className="queue-card">
         <div className="filters">
-          <input className="search" placeholder="Search ref, source, stage, owner" value={qText}
+          <input className="search" aria-label="Search work queue" placeholder="Search ref, source, stage, owner" value={qText}
                  onChange={(e) => filter(setQText)(e.target.value)} data-testid="queue-search" />
           <select value={risk} onChange={(e) => filter(setRisk)(e.target.value)} aria-label="Risk">
             <option value="">Any risk</option>
@@ -196,8 +198,7 @@ export default function Operations() {
             role
           </label>
         </div>
-        <ErrorBox error={queue.error} />
-        {!queue.data ? (<Empty>{queue.error ? "Records could not be loaded. Refresh to retry." : "Loading records…"}</Empty>) : (queue.data ?? []).length === 0 ? (
+        {queue.error || !queue.data ? (<ResourceFeedback error={queue.error} retry={() => void queue.reload()} />) : (queue.data ?? []).length === 0 ? (
           <Empty>No open work in this view.</Empty>
         ) : (
           <table data-testid="work-queue">
@@ -252,10 +253,50 @@ export default function Operations() {
             </tbody>
           </table>
         )}
-        <Pager page={qPage} pageSize={QUEUE_PAGE} total={queue.total} onPage={setQPage} testId="queue-pager" />
+        {queue.data && !queue.error && <Pager page={qPage} pageSize={QUEUE_PAGE} total={queue.total} onPage={setQPage} testId="queue-pager" />}
+      </Card>
+      <Card
+        title={<span id="operations-alerts">Alerts</span>}
+        actions={
+          <div className="segmented" data-testid="alert-views">
+            {[
+              ["mine", "For me"],
+              ["escalated", "Escalated"],
+              ["all", "All active"],
+              ["resolved", "Resolved"],
+            ].map(([k, t]) => (
+              <button key={k} className={alertView === k ? "active" : ""} onClick={() => { setAlertView(k); setAPage(1); }}>
+                {t}
+              </button>
+            ))}
+          </div>
+        }
+      >
+        {alerts.error || !alerts.data ? <ResourceFeedback error={alerts.error} retry={() => void alerts.reload()} message="Loading alerts…" /> : visibleAlerts.length === 0 ? (
+          <Empty>{alertView === "mine" ? "No open alerts for you or your role." : "No alerts."}</Empty>
+        ) : (
+          <table data-testid="alerts-table">
+            <thead>
+              <tr>
+                <th>Severity</th>
+                <th>Status</th>
+                <th>Alert</th>
+                <th>Due</th>
+                <th />
+              </tr>
+            </thead>
+            <tbody>
+              {visibleAlerts.map((a) => (
+                <AlertRow key={a.id} a={a} onDone={reloadAll} />
+              ))}
+            </tbody>
+          </table>
+        )}
+        {alerts.data && !alerts.error && <Pager page={aPage} pageSize={ALERT_PAGE} total={alerts.total} onPage={setAPage} />}
       </Card>
       <div className="grid-2">
         <Card title="Intake reconciliation (no silent loss)">
+          {!overviewReady ? <ResourceFeedback error={overview.error} retry={() => void overview.reload()} message="Loading reconciliation…" /> : <>
           <table className="compact">
             <tbody>
               <tr>
@@ -303,9 +344,10 @@ export default function Operations() {
               .map(([k, v]) => `${label(k)} ${v}`)
               .join(" · ") || "none"}
           </div>
+          </>}
         </Card>
         <Card title="Pilot measurements (measured from live records)" actions={<StartNextTimedTask />}>
-          {metrics.data ? (
+          {metrics.data && !metrics.error ? (
             <table className="compact" data-testid="metrics">
               <tbody>
                 <tr>
@@ -397,50 +439,12 @@ export default function Operations() {
               </tbody>
             </table>
           ) : (
-            <Empty>Loading…</Empty>
+            <ResourceFeedback error={metrics.error} retry={() => void metrics.reload()} message="Loading pilot measurements…" />
           )}
         </Card>
       </div>
 
-      <Card
-        title="Alerts"
-        actions={
-          <div className="segmented" data-testid="alert-views">
-            {[
-              ["mine", "For me"],
-              ["escalated", "Escalated"],
-              ["all", "All active"],
-              ["resolved", "Resolved"],
-            ].map(([k, t]) => (
-              <button key={k} className={alertView === k ? "active" : ""} onClick={() => { setAlertView(k); setAPage(1); }}>
-                {t}
-              </button>
-            ))}
-          </div>
-        }
-      >
-        {visibleAlerts.length === 0 ? (
-          <Empty>{alertView === "mine" ? "No open alerts for you or your role." : "No alerts."}</Empty>
-        ) : (
-          <table data-testid="alerts-table">
-            <thead>
-              <tr>
-                <th>Severity</th>
-                <th>Status</th>
-                <th>Alert</th>
-                <th>Due</th>
-                <th />
-              </tr>
-            </thead>
-            <tbody>
-              {visibleAlerts.map((a) => (
-                <AlertRow key={a.id} a={a} onDone={reloadAll} />
-              ))}
-            </tbody>
-          </table>
-        )}
-        <Pager page={aPage} pageSize={ALERT_PAGE} total={alerts.total} onPage={setAPage} />
-      </Card>
+
 
 
     </div>
@@ -450,7 +454,7 @@ export default function Operations() {
 function Tile({ n, text, tone }: { n: number | undefined; text: string; tone?: string }) {
   return (
     <div className={`tile ${n && tone ? `tile-${tone}` : ""}`}>
-      <div className="tile-n">{n ?? 0}</div>
+      <div className="tile-n" aria-label={n == null ? "Count unavailable" : undefined}>{n ?? "—"}</div>
       <div className="tile-t">{text}</div>
     </div>
   );

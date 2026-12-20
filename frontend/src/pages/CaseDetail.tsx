@@ -4,7 +4,7 @@ import { api, type Dict } from "../api";
 import { AssignControl } from "../Assign";
 import { EvidencePackButton } from "../EvidencePack";
 import { useAuth } from "../auth";
-import { Badge, Card, Empty, ErrorBox, KV, Notice, SignatureFields, fmtDate, fmtTime, label, relative } from "../components";
+import { Badge, Card, Empty, ErrorBox, KV, Notice, ResourceFeedback, SignatureFields, fmtDate, fmtTime, label, relative } from "../components";
 import { useAction, useResource } from "../hooks";
 import {
   AuditList,
@@ -203,10 +203,10 @@ function VerifyForm({ d, reload }: { d: Dict; reload: () => void }) {
 }
 
 function AssessmentForm({ d, reload }: { d: Dict; reload: () => void }) {
-  const [seriousness, setSeriousness] = useState("serious");
+  const [seriousness, setSeriousness] = useState("");
   const [criteria, setCriteria] = useState<string[]>([]);
-  const [expectedness, setExpectedness] = useState("unexpected");
-  const [causality, setCausality] = useState("related");
+  const [expectedness, setExpectedness] = useState("");
+  const [causality, setCausality] = useState("");
   const [rationale, setRationale] = useState("");
   const [password, setPassword] = useState("");
   const act = useAction();
@@ -231,21 +231,24 @@ function AssessmentForm({ d, reload }: { d: Dict; reload: () => void }) {
       <div className="fields-grid">
         <label>
           Seriousness
-          <select value={seriousness} onChange={(e) => setSeriousness(e.target.value)} data-testid="seriousness">
+          <select value={seriousness} onChange={(e) => setSeriousness(e.target.value)} required data-testid="seriousness">
+            <option value="" disabled>Select seriousness…</option>
             <option value="serious">serious</option>
             <option value="non_serious">non-serious</option>
           </select>
         </label>
         <label>
           Expectedness (against reference safety information)
-          <select value={expectedness} onChange={(e) => setExpectedness(e.target.value)} data-testid="expectedness">
+          <select value={expectedness} onChange={(e) => setExpectedness(e.target.value)} required data-testid="expectedness">
+            <option value="" disabled>Select expectedness…</option>
             <option value="unexpected">unexpected</option>
             <option value="expected">expected</option>
           </select>
         </label>
         <label>
           Causality
-          <select value={causality} onChange={(e) => setCausality(e.target.value)} data-testid="causality">
+          <select value={causality} onChange={(e) => setCausality(e.target.value)} required data-testid="causality">
+            <option value="" disabled>Select causality…</option>
             <option value="related">related</option>
             <option value="not_related">not related</option>
             <option value="unassessable">unassessable</option>
@@ -281,7 +284,7 @@ function AssessmentForm({ d, reload }: { d: Dict; reload: () => void }) {
       </label>
       <SignatureFields meaning="medical_assessment" password={password} setPassword={setPassword} />
       <ErrorBox error={act.error} />
-      <button type="submit" disabled={act.busy}>
+      <button type="submit" disabled={act.busy || !seriousness || !expectedness || !causality || (seriousness === "serious" && !criteria.length)}>
         Sign medical assessment
       </button>
     </form>
@@ -290,7 +293,7 @@ function AssessmentForm({ d, reload }: { d: Dict; reload: () => void }) {
 
 function FollowupForm({ d, itemId, reload }: { d: Dict; itemId: number; reload: () => void }) {
   const src = (d.sources as Dict[]).find((s) => s.id === itemId);
-  const [changes, setChanges] = useState("no");
+  const [changes, setChanges] = useState("");
   const [rationale, setRationale] = useState("");
   const [password, setPassword] = useState("");
   const act = useAction();
@@ -316,7 +319,8 @@ function FollowupForm({ d, itemId, reload }: { d: Dict; itemId: number; reload: 
       </p>
       <label>
         Decision
-        <select value={changes} onChange={(e) => setChanges(e.target.value)}>
+        <select required value={changes} onChange={(e) => setChanges(e.target.value)}>
+          <option value="" disabled>Select significance…</option>
           <option value="no">No, seriousness unchanged</option>
           <option value="yes">Yes, it changes seriousness (re-assessment required)</option>
         </select>
@@ -327,7 +331,7 @@ function FollowupForm({ d, itemId, reload }: { d: Dict; itemId: number; reload: 
       </label>
       <SignatureFields meaning="followup_significance" password={password} setPassword={setPassword} />
       <ErrorBox error={act.error} />
-      <button type="submit" disabled={act.busy}>
+      <button type="submit" disabled={act.busy || !changes}>
         Sign follow-up decision
       </button>
     </form>
@@ -341,7 +345,7 @@ export default function CaseDetail() {
   const exportAct = useAction();
   const [showEdit, setShowEdit] = useState(false);
   const d = res.data;
-  if (res.error) return <ErrorBox error={res.error} />;
+  if (res.error) return <ResourceFeedback error={res.error} retry={() => void res.reload()} />;
   if (!d) return <div className="loading">Loading…</div>;
   const reload = () => void res.reload();
   const c = d.case;
@@ -350,6 +354,26 @@ export default function CaseDetail() {
     (s) => s.meaning === "case_verification" && s.applies_to_current_revision,
   );
   const validAssessment = (d.assessments as Dict[]).find((a) => a.applies_to_current_revision);
+  const blockers: string[] = d.export_blockers ?? [];
+  const receiptBlocked = blockers.some(b => /receipt|handover|minimum criteria|essential fields/.test(b));
+  const currentExport = (d.exports as Dict[]).find(e => e.case_revision === c.current_revision && ["validated", "released"].includes(e.status));
+  const nextAction = c.status === "import_accepted"
+    ? { title: "Monitor the acknowledged handoff", role: "Case owner", target: "/gateway" }
+    : receiptBlocked
+      ? { title: "Resolve source evidence and missing criteria", role: "Processor", target: "#case-content" }
+      : (d.pending_followups ?? []).length
+        ? { title: "Review follow-up significance", role: "Medical reviewer", target: "#followup-review" }
+        : !verifiedNow
+          ? { title: "Verify the current revision against source evidence", role: "Processor", target: "#verification" }
+          : !validAssessment
+            ? { title: "Record the medical assessment", role: "Medical reviewer", target: "#medical-review" }
+            : blockers.length
+              ? { title: "Resolve the handoff blockers", role: "Case owner", target: "#reviewed-exports" }
+              : currentExport?.status === "validated"
+                ? { title: "Review and sign export release", role: "Supervisor", target: "/gateway" }
+                : c.status === "released"
+                  ? { title: "Review simulated import status or submit", role: "Processor or supervisor", target: "/gateway" }
+                  : { title: "Generate the reviewed export", role: "Processor or supervisor", target: "#reviewed-exports" };
 
   return (
     <div className="page">
@@ -383,6 +407,11 @@ export default function CaseDetail() {
         <div><span>1 · Verification</span><strong>{verifiedNow ? "Signed for this revision" : "Processor verification required"}</strong></div>
         <div><span>2 · Medical review</span><strong>{validAssessment ? "Assessment recorded" : verifiedNow ? "Medical reviewer action required" : "Awaiting verification"}</strong></div>
         <div><span>3 · SafetyOne handoff</span><strong>{label(c.status)}</strong><Link to="/gateway">Open gateway</Link></div>
+      </section>
+      <section className="next-action" aria-label="Next action" data-testid="case-next-action">
+        <div><span className="small muted">Next action · {nextAction.role}</span><strong>{nextAction.title}</strong></div>
+        {nextAction.target.startsWith("#") ? <a href={nextAction.target}>Go to review</a> : <Link to={nextAction.target}>Open gateway</Link>}
+        {c.status !== "import_accepted" && blockers.length > 0 && <div className="next-blockers"><strong>Handoff blockers ({blockers.length})</strong><ul>{blockers.map(b => <li key={b}>{b}</li>)}</ul></div>}
       </section>
       <Card title="Reporting clocks (deterministic pilot rule; AI never sets deadlines)">
         {(d.clocks ?? []).length === 0 ? (
@@ -429,7 +458,7 @@ export default function CaseDetail() {
         )}
       </Card>
 
-      <div className="grid-2">
+      <div className="grid-2" id="case-content">
         <Card
           title={`Case content (revision ${d.current.revision})`}
           actions={
@@ -476,7 +505,7 @@ export default function CaseDetail() {
         </Card>
 
         <div className="stack">
-          <Card title="Processor verification">
+          <Card title={<span id="verification">Processor verification</span>}>
             {verifiedNow ? (
               <Notice message="The current revision carries a valid verification signature." />
             ) : can("case.verify") ? (
@@ -486,7 +515,7 @@ export default function CaseDetail() {
             )}
           </Card>
 
-          <Card title="Medical assessment (medical reviewer only)">
+          <Card title={<span id="medical-review">Medical assessment (medical reviewer only)</span>}>
             {validAssessment && (
               <div className="assessment" data-testid="current-assessment">
                 <KV
@@ -524,7 +553,7 @@ export default function CaseDetail() {
           </Card>
 
           {(d.pending_followups ?? []).length > 0 && (
-            <Card title="Follow-up significance decisions">
+            <Card title={<span id="followup-review">Follow-up significance decisions</span>}>
               {can("followup.decide") ? (
                 d.pending_followups.map((i: number) => <FollowupForm key={i} d={d} itemId={i} reload={reload} />)
               ) : (
@@ -535,6 +564,7 @@ export default function CaseDetail() {
         </div>
       </div>
 
+      <div id="reviewed-exports" />
       <Card
         title="Reviewed exports (SOH-ICSR-DEMO-1.0, simulator only)"
         actions={

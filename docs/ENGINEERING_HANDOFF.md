@@ -1,5 +1,43 @@
 # Engineering handoff — Safety Operations Hub
 
+## Focused UI readiness improvements (20 Dec 2026)
+
+- Addressed the read-only review in `UI_READINESS_REVIEW_2026-12-20.txt`. Operations now shows
+  dashes and an explicit loading state until the overview is available. The as-of timestamp and
+  refresh status identify the snapshot; a failed refresh hides stale counts and reconciliation
+  claims. Queue, alerts and metrics have independent error/retry states and distinguish loaded
+  empty results from unavailable data. Alert summary errors no longer imply an all-clear.
+- Balanced the eight counters into four columns at normal desktop widths and two at narrow widths.
+  Queue pages now contain ten rows and use normal document scrolling. Alerts appear before
+  reconciliation/measurements, with a jump link. Secondary text is larger. The compact environment
+  strip identifies the local instance with synthetic-only and simulator/unvalidated status visible;
+  expandable details retain the E2B(R3) and GxP limitations.
+- Case review shows the next action, responsible role and current export blockers alongside the
+  review path. Medical seriousness, expectedness, causality and follow-up significance require
+  explicit choices; duplicate decisions also start blank. Core server permissions, signatures,
+  clinical and date rules, source linkage and handoff controls are unchanged.
+- Intake shows expected adapter format, why import is unavailable, empty-file feedback and queued
+  status. Case list/workbench, gateway and audit/signatures use retryable resource feedback.
+  Duplicate cards label their original rule version separately from the current matcher and describe
+  the score as weighted evidence. Rehearsal API confirmed current `dup-rules-v3`, threshold 0.5,
+  67 open v3 candidates and 25 open v2 candidates; persisted historical provenance is expected.
+- Production TypeScript/Vite and Docker build passed. Final **8 Playwright tests passed in 58.8 s**
+  on 8082, including delayed overview and injected 503s for overview/metrics/alerts, successful
+  retry, failure after a loaded snapshot, disabled upload guidance, explicit medical decisions,
+  actual historical duplicate labels, 1024 px counter layout and 390 px navigation/overflow.
+  Core intake-to-ACK, assignments, quarantine, RBAC, audit and governed configuration also passed.
+  **54 targeted backend regressions passed in 42.45 s** (one existing Starlette/httpx warning);
+  these ran on rehearsal's disposable test DB. Audit-chain verification passed after browser tests.
+- Rehearsal frontend only was updated to `safety-ops-hub-frontend:ui-readiness`
+  (image SHA prefix `aecbbc7e86fe`); backend remains `capstone-1a558c0`. The original application
+  (8080), presentation (8081) and study (8083) remain on their previous images. No volumes or existing
+  records were deleted. Automated browser workflows added synthetic rehearsal evidence. Use the
+  release override and this frontend tag to resume rehearsal, or the existing rollback frontend tag
+  to restore the earlier visual version. Presentation UI rollout remains separate.
+- Updated the user guide. Formal accessibility certification and independent clinical/UX UAT remain
+  outstanding; the checks here cover selected keyboard-accessible controls, loading states and
+  responsive viewports.
+
 ## Presentation cutover and rehearsal readiness (20 Dec 2026)
 
 - 8081: deployed backend/worker/simulator image safety-ops-hub-backend:capstone-1a558c0 and frontend safety-ops-hub-frontend:capstone-rollback-0f67796 using the release override, --no-build and --pull never; restarted frontend.
