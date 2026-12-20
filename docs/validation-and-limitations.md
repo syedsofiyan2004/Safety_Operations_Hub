@@ -5,15 +5,15 @@
 This is a working prototype built for a synthetic-data pilot. It is **not** a validated
 computerised system. No IQ/OQ/PQ, supplier assessment, formal risk assessment, Part 11 / Annex 11
 compliance assessment or E2B(R3) conformance testing has been performed, and none is claimed.
-Requirement-level evidence is in [traceability.csv](traceability.csv).
+Requirement-level evidence is in [traceability.csv](traceability.csv). Latest [final acceptance evidence](evaluation/final-acceptance/README.md) records fresh native-channel workflows, measured targets, actual screenshots and unresolved validation boundaries.
 
 ## Test evidence (this repository)
 
 | Suite | Count | Result | Command |
 |---|---|---|---|
-| Backend (pytest, real PostgreSQL, controlled clock) | 93 | 93 passed | `docker compose --profile test run --rm tests` |
+| Backend (pytest, real PostgreSQL, controlled clock) | 128 | 128 passed | `docker compose --profile test run --rm tests` |
 | Frontend type-check and production build | — | passed | `cd frontend; npm ci; npm run build` |
-| Browser end-to-end (Playwright, Edge, running stack) | 3 | 3 passed | `cd e2e; npm ci; npx playwright test` |
+| Browser end-to-end (Playwright, Edge, running stack) | 10 | 10 passed | `cd e2e; npm ci; npx playwright test` |
 | Held-out evaluation (360 synthetic records) | — | see [evaluation.md](evaluation.md) | `scripts/heldout/evaluate_heldout.py` |
 | Load test (12,600 rows) | — | reconciled; see [evaluation.md](evaluation.md) | `scripts/load/load_test.py` |
 

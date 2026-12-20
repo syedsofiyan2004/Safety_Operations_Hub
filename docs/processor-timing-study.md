@@ -13,11 +13,11 @@ Use the pinned version verified in rehearsal. From the repository root:
 ```powershell
 python scripts/demo/prepare_capstone.py --init --instance study
 $env:SOH_RELEASE_BACKEND='safety-ops-hub-backend:capstone-1a558c0'
-$env:SOH_RELEASE_FRONTEND='safety-ops-hub-frontend:capstone-rollback-0f67796'
+$env:SOH_RELEASE_FRONTEND='safety-ops-hub-frontend:enterprise-readiness'
 docker compose -p soh-study --env-file .local/study/compose.env -f docker-compose.yml -f docker-compose.demo.yml -f docker-compose.release.yml up -d --no-build --pull never
 ```
 
-The dedicated study instance is prepared at http://127.0.0.1:8083. Batch 1 already contains all 30
+The dedicated study instance is prepared at http://127.0.0.1:8083 with the verified enterprise-readiness frontend. Final acceptance rechecked the zero-session baseline ([evidence](evaluation/final-acceptance/study-readiness.json)). Batch 1 already contains all 30
 accepted, extracted records, with no quarantines and zero completed or running timing sessions.
 For a newly provisioned study instance, upload the file once using `envelope_jsonl`, wait for all
 30 records to reconcile and finish extraction, and confirm both completed counts are zero. Accounts are in `.local/study/demo-credentials.txt`. Use distinct processor

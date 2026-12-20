@@ -276,3 +276,15 @@ attributed solely to code. Six browser workflows and 63 targeted backend regress
 records simulated deadline and triage metrics, independent follow-up clocks, rollback and the
 [prepared processor study](processor-timing-study.md). Human timing counts are zero and no reduction
 is claimed.
+
+
+## Final synthetic acceptance (20 Dec 2026)
+
+See [final acceptance evidence](evaluation/final-acceptance/README.md). A fresh native-adapter
+cohort reconciled 13/13 records, extracted all 12 accepted records and confirmed 48/48 criterion
+statuses; one malformed record was quarantined. Measured case-level triage within 24h was 7/8
+(one deliberately delayed case, one unknown excluded); item-level 10/11. All 7 eligible clocks
+received on-time simulated ACKs, including a rejected/retried XML. Existing frozen duplicate
+quality and post-hoc limitations remain unchanged. All 128 backend and 10 browser tests passed.
+Human processor timing remains unmeasured; the separate 30-record study is ready with zero
+completed sessions.

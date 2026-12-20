@@ -1,5 +1,38 @@
 # Engineering handoff — Safety Operations Hub
 
+## Final synthetic acceptance against approved discovery (20 Dec 2026)
+
+- Complete **128 backend tests passed** in 329.18 s (one existing third-party warning), and
+  **10 Playwright workflows passed** in 2.2 min. Updated ten actual browser screenshots.
+  Production build passed. No reproducible product defect required a fix during this acceptance.
+- Ran fresh API/worker/database acceptance cohort `ACC-20261220T182409-572ad3` only on 8082.
+  Five native channel adapters covered EN/DE/FR/IT/ES and a complex envelope batch. Six batches,
+  **13/13 reconciled**, 12 accepted, 1 quarantined with signed disposition. Twelve records linked
+  across nine cases, 48/48 expected criterion statuses, no safety record in no-signal review.
+- **7/8** measurable cases triaged within 24 h of day zero (7/7 recent-receipt cases, one deliberate
+  15-day-old late receipt; one unknown excluded). Item-level **10/11** within 24 h. Product metrics
+  before/after match cohort increases. **7/7** eligible verified clocks on-time simulated ACK;
+  rejected export 11 stayed outstanding and retry was accepted. Case 29 pre-deadline 24 h alert,
+  escalation within 12 h and signed workflow evidence; case 32 independent changed-symptom follow-up
+  clock; cross-language duplicate confirmed with day zero intact. No auto-exclusion.
+- All five roles exercised real read (200) and prohibited action (403); audit chain and case/inspection
+  ZIP manifest hashes verified. Full backend suite covers controlled clocks, all frozen duplicate
+  datasets, failure/retry, configuration governance and privacy. Frozen v2 remains 60/62 (96.8%)
+  offline, 60/60 precision, accepted database 60/60 eligible; final fresh reruns are post-hoc.
+- [Final acceptance report](evaluation/final-acceptance/README.md) provides denominators, actual
+  cohort JSON, screenshots and [end-to-end workflow diagram](evaluation/final-acceptance-workflow.md).
+  The 24-hour target is not met across the intentional stress cohort; on-time simulated target met.
+  Clinical validation, approved provider terms, real SafetyOne/E2B(R3) and production performance
+  remain outside these results.
+- Actual participant timing study 8083 has 30 accepted and extracted tasks, no cases, zero completed
+  manual or assisted tasks, zero running and `insufficient_sample`. Updated only its frontend to
+  the same verified `enterprise-readiness` image. [Study readiness](evaluation/final-acceptance/study-readiness.json)
+  and participant protocol updated. Human 40% effort target remains unmeasured.
+- Original application and presentation databases were not targeted by acceptance requests or
+  tests. Only rehearsal records and disposable rehearsal test DB were used; 8083 study was read-only
+  checked apart from frontend image replacement. Original/presentation container image IDs and
+  start timestamps remained unchanged. Rehearsal remains available with retained acceptance evidence.
+
 ## Enterprise usability release and presentation deployment (20 Dec 2026)
 
 - Addressed the high-impact findings in `ENTERPRISE_USABILITY_REVIEW_2026-12-20.txt`.

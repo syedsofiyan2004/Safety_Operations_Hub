@@ -1,0 +1,644 @@
+{
+  "run": "ACC-20261220T182409-572ad3",
+  "scope": "Automated synthetic acceptance, rehearsal only",
+  "batches": [
+    {
+      "id": 32,
+      "rows_received": 1,
+      "accepted": 1,
+      "exact_repeats": 0,
+      "quarantined": 0,
+      "reconciled": true
+    },
+    {
+      "id": 33,
+      "rows_received": 1,
+      "accepted": 1,
+      "exact_repeats": 0,
+      "quarantined": 0,
+      "reconciled": true
+    },
+    {
+      "id": 34,
+      "rows_received": 1,
+      "accepted": 1,
+      "exact_repeats": 0,
+      "quarantined": 0,
+      "reconciled": true
+    },
+    {
+      "id": 35,
+      "rows_received": 1,
+      "accepted": 1,
+      "exact_repeats": 0,
+      "quarantined": 0,
+      "reconciled": true
+    },
+    {
+      "id": 36,
+      "rows_received": 1,
+      "accepted": 1,
+      "exact_repeats": 0,
+      "quarantined": 0,
+      "reconciled": true
+    },
+    {
+      "id": 37,
+      "rows_received": 8,
+      "accepted": 7,
+      "exact_repeats": 0,
+      "quarantined": 1,
+      "reconciled": true
+    }
+  ],
+  "extraction": {
+    "EN": {
+      "run": 73,
+      "model": "local-rules-v4",
+      "criterion_status_correct": 4,
+      "expected": 4,
+      "screening": "potential"
+    },
+    "DE": {
+      "run": 74,
+      "model": "local-rules-v4",
+      "criterion_status_correct": 4,
+      "expected": 4,
+      "screening": "potential"
+    },
+    "FR": {
+      "run": 75,
+      "model": "local-rules-v4",
+      "criterion_status_correct": 4,
+      "expected": 4,
+      "screening": "potential"
+    },
+    "IT": {
+      "run": 76,
+      "model": "local-rules-v4",
+      "criterion_status_correct": 4,
+      "expected": 4,
+      "screening": "potential"
+    },
+    "ES": {
+      "run": 77,
+      "model": "local-rules-v4",
+      "criterion_status_correct": 4,
+      "expected": 4,
+      "screening": "potential"
+    },
+    "DUP": {
+      "run": 78,
+      "model": "local-rules-v4",
+      "criterion_status_correct": 4,
+      "expected": 4,
+      "screening": "potential"
+    },
+    "FOLLOWUP": {
+      "run": 79,
+      "model": "local-rules-v4",
+      "criterion_status_correct": 4,
+      "expected": 4,
+      "screening": "potential"
+    },
+    "MISSING": {
+      "run": 80,
+      "model": "local-rules-v4",
+      "criterion_status_correct": 4,
+      "expected": 4,
+      "screening": "incomplete"
+    },
+    "COMPLETION": {
+      "run": 81,
+      "model": "local-rules-v4",
+      "criterion_status_correct": 4,
+      "expected": 4,
+      "screening": "potential"
+    },
+    "INITIAL": {
+      "run": 82,
+      "model": "local-rules-v4",
+      "criterion_status_correct": 4,
+      "expected": 4,
+      "screening": "potential"
+    },
+    "NEAR": {
+      "run": 83,
+      "model": "local-rules-v4",
+      "criterion_status_correct": 4,
+      "expected": 4,
+      "screening": "potential"
+    },
+    "UNKNOWN": {
+      "run": 84,
+      "model": "local-rules-v4",
+      "criterion_status_correct": 4,
+      "expected": 4,
+      "screening": "potential_urgent_date"
+    }
+  },
+  "triage": [
+    {
+      "name": "EN",
+      "id": 73,
+      "channel": "email",
+      "language": "en",
+      "hours_to_triage": 2.0093661747222225,
+      "status": "linked"
+    },
+    {
+      "name": "DE",
+      "id": 74,
+      "channel": "call_transcript",
+      "language": "de",
+      "hours_to_triage": 2.010996738333333,
+      "status": "linked"
+    },
+    {
+      "name": "FR",
+      "id": 75,
+      "channel": "crm_export",
+      "language": "fr",
+      "hours_to_triage": 2.0110269383333335,
+      "status": "linked"
+    },
+    {
+      "name": "IT",
+      "id": 76,
+      "channel": "social_vendor",
+      "language": "it",
+      "hours_to_triage": 2.011054655277778,
+      "status": "linked"
+    },
+    {
+      "name": "ES",
+      "id": 77,
+      "channel": "sales_report",
+      "language": "es",
+      "hours_to_triage": 2.011086177777778,
+      "status": "linked"
+    },
+    {
+      "name": "DUP",
+      "id": 78,
+      "channel": "crm_export",
+      "language": "fr",
+      "hours_to_triage": 1.0109131091666668,
+      "status": "linked"
+    },
+    {
+      "name": "FOLLOWUP",
+      "id": 79,
+      "channel": "sales_report",
+      "language": "es",
+      "hours_to_triage": 0.5116567744444445,
+      "status": "linked"
+    },
+    {
+      "name": "MISSING",
+      "id": 80,
+      "channel": "email",
+      "language": "it",
+      "hours_to_triage": 3.011148281944444,
+      "status": "linked"
+    },
+    {
+      "name": "COMPLETION",
+      "id": 81,
+      "channel": "email",
+      "language": "en",
+      "hours_to_triage": 1.0112638822222222,
+      "status": "linked"
+    },
+    {
+      "name": "INITIAL",
+      "id": 82,
+      "channel": "call_transcript",
+      "language": "de",
+      "hours_to_triage": 2.0114102525,
+      "status": "linked"
+    },
+    {
+      "name": "NEAR",
+      "id": 83,
+      "channel": "email",
+      "language": "en",
+      "hours_to_triage": 360.01111643972223,
+      "status": "linked"
+    },
+    {
+      "name": "UNKNOWN",
+      "id": 84,
+      "channel": "email",
+      "language": "en",
+      "hours_to_triage": null,
+      "status": "linked"
+    }
+  ],
+  "triage_cases": [
+    {
+      "name": "EN",
+      "case": 24,
+      "hours_to_day_zero_triage": 2.0093661747222225,
+      "initial_status": "verified"
+    },
+    {
+      "name": "DE",
+      "case": 25,
+      "hours_to_day_zero_triage": 2.010996738333333,
+      "initial_status": "verified"
+    },
+    {
+      "name": "FR",
+      "case": 26,
+      "hours_to_day_zero_triage": 2.0110269383333335,
+      "initial_status": "verified"
+    },
+    {
+      "name": "IT",
+      "case": 27,
+      "hours_to_day_zero_triage": 2.011054655277778,
+      "initial_status": "verified"
+    },
+    {
+      "name": "ES",
+      "case": 28,
+      "hours_to_day_zero_triage": 2.011086177777778,
+      "initial_status": "verified"
+    },
+    {
+      "name": "NEAR",
+      "case": 29,
+      "hours_to_day_zero_triage": 360.01111643972223,
+      "initial_status": "verified"
+    },
+    {
+      "name": "MISSING",
+      "case": 30,
+      "hours_to_day_zero_triage": 1.0112638822222222,
+      "initial_status": "no_pilot_rule"
+    },
+    {
+      "name": "UNKNOWN",
+      "case": 31,
+      "hours_to_day_zero_triage": null,
+      "initial_status": "unknown_start"
+    },
+    {
+      "name": "INITIAL",
+      "case": 32,
+      "hours_to_day_zero_triage": 2.0114102525,
+      "initial_status": "no_pilot_rule"
+    }
+  ],
+  "case_triage_within_24h": {
+    "k": 7,
+    "n": 8
+  },
+  "item_triage_within_24h": {
+    "k": 10,
+    "n": 11
+  },
+  "handoff": {
+    "on_time": 7,
+    "eligible": 7,
+    "exports": [
+      {
+        "case": 24,
+        "export": 11,
+        "xml_sha256": "86011ac4167240cdeb91ef59d605c94f9a41a827afbddecf420db1e8eb80ab75",
+        "attempts": [
+          "rejected",
+          "accepted"
+        ],
+        "ack": "SIM-ACK-0F73E6F7A7BF",
+        "completed_clocks": 1
+      },
+      {
+        "case": 25,
+        "export": 12,
+        "xml_sha256": "2aec0973038d5957f208d05a9123ff9925a3900e0b9a7734c9624bb9ce5c3072",
+        "attempts": [
+          "accepted"
+        ],
+        "ack": "SIM-ACK-FD581D8FDE78",
+        "completed_clocks": 1
+      },
+      {
+        "case": 26,
+        "export": 13,
+        "xml_sha256": "f04ebb6a86542484943666c785280c5342d85acbb7852042ef4054a465c85a47",
+        "attempts": [
+          "accepted"
+        ],
+        "ack": "SIM-ACK-BD5C186466ED",
+        "completed_clocks": 1
+      },
+      {
+        "case": 27,
+        "export": 14,
+        "xml_sha256": "faeb7370457955a3ab16024e0c88738db0971df59441d576c1d7fda8b704a9f0",
+        "attempts": [
+          "accepted"
+        ],
+        "ack": "SIM-ACK-330715A1CE31",
+        "completed_clocks": 1
+      },
+      {
+        "case": 28,
+        "export": 15,
+        "xml_sha256": "84fc1d838a97230b35a4d3abe61ebaf25480415132a44e1b075ae659644422e7",
+        "attempts": [
+          "accepted"
+        ],
+        "ack": "SIM-ACK-E5E1AA3E2102",
+        "completed_clocks": 1
+      },
+      {
+        "case": 29,
+        "export": 16,
+        "xml_sha256": "9d2ded6b745d7f2bdba9f9718ff8d91e281069358bbcba3e49f299027389f7ea",
+        "attempts": [
+          "accepted"
+        ],
+        "ack": "SIM-ACK-7D0F62683985",
+        "completed_clocks": 1
+      },
+      {
+        "case": 32,
+        "export": 17,
+        "xml_sha256": "3c0d90c894c264f7b818768e76d8fd22ea3acdc985275824475ed7f92a240045",
+        "attempts": [
+          "accepted"
+        ],
+        "ack": "SIM-ACK-6FAEA0C02B54",
+        "completed_clocks": 1
+      }
+    ]
+  },
+  "duplicate": {
+    "candidate": 160,
+    "status": "confirmed_same_case",
+    "day_zero_preserved": true
+  },
+  "alerts": {
+    "case": 29,
+    "id": 29,
+    "kind": "prebreach_24h",
+    "escalation_reason": "within 12h of due time",
+    "supervisor_ack": true
+  },
+  "missing_criteria_completed": 30,
+  "unknown_receipt_case": 31,
+  "followup_case": 32,
+  "quarantine": 13,
+  "rbac": {
+    "processor": {
+      "read": 200,
+      "restricted_action": 403
+    },
+    "medical_reviewer": {
+      "read": 200,
+      "restricted_action": 403
+    },
+    "supervisor": {
+      "read": 200,
+      "restricted_action": 403
+    },
+    "admin": {
+      "read": 200,
+      "restricted_action": 403
+    },
+    "auditor": {
+      "read": 200,
+      "restricted_action": 403
+    }
+  },
+  "audit_valid": true,
+  "evidence_hashes_verified": true,
+  "metrics_before": {
+    "as_of": "2026-12-20T18:24:09.760180+00:00",
+    "triage_24h": {
+      "cases_with_day_zero": 20,
+      "triaged_within_24h": 8,
+      "triaged_late": 12,
+      "excluded_day_zero_date_only": 0,
+      "excluded_day_zero_unknown": 3,
+      "awaiting_triage": 0,
+      "rate_within_24h": 0.4,
+      "pending_items_past_internal_target": 0,
+      "items": {
+        "measured": 29,
+        "within_24h": 8,
+        "late": 21,
+        "rate_within_24h": 0.276,
+        "median_hours": 96.0,
+        "p90_hours": 360.0,
+        "excluded_date_only": 0,
+        "excluded_unknown_receipt": 3
+      },
+      "note": "Case level: disposition time of the item that completed day zero minus day zero (cases whose day zero is date-only or unknown are counted as excluded, not measured). Item level: each dispositioned item against its earliest documented receipt instant."
+    },
+    "simulated_handoff": {
+      "eligible_due_clocks": 11,
+      "on_time_simulated": 10,
+      "late_simulated": 0,
+      "overdue_open": 0,
+      "pending_not_due": 1,
+      "label": "Simulated SafetyOne handoff only - not regulatory submission"
+    },
+    "handover_delay": {
+      "measured_items": 33,
+      "median_hours": 47.0,
+      "p90_hours": 359.0,
+      "over_24h": 18,
+      "over_72h": 15,
+      "by_channel": {
+        "call_transcript": {
+          "n": 5,
+          "median_hours": 359.0,
+          "over_24h": 3
+        },
+        "crm_export": {
+          "n": 2,
+          "median_hours": 0.0,
+          "over_24h": 1
+        },
+        "email": {
+          "n": 25,
+          "median_hours": 47.0,
+          "over_24h": 13
+        },
+        "sales_report": {
+          "n": 1,
+          "median_hours": 95.0,
+          "over_24h": 1
+        }
+      },
+      "excluded_no_safety_timestamp": 27,
+      "excluded_company_receipt_date_only": 0,
+      "inconsistent_handover_before_receipt": 0,
+      "definition": "Safety handover time minus documented company receipt time, for items where both are source timestamps. Inconsistent records (handover earlier) are counted, not measured."
+    },
+    "duplicate_candidates": {
+      "confirmed_same_case": 2,
+      "open": 157
+    },
+    "duplicate_decisions": {
+      "confirmed": 2,
+      "rejected": 0,
+      "undecided": 157,
+      "candidate_precision": 1.0,
+      "note": "Share of human-decided candidates confirmed as the same case. Recall cannot be measured on live data (unflagged duplicates are unknown); see the frozen held-out evaluation."
+    },
+    "auto_excluded": 0,
+    "processor_effort": {
+      "task": "intake_triage",
+      "arms": {
+        "manual": {
+          "completed": 0,
+          "median_wall_seconds": null,
+          "median_active_seconds": null,
+          "sessions_with_criteria_changed": 0,
+          "sessions_compared": 0
+        },
+        "assisted": {
+          "completed": 0,
+          "median_wall_seconds": null,
+          "median_active_seconds": null,
+          "sessions_with_criteria_changed": 0,
+          "sessions_compared": 0
+        }
+      },
+      "running": 0,
+      "abandoned": 9,
+      "participants": 0,
+      "minimum_per_arm": 10,
+      "definition": "Effort reduction = (median manual wall time - median assisted wall time) / median manual wall time, from server-measured start-to-disposition times of completed sessions; 95% bootstrap interval on the medians. Arms assigned by the server.",
+      "basis": "server wall time",
+      "status": "insufficient_sample",
+      "effort_reduction": null,
+      "target_met": null,
+      "note": "Needs at least 10 completed sessions per arm (have manual 0, assisted 0). No value is reported until then; the 40% target stays unverified."
+    }
+  },
+  "metrics_after": {
+    "as_of": "2026-12-20T18:25:48.626965+00:00",
+    "triage_24h": {
+      "cases_with_day_zero": 28,
+      "triaged_within_24h": 15,
+      "triaged_late": 13,
+      "excluded_day_zero_date_only": 0,
+      "excluded_day_zero_unknown": 4,
+      "awaiting_triage": 0,
+      "rate_within_24h": 0.536,
+      "pending_items_past_internal_target": 0,
+      "items": {
+        "measured": 40,
+        "within_24h": 18,
+        "late": 22,
+        "rate_within_24h": 0.45,
+        "median_hours": 24.0,
+        "p90_hours": 360.0,
+        "excluded_date_only": 0,
+        "excluded_unknown_receipt": 4
+      },
+      "note": "Case level: disposition time of the item that completed day zero minus day zero (cases whose day zero is date-only or unknown are counted as excluded, not measured). Item level: each dispositioned item against its earliest documented receipt instant."
+    },
+    "simulated_handoff": {
+      "eligible_due_clocks": 18,
+      "on_time_simulated": 17,
+      "late_simulated": 0,
+      "overdue_open": 0,
+      "pending_not_due": 1,
+      "label": "Simulated SafetyOne handoff only - not regulatory submission"
+    },
+    "handover_delay": {
+      "measured_items": 38,
+      "median_hours": 23.0,
+      "p90_hours": 359.0,
+      "over_24h": 18,
+      "over_72h": 15,
+      "by_channel": {
+        "call_transcript": {
+          "n": 6,
+          "median_hours": 23.0,
+          "over_24h": 3
+        },
+        "crm_export": {
+          "n": 3,
+          "median_hours": 1.0,
+          "over_24h": 1
+        },
+        "email": {
+          "n": 26,
+          "median_hours": 23.0,
+          "over_24h": 13
+        },
+        "sales_report": {
+          "n": 2,
+          "median_hours": 1.0,
+          "over_24h": 1
+        },
+        "social_vendor": {
+          "n": 1,
+          "median_hours": 1.0,
+          "over_24h": 0
+        }
+      },
+      "excluded_no_safety_timestamp": 33,
+      "excluded_company_receipt_date_only": 0,
+      "inconsistent_handover_before_receipt": 0,
+      "definition": "Safety handover time minus documented company receipt time, for items where both are source timestamps. Inconsistent records (handover earlier) are counted, not measured."
+    },
+    "duplicate_candidates": {
+      "confirmed_same_case": 3,
+      "open": 158
+    },
+    "duplicate_decisions": {
+      "confirmed": 3,
+      "rejected": 0,
+      "undecided": 158,
+      "candidate_precision": 1.0,
+      "note": "Share of human-decided candidates confirmed as the same case. Recall cannot be measured on live data (unflagged duplicates are unknown); see the frozen held-out evaluation."
+    },
+    "auto_excluded": 0,
+    "processor_effort": {
+      "task": "intake_triage",
+      "arms": {
+        "manual": {
+          "completed": 0,
+          "median_wall_seconds": null,
+          "median_active_seconds": null,
+          "sessions_with_criteria_changed": 0,
+          "sessions_compared": 0
+        },
+        "assisted": {
+          "completed": 0,
+          "median_wall_seconds": null,
+          "median_active_seconds": null,
+          "sessions_with_criteria_changed": 0,
+          "sessions_compared": 0
+        }
+      },
+      "running": 0,
+      "abandoned": 9,
+      "participants": 0,
+      "minimum_per_arm": 10,
+      "definition": "Effort reduction = (median manual wall time - median assisted wall time) / median manual wall time, from server-measured start-to-disposition times of completed sessions; 95% bootstrap interval on the medians. Arms assigned by the server.",
+      "basis": "server wall time",
+      "status": "insufficient_sample",
+      "effort_reduction": null,
+      "target_met": null,
+      "note": "Needs at least 10 completed sessions per arm (have manual 0, assisted 0). No value is reported until then; the 40% target stays unverified."
+    }
+  },
+  "unknown_receipt_export_refused_http_status": 409,
+  "unknown_receipt_export_blockers": [
+    "case status is open; verified medical assessment required",
+    "current revision lacks a valid verification signature",
+    "current revision lacks a valid medical assessment signature",
+    "initial clock has unresolved company receipt (unknown_start)",
+    "linked source IN-000084 has unresolved receipt (unknown)"
+  ]
+}
