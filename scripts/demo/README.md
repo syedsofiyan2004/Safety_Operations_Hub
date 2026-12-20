@@ -45,6 +45,5 @@ with a new run ID. No automatic cleanup or rollback of evidence is attempted.
 
 The config option copies the active extraction content, changes only
 `local_rules_version`, runs smoke tests, approves with the other demo supervisor,
-and activates through the normal endpoints. It skips the change if v3 is already
-active. This exercises the prototype's controls; deployment approval still needs
+and activates through the normal endpoints. It skips the change if the running rules version is already active. This exercises the prototype's controls; deployment approval still needs
 real responsible people.

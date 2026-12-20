@@ -265,3 +265,14 @@ by the actual persisted candidate workflow. Fresh separately authored v3/v4 fina
 fixes, so these final results are post-hoc and do not establish independent generalization. See the
 [detailed evaluation and reproduction note](evaluation/terminology-v3/README.md) for first-run results,
 precision safeguards, baseline comparisons, uncertainty reduction and provider measurements.
+
+
+## Release rehearsal rerun (20 Dec 2026)
+
+The candidate `1a558c0` reconciled 12,600/12,600 load records, processed all 12,411 accepted items
+and left zero pending or automatically excluded. Ingestion took 208.04 s (60.6 rows/s) and extraction
+220.33 s (56.3 items/s). Other rehearsal activity ran concurrently; the slower result cannot be
+attributed solely to code. Six browser workflows and 63 targeted backend regressions passed. The [rehearsal evidence](evaluation/rehearsal-1a558c0/README.md)
+records simulated deadline and triage metrics, independent follow-up clocks, rollback and the
+[prepared processor study](processor-timing-study.md). Human timing counts are zero and no reduction
+is claimed.

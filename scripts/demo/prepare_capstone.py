@@ -13,10 +13,13 @@ from seed_demo import API, ROOT, render, seed
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--instance', choices=('capstone', 'rehearsal'), default='capstone')
+    ports = {'capstone': 8081, 'rehearsal': 8082, 'study': 8083}
+    parser.add_argument('--instance', choices=ports, default='capstone')
     parser.add_argument('--check', action='store_true', help='Verify the clean baseline without modifying data')
     parser.add_argument('--init', action='store_true', help='Create a separate ignored Compose env file')
     args = parser.parse_args()
+    if args.instance == 'study' and not args.init:
+        parser.error('Study preparation supports --init only; upload the timing-study intake through the UI')
     directory = ROOT / '.local' / args.instance
     directory.mkdir(parents=True, exist_ok=True)
     env = directory / 'compose.env'
@@ -25,11 +28,11 @@ def main():
             env.write_text(f'SOH_OWNER_DB_PASSWORD={secrets.token_hex(24)}\n'
                            f'SOH_APP_DB_PASSWORD={secrets.token_hex(24)}\n'
                            f'CAPSTONE_LOCAL_DIR={directory.as_posix()}\n'
-                           f'CAPSTONE_PORT={8081 if args.instance == "capstone" else 8082}\n'
+                           f'CAPSTONE_PORT={ports[args.instance]}\n'
                            'SOH_EXTRACTION_MODE=fixture\n', encoding='utf8')
         print(f'Local environment ready for {args.instance}; values withheld')
         return
-    base = f'http://127.0.0.1:{8081 if args.instance == "capstone" else 8082}'
+    base = f'http://127.0.0.1:{ports[args.instance]}'
     deadline = time.monotonic() + 60
     while time.monotonic() < deadline:
         try:

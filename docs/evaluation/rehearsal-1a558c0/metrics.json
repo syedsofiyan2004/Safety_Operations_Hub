@@ -1,0 +1,106 @@
+{
+  "as_of": "2026-12-20T12:29:59.461561+00:00",
+  "triage_24h": {
+    "cases_with_day_zero": 14,
+    "triaged_within_24h": 2,
+    "triaged_late": 12,
+    "excluded_day_zero_date_only": 0,
+    "excluded_day_zero_unknown": 3,
+    "awaiting_triage": 0,
+    "rate_within_24h": 0.143,
+    "pending_items_past_internal_target": 0,
+    "items": {
+      "measured": 23,
+      "within_24h": 2,
+      "late": 21,
+      "rate_within_24h": 0.087,
+      "median_hours": 168.0,
+      "p90_hours": 384.0,
+      "excluded_date_only": 0,
+      "excluded_unknown_receipt": 3
+    },
+    "note": "Case level: disposition time of the item that completed day zero minus day zero (cases whose day zero is date-only or unknown are counted as excluded, not measured). Item level: each dispositioned item against its earliest documented receipt instant."
+  },
+  "simulated_handoff": {
+    "eligible_due_clocks": 5,
+    "on_time_simulated": 4,
+    "late_simulated": 0,
+    "overdue_open": 0,
+    "pending_not_due": 1,
+    "label": "Simulated SafetyOne handoff only - not regulatory submission"
+  },
+  "handover_delay": {
+    "measured_items": 27,
+    "median_hours": 95.0,
+    "p90_hours": 359.0,
+    "over_24h": 18,
+    "over_72h": 15,
+    "by_channel": {
+      "call_transcript": {
+        "n": 5,
+        "median_hours": 359.0,
+        "over_24h": 3
+      },
+      "crm_export": {
+        "n": 2,
+        "median_hours": 0.0,
+        "over_24h": 1
+      },
+      "email": {
+        "n": 19,
+        "median_hours": 95.0,
+        "over_24h": 13
+      },
+      "sales_report": {
+        "n": 1,
+        "median_hours": 95.0,
+        "over_24h": 1
+      }
+    },
+    "excluded_no_safety_timestamp": 9,
+    "excluded_company_receipt_date_only": 0,
+    "inconsistent_handover_before_receipt": 0,
+    "definition": "Safety handover time minus documented company receipt time, for items where both are source timestamps. Inconsistent records (handover earlier) are counted, not measured."
+  },
+  "duplicate_candidates": {
+    "confirmed_same_case": 2,
+    "open": 56
+  },
+  "duplicate_decisions": {
+    "confirmed": 2,
+    "rejected": 0,
+    "undecided": 56,
+    "candidate_precision": 1.0,
+    "note": "Share of human-decided candidates confirmed as the same case. Recall cannot be measured on live data (unflagged duplicates are unknown); see the frozen held-out evaluation."
+  },
+  "auto_excluded": 0,
+  "processor_effort": {
+    "task": "intake_triage",
+    "arms": {
+      "manual": {
+        "completed": 0,
+        "median_wall_seconds": null,
+        "median_active_seconds": null,
+        "sessions_with_criteria_changed": 0,
+        "sessions_compared": 0
+      },
+      "assisted": {
+        "completed": 0,
+        "median_wall_seconds": null,
+        "median_active_seconds": null,
+        "sessions_with_criteria_changed": 0,
+        "sessions_compared": 0
+      }
+    },
+    "running": 0,
+    "abandoned": 3,
+    "participants": 0,
+    "minimum_per_arm": 10,
+    "definition": "Effort reduction = (median manual wall time - median assisted wall time) / median manual wall time, from server-measured start-to-disposition times of completed sessions; 95% bootstrap interval on the medians. Arms assigned by the server.",
+    "basis": "server wall time",
+    "status": "insufficient_sample",
+    "effort_reduction": null,
+    "target_met": null,
+    "note": "Needs at least 10 completed sessions per arm (have manual 0, assisted 0). No value is reported until then; the 40% target stays unverified."
+  }
+}

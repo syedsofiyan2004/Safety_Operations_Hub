@@ -4,6 +4,31 @@ Living note for the next implementer. Prefer this over rediscovering intent from
 Details of behaviour and limits live in `README.md`, `docs/architecture.md`, `docs/user-guide.md`,
 `docs/traceability.csv`, and `docs/validation-and-limitations.md`.
 
+## Release rehearsal and processor study preparation (20 Dec 2026)
+
+- Built the candidate backend from `1a558c0` using a separate image tag. The unchanged frontend image
+  was reused. The original 8080 and capstone 8081 applications retain their existing images and data.
+- Repeated the 12,600-row load in rehearsal’s disposable test database: **12,600/12,600 reconciled**,
+  12,411 extracted, 128 exact repeats, 61 quarantined, zero pending or auto-excluded. Ingest 208.04 s,
+  extraction 220.33 s, slower than the previous run; other rehearsal activity ran concurrently.
+- All **6 Playwright workflows passed in 47.5 s** and **63 targeted backend regressions passed**
+  in 105.11 s (one existing Starlette/httpx warning). API walkthrough passed simulated ACK, duplicate
+  decision, human linkage, evidence hashes and audit chain. An explicitly changed-symptom follow-up
+  (rash to hospitalization) retained the initial receipt and created its independent provisional clock.
+- Rehearsal metrics show 2/14 cases and 2/23 items triaged within 24 hours, and 4/5 verified due clocks
+  with on-time simulated ACK (one pending not due). Dates deliberately include delayed/overdue synthetic
+  records. These results are not human performance measurements.
+- Study project `soh-study` at http://127.0.0.1:8083 has 30 accepted and extracted synthetic reports,
+  zero timed sessions, and no cases. The [study protocol](processor-timing-study.md) provides the
+  participant procedure, source file, quality review and KPI interpretation. The human effort target
+  remains unverified and the product reports `insufficient_sample`.
+- Rehearsal image rollback/redeploy retained 17 cases, 13 batches and audit integrity. Governed rules
+  metadata synchronization passed. A frontend restart is needed after backend replacement to refresh
+  nginx upstream. The [presentation release runbook](presentation-release.md) includes image tags,
+  backup, maintenance-window rollout and rollback. Cutover is prepared; the presentation is untouched. Rehearsal services are stopped with volumes retained,
+  and the study instance remains running.
+- [Detailed rehearsal results](evaluation/rehearsal-1a558c0/README.md) include measured JSON evidence.
+
 ## Multilingual extraction and duplicate improvement (20 Dec 2026)
 
 - Implemented `local-rules-v4`, `lexicon-v3` and `dup-rules-v3` with shared source-preserving

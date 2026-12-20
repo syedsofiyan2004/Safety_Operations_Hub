@@ -1,6 +1,8 @@
 # Capstone demonstration
 
-The clean presentation instance is **http://127.0.0.1:8081**. The existing application remains on
+The clean presentation instance is **http://127.0.0.1:8081**. The verified candidate and rollback
+procedure are documented in [presentation release preparation](presentation-release.md). The separate
+[processor timing study](processor-timing-study.md) is ready at port 8083. The existing application remains on
 port 8080. Rehearsal runs on port 8082 with separate volumes and accounts. Use the correct credentials
 file for each instance. Passwords are generated locally and remain in ignored files.
 
@@ -118,4 +120,6 @@ The API verification and browser tests add records in rehearsal only. Run prepar
 first batch exists. The clean presentation baseline is checked separately. Clear these two process
 environment variables before running tests against the original application again.
 
-Current rehearsal services are stopped with their data retained. The rehearsal `up` command resumes them.
+The latest rehearsal uses the pinned candidate image through `docker-compose.release.yml` as described
+in the release preparation note. Rehearsal is stopped with its volumes retained. Use that override
+and tags when resuming rehearsal.

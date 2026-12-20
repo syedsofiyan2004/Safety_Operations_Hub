@@ -1,0 +1,11 @@
+services:
+  migrate:
+    image: ${SOH_RELEASE_BACKEND:?set release image}
+  backend:
+    image: ${SOH_RELEASE_BACKEND:?set release image}
+  worker:
+    image: ${SOH_RELEASE_BACKEND:?set release image}
+  simulator:
+    image: ${SOH_RELEASE_BACKEND:?set release image}
+  frontend:
+    image: ${SOH_RELEASE_FRONTEND:?set release image}

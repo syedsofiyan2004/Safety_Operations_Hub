@@ -1,0 +1,35 @@
+{
+  "study_batch": 1,
+  "accepted": 30,
+  "cases": 0,
+  "audit_valid": true,
+  "effort": {
+    "task": "intake_triage",
+    "arms": {
+      "manual": {
+        "completed": 0,
+        "median_wall_seconds": null,
+        "median_active_seconds": null,
+        "sessions_with_criteria_changed": 0,
+        "sessions_compared": 0
+      },
+      "assisted": {
+        "completed": 0,
+        "median_wall_seconds": null,
+        "median_active_seconds": null,
+        "sessions_with_criteria_changed": 0,
+        "sessions_compared": 0
+      }
+    },
+    "running": 0,
+    "abandoned": 0,
+    "participants": 0,
+    "minimum_per_arm": 10,
+    "definition": "Effort reduction = (median manual wall time - median assisted wall time) / median manual wall time, from server-measured start-to-disposition times of completed sessions; 95% bootstrap interval on the medians. Arms assigned by the server.",
+    "basis": "server wall time",
+    "status": "insufficient_sample",
+    "effort_reduction": null,
+    "target_met": null,
+    "note": "Needs at least 10 completed sessions per arm (have manual 0, assisted 0). No value is reported until then; the 40% target stays unverified."
+  }
+}

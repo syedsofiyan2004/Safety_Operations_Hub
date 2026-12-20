@@ -139,11 +139,12 @@ def seed(proc, med, rows, run):
 
 def update_rules(proposer, approver):
     current = next(r for r in proposer.call("/api/config")["extraction"] if r["status"] == "active")
-    if current["content"]["local_rules_version"] == "local-rules-v3":
+    version = proposer.call("/api/system")["extraction"]["local_rules_version"]
+    if current["content"]["local_rules_version"] == version:
         return {"id": current["id"], "status": "already_current"}
     revision = proposer.call("/api/config/extraction/propose", {
-        "content": current["content"] | {"local_rules_version": "local-rules-v3"},
-        "rationale": "Synthetic demo: record deployed conservative local-rules-v3; retain all other settings"})
+        "content": current["content"] | {"local_rules_version": version},
+        "rationale": f"Synthetic demo: record deployed conservative {version}; retain all other settings"})
     path = f"/api/config/revisions/{revision['id']}"
     tested = proposer.call(path + "/test", {})
     if tested["test_status"] != "passed":

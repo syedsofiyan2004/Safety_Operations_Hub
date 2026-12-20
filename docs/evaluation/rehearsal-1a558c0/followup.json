@@ -1,0 +1,106 @@
+{
+  "case_id": 14,
+  "synthetic": true,
+  "initial_event": "rash",
+  "followup_event": "hospitalisation",
+  "initial": {
+    "id": 25,
+    "case_id": 14,
+    "clock_type": "initial",
+    "source_intake_item_id": null,
+    "status": "no_pilot_rule",
+    "day_zero_at": "2026-12-13T12:28:25.042636+00:00",
+    "day_zero_local_date": "2026-12-13",
+    "due_date": null,
+    "due_at": null,
+    "rule_version": "pilot-clock-v1",
+    "config_revision_id": 2,
+    "basis": {
+      "assumption": "Pilot assumption: client-stated 15 calendar days for serious unexpected cases only; day zero calendar date in Europe/Zurich; due at end of the due day. Not a complete regulatory rulebook; confirm with PV/QA before production.",
+      "rule_version": "pilot-clock-v1",
+      "completing_item": "IN-000034",
+      "unknown_receipt": [],
+      "missing_criteria": [],
+      "assessment_source": "initial_segment",
+      "assessment_revision": 1,
+      "criteria_first_receipt": {
+        "patient": {
+          "instant": "2026-12-13T12:28:25.042636+00:00",
+          "item_ref": "IN-000034",
+          "local_date": "2026-12-13",
+          "receipt_kind": "known",
+          "receipt_source": "company_receipt"
+        },
+        "reporter": {
+          "instant": "2026-12-13T12:28:25.042636+00:00",
+          "item_ref": "IN-000034",
+          "local_date": "2026-12-13",
+          "receipt_kind": "known",
+          "receipt_source": "company_receipt"
+        },
+        "adverse_event": {
+          "instant": "2026-12-13T12:28:25.042636+00:00",
+          "item_ref": "IN-000034",
+          "local_date": "2026-12-13",
+          "receipt_kind": "known",
+          "receipt_source": "company_receipt"
+        },
+        "suspect_product": {
+          "instant": "2026-12-13T12:28:25.042636+00:00",
+          "item_ref": "IN-000034",
+          "local_date": "2026-12-13",
+          "receipt_kind": "known",
+          "receipt_source": "company_receipt"
+        }
+      }
+    },
+    "case_revision": 1,
+    "computed_at": "2026-12-20T12:28:32.022419+00:00",
+    "superseded_at": null,
+    "completed_at": null,
+    "completion_basis": null
+  },
+  "followup": {
+    "id": 26,
+    "case_id": 14,
+    "clock_type": "followup",
+    "source_intake_item_id": 35,
+    "status": "provisional",
+    "day_zero_at": "2026-12-19T12:28:25.042636+00:00",
+    "day_zero_local_date": "2026-12-19",
+    "due_date": "2027-01-03",
+    "due_at": "2027-01-03T23:00:00+00:00",
+    "rule_version": "pilot-clock-v1",
+    "config_revision_id": 2,
+    "basis": {
+      "assumption": "Pilot assumption: client-stated 15 calendar days for serious unexpected cases only; day zero calendar date in Europe/Zurich; due at end of the due day. Not a complete regulatory rulebook; confirm with PV/QA before production.",
+      "receipt_kind": "known",
+      "rule_version": "pilot-clock-v1",
+      "followup_item": "IN-000035",
+      "receipt_source": "company_receipt",
+      "receipt_instant": "2026-12-19T12:28:25.042636+00:00",
+      "assessment_source": "none",
+      "assessment_context": null,
+      "receipt_local_date": "2026-12-19",
+      "assessment_revision": null,
+      "decision_rule_version": "pilot-clock-v1",
+      "decision_receipt_snapshot": {
+        "evidence": {
+          "kind": "synthetic_source_metadata",
+          "reference": "DEMO-20261220T122825f2b2-SERIOUS-FOLLOWUP-receipt"
+        },
+        "item_ref": "IN-000035",
+        "receipt_kind": "known",
+        "receipt_status": "source_timestamp",
+        "company_received_at": "2026-12-19T12:28:25.042636+00:00",
+        "company_received_date": null
+      }
+    },
+    "case_revision": 2,
+    "computed_at": "2026-12-20T12:28:32.242962+00:00",
+    "superseded_at": null,
+    "completed_at": null,
+    "completion_basis": null
+  },
+  "source_count": 2
+}
