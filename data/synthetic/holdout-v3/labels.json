@@ -1,0 +1,766 @@
+{
+  "records": [
+    {
+      "source_id": "H3-010",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "H3-011",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "H3-020",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "H3-021",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "H3-030",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "H3-031",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "H3-040",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "H3-041",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "H3-050",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "H3-051",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "H3-060",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "H3-061",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "H3-070",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "H3-071",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "H3-080",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "H3-081",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "H3-090",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "H3-091",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "H3-100",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "H3-101",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "H3-110",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "H3-111",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "H3-120",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "H3-121",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "H3-130",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "H3-131",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "H3-140",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "H3-141",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "H3-150",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "H3-151",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "H3-160",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "H3-161",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "H3-170",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "H3-171",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "H3-180",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "H3-181",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "H3-190",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "H3-191",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "H3-200",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "H3-201",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "H3-E01",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": false
+      },
+      "signal": false
+    },
+    {
+      "source_id": "H3-E02",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": false
+      },
+      "signal": false
+    },
+    {
+      "source_id": "H3-E03",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "H3-E04",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "H3-E05",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "H3-E06",
+      "criteria": {
+        "patient": false,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": false
+    },
+    {
+      "source_id": "H3-E07",
+      "criteria": {
+        "patient": false,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": false
+    },
+    {
+      "source_id": "H3-E08",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": false
+      },
+      "signal": false
+    },
+    {
+      "source_id": "H3-E09",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": false
+      },
+      "signal": false
+    },
+    {
+      "source_id": "H3-E10",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "H3-E11",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "H3-E12",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    }
+  ],
+  "pairs": [
+    {
+      "left": "H3-010",
+      "right": "H3-011",
+      "same_case": true,
+      "stratum": "multilingual_explicit_identity"
+    },
+    {
+      "left": "H3-020",
+      "right": "H3-021",
+      "same_case": true,
+      "stratum": "multilingual_explicit_identity"
+    },
+    {
+      "left": "H3-030",
+      "right": "H3-031",
+      "same_case": true,
+      "stratum": "multilingual_explicit_identity"
+    },
+    {
+      "left": "H3-040",
+      "right": "H3-041",
+      "same_case": true,
+      "stratum": "multilingual_explicit_identity"
+    },
+    {
+      "left": "H3-050",
+      "right": "H3-051",
+      "same_case": true,
+      "stratum": "multilingual_explicit_identity"
+    },
+    {
+      "left": "H3-060",
+      "right": "H3-061",
+      "same_case": true,
+      "stratum": "multilingual_explicit_identity"
+    },
+    {
+      "left": "H3-070",
+      "right": "H3-071",
+      "same_case": true,
+      "stratum": "multilingual_explicit_identity"
+    },
+    {
+      "left": "H3-080",
+      "right": "H3-081",
+      "same_case": true,
+      "stratum": "multilingual_explicit_identity"
+    },
+    {
+      "left": "H3-090",
+      "right": "H3-091",
+      "same_case": true,
+      "stratum": "multilingual_explicit_identity"
+    },
+    {
+      "left": "H3-100",
+      "right": "H3-101",
+      "same_case": true,
+      "stratum": "multilingual_explicit_identity"
+    },
+    {
+      "left": "H3-110",
+      "right": "H3-111",
+      "same_case": true,
+      "stratum": "multilingual_explicit_identity"
+    },
+    {
+      "left": "H3-120",
+      "right": "H3-121",
+      "same_case": true,
+      "stratum": "multilingual_explicit_identity"
+    },
+    {
+      "left": "H3-130",
+      "right": "H3-131",
+      "same_case": true,
+      "stratum": "multilingual_explicit_identity"
+    },
+    {
+      "left": "H3-140",
+      "right": "H3-141",
+      "same_case": true,
+      "stratum": "multilingual_explicit_identity"
+    },
+    {
+      "left": "H3-150",
+      "right": "H3-151",
+      "same_case": true,
+      "stratum": "multilingual_explicit_identity"
+    },
+    {
+      "left": "H3-160",
+      "right": "H3-161",
+      "same_case": true,
+      "stratum": "multilingual_explicit_identity"
+    },
+    {
+      "left": "H3-170",
+      "right": "H3-171",
+      "same_case": true,
+      "stratum": "multilingual_explicit_identity"
+    },
+    {
+      "left": "H3-180",
+      "right": "H3-181",
+      "same_case": true,
+      "stratum": "multilingual_explicit_identity"
+    },
+    {
+      "left": "H3-190",
+      "right": "H3-191",
+      "same_case": true,
+      "stratum": "multilingual_explicit_identity"
+    },
+    {
+      "left": "H3-200",
+      "right": "H3-201",
+      "same_case": true,
+      "stratum": "multilingual_explicit_identity"
+    },
+    {
+      "left": "H3-010",
+      "right": "H3-E01",
+      "same_case": false,
+      "stratum": "denied_event"
+    },
+    {
+      "left": "H3-020",
+      "right": "H3-E02",
+      "same_case": false,
+      "stratum": "denied_event"
+    },
+    {
+      "left": "H3-010",
+      "right": "H3-E03",
+      "same_case": false,
+      "stratum": "different_token"
+    },
+    {
+      "left": "H3-010",
+      "right": "H3-E04",
+      "same_case": false,
+      "stratum": "different_year"
+    },
+    {
+      "left": "H3-010",
+      "right": "H3-E05",
+      "same_case": false,
+      "stratum": "different_date"
+    },
+    {
+      "left": "H3-010",
+      "right": "H3-E06",
+      "same_case": false,
+      "stratum": "missing_identity"
+    },
+    {
+      "left": "H3-010",
+      "right": "H3-E07",
+      "same_case": false,
+      "stratum": "missing_identity"
+    },
+    {
+      "left": "H3-010",
+      "right": "H3-E08",
+      "same_case": false,
+      "stratum": "enquiry"
+    },
+    {
+      "left": "H3-010",
+      "right": "H3-E09",
+      "same_case": false,
+      "stratum": "vague"
+    },
+    {
+      "left": "H3-010",
+      "right": "H3-E12",
+      "same_case": false,
+      "stratum": "distinct_event"
+    },
+    {
+      "left": "H3-E10",
+      "right": "H3-E11",
+      "same_case": false,
+      "stratum": "same_demographics_different_events"
+    },
+    {
+      "left": "H3-E06",
+      "right": "H3-E07",
+      "same_case": false,
+      "stratum": "both_missing_identity"
+    },
+    {
+      "left": "H3-010",
+      "right": "H3-091",
+      "same_case": false,
+      "stratum": "different_patient"
+    },
+    {
+      "left": "H3-020",
+      "right": "H3-101",
+      "same_case": false,
+      "stratum": "different_patient"
+    },
+    {
+      "left": "H3-030",
+      "right": "H3-111",
+      "same_case": false,
+      "stratum": "different_patient"
+    },
+    {
+      "left": "H3-040",
+      "right": "H3-121",
+      "same_case": false,
+      "stratum": "different_patient"
+    },
+    {
+      "left": "H3-050",
+      "right": "H3-131",
+      "same_case": false,
+      "stratum": "different_patient"
+    },
+    {
+      "left": "H3-060",
+      "right": "H3-141",
+      "same_case": false,
+      "stratum": "different_patient"
+    },
+    {
+      "left": "H3-070",
+      "right": "H3-151",
+      "same_case": false,
+      "stratum": "different_patient"
+    },
+    {
+      "left": "H3-080",
+      "right": "H3-161",
+      "same_case": false,
+      "stratum": "different_patient"
+    }
+  ]
+}

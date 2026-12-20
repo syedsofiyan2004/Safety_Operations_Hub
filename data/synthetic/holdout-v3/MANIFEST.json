@@ -1,0 +1,16 @@
+{
+  "authorship": "Separately authored by a Codex agent without inspecting application code or existing datasets. Separate authorship is not independent clinical validation.",
+  "synthetic": true,
+  "records": 52,
+  "positive_pairs": 20,
+  "negative_pairs": 20,
+  "label_semantics": "signal means all four intake criteria present, not clinical causality. same_case requires same identifiable patient, event and episode. Missing identity cannot establish duplication. Unlisted pairs unspecified.",
+  "files": {
+    "inputs.jsonl": {
+      "sha256": "2287ab27f900e5a032194e48101f1606eabce0f1e0d669c1c555f828bb42a596"
+    },
+    "labels.json": {
+      "sha256": "f6979b9a6b0867912497d3a9946d57aa8af3216465c42e0a376a83e6771d2a9b"
+    }
+  }
+}
