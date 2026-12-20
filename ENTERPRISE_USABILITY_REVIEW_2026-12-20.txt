@@ -1,0 +1,30 @@
+SAFETY OPERATIONS HUB - INDEPENDENT ENTERPRISE USABILITY REVIEW
+20 December 2026 | Rehearsal: http://localhost:8082 | Processor role | 1024 x 576
+
+SUMMARY: Strong operational foundations; focused improvements are preferable to a wholesale redesign.
+Review used existing test records in 8082 as processor. No source or other environment was changed.
+Read-only checks only: no import, case creation, clinical decision, signature or handoff was performed.
+Historical workflow traces are not full end-to-end UAT or production validation.
+
+PRIORITIES (P1 = highest business impact)
+P1 - Human verification: IN-000011 opens with Create case selected and four human decisions prefilled as present.
+Risk: defaults may be mistaken for verification. Mark suggestions unconfirmed and require explicit evidence review before creation.
+P1 - Handoff context: SOH-000019 Open gateway lands on a generic list headed by SOH-000020, not its own export.
+Risk: similar ACKs can be confused. Deep-link to the matching export with a return to the case.
+P1 - Deadline clarity: completed initial clocks still display a future countdown (for example, in 15d).
+Risk: a completed obligation can look active. Show completion and historical due date, and suppress live countdowns once complete.
+P2 - Alert navigation: clicking the global 19-open-alerts badge from Governance returned to the top of Operations, not the alert list. Recheck on a loaded page and link directly to the personal alerts, with critical filter available.
+P2 - Review layout: at 1024x576, intake detail is a long two-column page; disposition is far below source, and the left column is empty alongside the form. Reviewers must scroll between evidence and decisions. Keep evidence adjacent or sticky and use a responsive single-column review flow.
+P2 - Import onboarding: six adapters identify file types, but the selected call transcript offered no visible sample, required fields or Enum guidance. Add a downloadable synthetic example, schema summary and preflight errors for each adapter. This is a visibility finding, not proof of missing backend validation.
+P2 - Duplicate workload: 92 candidates were shown with status tabs and explainable side-by-side evidence, but no visible reference search, prioritization or paging. Add case/reference search, risk or age sort and bounded pages to help teams work a large queue.
+P2 - Time and version labels: Governance states Europe/Zurich pilot time, while timestamps use combined CET/CEST; show the actual date-aware zone and offset. The header showed local-rules-v4 while IN-000011 showed v3; label the latter as the run version and distinguish it from the current engine, if historical.
+P3 - First-use orientation: login directs users to a local demo credential file. Provide a safe in-product pilot orientation and role-specific starting path rather than depending on a file outside the UI. Do not expose real credentials.
+P3 - Audit discoverability: processor Governance exposes System, Configuration control and Users, but no global audit log tab was visible. Case detail does have a role/actor/time history. Explain where the global log is and which roles may access it; this observation does not establish that logging is absent.
+
+STRENGTHS AND OBSERVED PATH
+Consistent teal actions, cards and status badges support scanning. The rehearsal and simulator warnings are prominent. Operations presents risk-first metrics and a queue; the case summary names the next action. Compact density at this viewport competes with that hierarchy.
+Intake preserves verbatim evidence and warns rather than inventing a reporting clock when company receipt is unknown. Batch reconciliation and specific quarantine errors help explain processing. Duplicate review shows weighted evidence side by side and states that the score is not a probability.
+Pending triage search for IN-000011 returned one row; a nonmatching query showed an empty state. Historical SOH-000020 linked to source IN-000054; its gateway showed EXP-000007 with an accepted simulator ACK, and View XML expanded inline. Case history records actors, times and signed stages. These checks trace existing artifacts, not a fresh lifecycle execution.
+
+NEXT VALIDATION
+In an isolated synthetic test, replay valid and malformed import, quarantine/retry, triage, duplicate decision, case and medical review, signatures, export and ACK failure/retry across roles. Verify matching case links, completed-clock labels, keyboard use and responsive widths. A simulator ACK is not a regulatory submission.
