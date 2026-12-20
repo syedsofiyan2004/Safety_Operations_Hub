@@ -1,0 +1,4146 @@
+{
+  "records": [
+    {
+      "source_id": "V4-010",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "V4-011",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "V4-020",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "V4-021",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "V4-030",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "V4-031",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "V4-040",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "V4-041",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "V4-050",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "V4-051",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "V4-060",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "V4-061",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "V4-070",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "V4-071",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "V4-080",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "V4-081",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "V4-090",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "V4-091",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "V4-100",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "V4-101",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "V4-110",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "V4-111",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "V4-120",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "V4-121",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "V4-N01",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": false
+      },
+      "signal": false
+    },
+    {
+      "source_id": "V4-N02",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": false
+      },
+      "signal": false
+    },
+    {
+      "source_id": "V4-N03",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "V4-N04",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "V4-N05",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "V4-N06",
+      "criteria": {
+        "patient": false,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": false
+    },
+    {
+      "source_id": "V4-N07",
+      "criteria": {
+        "patient": false,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": false
+    },
+    {
+      "source_id": "V4-N08",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "V4-N09",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "V4-N10",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": false
+      },
+      "signal": false
+    },
+    {
+      "source_id": "V4-N11",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": true
+      },
+      "signal": true
+    },
+    {
+      "source_id": "V4-N12",
+      "criteria": {
+        "patient": true,
+        "reporter": true,
+        "suspect_product": true,
+        "adverse_event": false
+      },
+      "signal": false
+    }
+  ],
+  "pairs": [
+    {
+      "left": "V4-010",
+      "right": "V4-011",
+      "same_case": true,
+      "stratum": "multilingual_same_episode"
+    },
+    {
+      "left": "V4-010",
+      "right": "V4-020",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-010",
+      "right": "V4-021",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-010",
+      "right": "V4-030",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-010",
+      "right": "V4-031",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-010",
+      "right": "V4-040",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-010",
+      "right": "V4-041",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-010",
+      "right": "V4-050",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-010",
+      "right": "V4-051",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-010",
+      "right": "V4-060",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-010",
+      "right": "V4-061",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-010",
+      "right": "V4-070",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-010",
+      "right": "V4-071",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-010",
+      "right": "V4-080",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-010",
+      "right": "V4-081",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-010",
+      "right": "V4-090",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-010",
+      "right": "V4-091",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-010",
+      "right": "V4-100",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-010",
+      "right": "V4-101",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-010",
+      "right": "V4-110",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-010",
+      "right": "V4-111",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-010",
+      "right": "V4-120",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-010",
+      "right": "V4-121",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-010",
+      "right": "V4-N01",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-010",
+      "right": "V4-N02",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-010",
+      "right": "V4-N03",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-010",
+      "right": "V4-N04",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-010",
+      "right": "V4-N05",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-010",
+      "right": "V4-N06",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-010",
+      "right": "V4-N07",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-010",
+      "right": "V4-N08",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-010",
+      "right": "V4-N09",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-010",
+      "right": "V4-N10",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-010",
+      "right": "V4-N11",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-010",
+      "right": "V4-N12",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-011",
+      "right": "V4-020",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-011",
+      "right": "V4-021",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-011",
+      "right": "V4-030",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-011",
+      "right": "V4-031",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-011",
+      "right": "V4-040",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-011",
+      "right": "V4-041",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-011",
+      "right": "V4-050",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-011",
+      "right": "V4-051",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-011",
+      "right": "V4-060",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-011",
+      "right": "V4-061",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-011",
+      "right": "V4-070",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-011",
+      "right": "V4-071",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-011",
+      "right": "V4-080",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-011",
+      "right": "V4-081",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-011",
+      "right": "V4-090",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-011",
+      "right": "V4-091",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-011",
+      "right": "V4-100",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-011",
+      "right": "V4-101",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-011",
+      "right": "V4-110",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-011",
+      "right": "V4-111",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-011",
+      "right": "V4-120",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-011",
+      "right": "V4-121",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-011",
+      "right": "V4-N01",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-011",
+      "right": "V4-N02",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-011",
+      "right": "V4-N03",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-011",
+      "right": "V4-N04",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-011",
+      "right": "V4-N05",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-011",
+      "right": "V4-N06",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-011",
+      "right": "V4-N07",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-011",
+      "right": "V4-N08",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-011",
+      "right": "V4-N09",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-011",
+      "right": "V4-N10",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-011",
+      "right": "V4-N11",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-011",
+      "right": "V4-N12",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-020",
+      "right": "V4-021",
+      "same_case": true,
+      "stratum": "multilingual_same_episode"
+    },
+    {
+      "left": "V4-020",
+      "right": "V4-030",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-020",
+      "right": "V4-031",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-020",
+      "right": "V4-040",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-020",
+      "right": "V4-041",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-020",
+      "right": "V4-050",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-020",
+      "right": "V4-051",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-020",
+      "right": "V4-060",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-020",
+      "right": "V4-061",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-020",
+      "right": "V4-070",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-020",
+      "right": "V4-071",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-020",
+      "right": "V4-080",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-020",
+      "right": "V4-081",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-020",
+      "right": "V4-090",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-020",
+      "right": "V4-091",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-020",
+      "right": "V4-100",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-020",
+      "right": "V4-101",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-020",
+      "right": "V4-110",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-020",
+      "right": "V4-111",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-020",
+      "right": "V4-120",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-020",
+      "right": "V4-121",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-020",
+      "right": "V4-N01",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-020",
+      "right": "V4-N02",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-020",
+      "right": "V4-N03",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-020",
+      "right": "V4-N04",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-020",
+      "right": "V4-N05",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-020",
+      "right": "V4-N06",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-020",
+      "right": "V4-N07",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-020",
+      "right": "V4-N08",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-020",
+      "right": "V4-N09",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-020",
+      "right": "V4-N10",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-020",
+      "right": "V4-N11",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-020",
+      "right": "V4-N12",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-021",
+      "right": "V4-030",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-021",
+      "right": "V4-031",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-021",
+      "right": "V4-040",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-021",
+      "right": "V4-041",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-021",
+      "right": "V4-050",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-021",
+      "right": "V4-051",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-021",
+      "right": "V4-060",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-021",
+      "right": "V4-061",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-021",
+      "right": "V4-070",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-021",
+      "right": "V4-071",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-021",
+      "right": "V4-080",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-021",
+      "right": "V4-081",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-021",
+      "right": "V4-090",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-021",
+      "right": "V4-091",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-021",
+      "right": "V4-100",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-021",
+      "right": "V4-101",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-021",
+      "right": "V4-110",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-021",
+      "right": "V4-111",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-021",
+      "right": "V4-120",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-021",
+      "right": "V4-121",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-021",
+      "right": "V4-N01",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-021",
+      "right": "V4-N02",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-021",
+      "right": "V4-N03",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-021",
+      "right": "V4-N04",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-021",
+      "right": "V4-N05",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-021",
+      "right": "V4-N06",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-021",
+      "right": "V4-N07",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-021",
+      "right": "V4-N08",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-021",
+      "right": "V4-N09",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-021",
+      "right": "V4-N10",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-021",
+      "right": "V4-N11",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-021",
+      "right": "V4-N12",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-030",
+      "right": "V4-031",
+      "same_case": true,
+      "stratum": "multilingual_same_episode"
+    },
+    {
+      "left": "V4-030",
+      "right": "V4-040",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-030",
+      "right": "V4-041",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-030",
+      "right": "V4-050",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-030",
+      "right": "V4-051",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-030",
+      "right": "V4-060",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-030",
+      "right": "V4-061",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-030",
+      "right": "V4-070",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-030",
+      "right": "V4-071",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-030",
+      "right": "V4-080",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-030",
+      "right": "V4-081",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-030",
+      "right": "V4-090",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-030",
+      "right": "V4-091",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-030",
+      "right": "V4-100",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-030",
+      "right": "V4-101",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-030",
+      "right": "V4-110",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-030",
+      "right": "V4-111",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-030",
+      "right": "V4-120",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-030",
+      "right": "V4-121",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-030",
+      "right": "V4-N01",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-030",
+      "right": "V4-N02",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-030",
+      "right": "V4-N03",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-030",
+      "right": "V4-N04",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-030",
+      "right": "V4-N05",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-030",
+      "right": "V4-N06",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-030",
+      "right": "V4-N07",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-030",
+      "right": "V4-N08",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-030",
+      "right": "V4-N09",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-030",
+      "right": "V4-N10",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-030",
+      "right": "V4-N11",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-030",
+      "right": "V4-N12",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-031",
+      "right": "V4-040",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-031",
+      "right": "V4-041",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-031",
+      "right": "V4-050",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-031",
+      "right": "V4-051",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-031",
+      "right": "V4-060",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-031",
+      "right": "V4-061",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-031",
+      "right": "V4-070",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-031",
+      "right": "V4-071",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-031",
+      "right": "V4-080",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-031",
+      "right": "V4-081",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-031",
+      "right": "V4-090",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-031",
+      "right": "V4-091",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-031",
+      "right": "V4-100",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-031",
+      "right": "V4-101",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-031",
+      "right": "V4-110",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-031",
+      "right": "V4-111",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-031",
+      "right": "V4-120",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-031",
+      "right": "V4-121",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-031",
+      "right": "V4-N01",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-031",
+      "right": "V4-N02",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-031",
+      "right": "V4-N03",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-031",
+      "right": "V4-N04",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-031",
+      "right": "V4-N05",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-031",
+      "right": "V4-N06",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-031",
+      "right": "V4-N07",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-031",
+      "right": "V4-N08",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-031",
+      "right": "V4-N09",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-031",
+      "right": "V4-N10",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-031",
+      "right": "V4-N11",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-031",
+      "right": "V4-N12",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-040",
+      "right": "V4-041",
+      "same_case": true,
+      "stratum": "multilingual_same_episode"
+    },
+    {
+      "left": "V4-040",
+      "right": "V4-050",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-040",
+      "right": "V4-051",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-040",
+      "right": "V4-060",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-040",
+      "right": "V4-061",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-040",
+      "right": "V4-070",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-040",
+      "right": "V4-071",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-040",
+      "right": "V4-080",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-040",
+      "right": "V4-081",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-040",
+      "right": "V4-090",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-040",
+      "right": "V4-091",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-040",
+      "right": "V4-100",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-040",
+      "right": "V4-101",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-040",
+      "right": "V4-110",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-040",
+      "right": "V4-111",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-040",
+      "right": "V4-120",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-040",
+      "right": "V4-121",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-040",
+      "right": "V4-N01",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-040",
+      "right": "V4-N02",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-040",
+      "right": "V4-N03",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-040",
+      "right": "V4-N04",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-040",
+      "right": "V4-N05",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-040",
+      "right": "V4-N06",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-040",
+      "right": "V4-N07",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-040",
+      "right": "V4-N08",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-040",
+      "right": "V4-N09",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-040",
+      "right": "V4-N10",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-040",
+      "right": "V4-N11",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-040",
+      "right": "V4-N12",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-041",
+      "right": "V4-050",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-041",
+      "right": "V4-051",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-041",
+      "right": "V4-060",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-041",
+      "right": "V4-061",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-041",
+      "right": "V4-070",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-041",
+      "right": "V4-071",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-041",
+      "right": "V4-080",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-041",
+      "right": "V4-081",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-041",
+      "right": "V4-090",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-041",
+      "right": "V4-091",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-041",
+      "right": "V4-100",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-041",
+      "right": "V4-101",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-041",
+      "right": "V4-110",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-041",
+      "right": "V4-111",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-041",
+      "right": "V4-120",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-041",
+      "right": "V4-121",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-041",
+      "right": "V4-N01",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-041",
+      "right": "V4-N02",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-041",
+      "right": "V4-N03",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-041",
+      "right": "V4-N04",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-041",
+      "right": "V4-N05",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-041",
+      "right": "V4-N06",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-041",
+      "right": "V4-N07",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-041",
+      "right": "V4-N08",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-041",
+      "right": "V4-N09",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-041",
+      "right": "V4-N10",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-041",
+      "right": "V4-N11",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-041",
+      "right": "V4-N12",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-050",
+      "right": "V4-051",
+      "same_case": true,
+      "stratum": "multilingual_same_episode"
+    },
+    {
+      "left": "V4-050",
+      "right": "V4-060",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-050",
+      "right": "V4-061",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-050",
+      "right": "V4-070",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-050",
+      "right": "V4-071",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-050",
+      "right": "V4-080",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-050",
+      "right": "V4-081",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-050",
+      "right": "V4-090",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-050",
+      "right": "V4-091",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-050",
+      "right": "V4-100",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-050",
+      "right": "V4-101",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-050",
+      "right": "V4-110",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-050",
+      "right": "V4-111",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-050",
+      "right": "V4-120",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-050",
+      "right": "V4-121",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-050",
+      "right": "V4-N01",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-050",
+      "right": "V4-N02",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-050",
+      "right": "V4-N03",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-050",
+      "right": "V4-N04",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-050",
+      "right": "V4-N05",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-050",
+      "right": "V4-N06",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-050",
+      "right": "V4-N07",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-050",
+      "right": "V4-N08",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-050",
+      "right": "V4-N09",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-050",
+      "right": "V4-N10",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-050",
+      "right": "V4-N11",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-050",
+      "right": "V4-N12",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-051",
+      "right": "V4-060",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-051",
+      "right": "V4-061",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-051",
+      "right": "V4-070",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-051",
+      "right": "V4-071",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-051",
+      "right": "V4-080",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-051",
+      "right": "V4-081",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-051",
+      "right": "V4-090",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-051",
+      "right": "V4-091",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-051",
+      "right": "V4-100",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-051",
+      "right": "V4-101",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-051",
+      "right": "V4-110",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-051",
+      "right": "V4-111",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-051",
+      "right": "V4-120",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-051",
+      "right": "V4-121",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-051",
+      "right": "V4-N01",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-051",
+      "right": "V4-N02",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-051",
+      "right": "V4-N03",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-051",
+      "right": "V4-N04",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-051",
+      "right": "V4-N05",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-051",
+      "right": "V4-N06",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-051",
+      "right": "V4-N07",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-051",
+      "right": "V4-N08",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-051",
+      "right": "V4-N09",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-051",
+      "right": "V4-N10",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-051",
+      "right": "V4-N11",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-051",
+      "right": "V4-N12",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-060",
+      "right": "V4-061",
+      "same_case": true,
+      "stratum": "multilingual_same_episode"
+    },
+    {
+      "left": "V4-060",
+      "right": "V4-070",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-060",
+      "right": "V4-071",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-060",
+      "right": "V4-080",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-060",
+      "right": "V4-081",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-060",
+      "right": "V4-090",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-060",
+      "right": "V4-091",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-060",
+      "right": "V4-100",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-060",
+      "right": "V4-101",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-060",
+      "right": "V4-110",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-060",
+      "right": "V4-111",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-060",
+      "right": "V4-120",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-060",
+      "right": "V4-121",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-060",
+      "right": "V4-N01",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-060",
+      "right": "V4-N02",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-060",
+      "right": "V4-N03",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-060",
+      "right": "V4-N04",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-060",
+      "right": "V4-N05",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-060",
+      "right": "V4-N06",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-060",
+      "right": "V4-N07",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-060",
+      "right": "V4-N08",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-060",
+      "right": "V4-N09",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-060",
+      "right": "V4-N10",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-060",
+      "right": "V4-N11",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-060",
+      "right": "V4-N12",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-061",
+      "right": "V4-070",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-061",
+      "right": "V4-071",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-061",
+      "right": "V4-080",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-061",
+      "right": "V4-081",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-061",
+      "right": "V4-090",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-061",
+      "right": "V4-091",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-061",
+      "right": "V4-100",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-061",
+      "right": "V4-101",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-061",
+      "right": "V4-110",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-061",
+      "right": "V4-111",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-061",
+      "right": "V4-120",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-061",
+      "right": "V4-121",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-061",
+      "right": "V4-N01",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-061",
+      "right": "V4-N02",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-061",
+      "right": "V4-N03",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-061",
+      "right": "V4-N04",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-061",
+      "right": "V4-N05",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-061",
+      "right": "V4-N06",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-061",
+      "right": "V4-N07",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-061",
+      "right": "V4-N08",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-061",
+      "right": "V4-N09",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-061",
+      "right": "V4-N10",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-061",
+      "right": "V4-N11",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-061",
+      "right": "V4-N12",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-070",
+      "right": "V4-071",
+      "same_case": true,
+      "stratum": "multilingual_same_episode"
+    },
+    {
+      "left": "V4-070",
+      "right": "V4-080",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-070",
+      "right": "V4-081",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-070",
+      "right": "V4-090",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-070",
+      "right": "V4-091",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-070",
+      "right": "V4-100",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-070",
+      "right": "V4-101",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-070",
+      "right": "V4-110",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-070",
+      "right": "V4-111",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-070",
+      "right": "V4-120",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-070",
+      "right": "V4-121",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-070",
+      "right": "V4-N01",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-070",
+      "right": "V4-N02",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-070",
+      "right": "V4-N03",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-070",
+      "right": "V4-N04",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-070",
+      "right": "V4-N05",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-070",
+      "right": "V4-N06",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-070",
+      "right": "V4-N07",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-070",
+      "right": "V4-N08",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-070",
+      "right": "V4-N09",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-070",
+      "right": "V4-N10",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-070",
+      "right": "V4-N11",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-070",
+      "right": "V4-N12",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-071",
+      "right": "V4-080",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-071",
+      "right": "V4-081",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-071",
+      "right": "V4-090",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-071",
+      "right": "V4-091",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-071",
+      "right": "V4-100",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-071",
+      "right": "V4-101",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-071",
+      "right": "V4-110",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-071",
+      "right": "V4-111",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-071",
+      "right": "V4-120",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-071",
+      "right": "V4-121",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-071",
+      "right": "V4-N01",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-071",
+      "right": "V4-N02",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-071",
+      "right": "V4-N03",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-071",
+      "right": "V4-N04",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-071",
+      "right": "V4-N05",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-071",
+      "right": "V4-N06",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-071",
+      "right": "V4-N07",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-071",
+      "right": "V4-N08",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-071",
+      "right": "V4-N09",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-071",
+      "right": "V4-N10",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-071",
+      "right": "V4-N11",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-071",
+      "right": "V4-N12",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-080",
+      "right": "V4-081",
+      "same_case": true,
+      "stratum": "multilingual_same_episode"
+    },
+    {
+      "left": "V4-080",
+      "right": "V4-090",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-080",
+      "right": "V4-091",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-080",
+      "right": "V4-100",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-080",
+      "right": "V4-101",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-080",
+      "right": "V4-110",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-080",
+      "right": "V4-111",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-080",
+      "right": "V4-120",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-080",
+      "right": "V4-121",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-080",
+      "right": "V4-N01",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-080",
+      "right": "V4-N02",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-080",
+      "right": "V4-N03",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-080",
+      "right": "V4-N04",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-080",
+      "right": "V4-N05",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-080",
+      "right": "V4-N06",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-080",
+      "right": "V4-N07",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-080",
+      "right": "V4-N08",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-080",
+      "right": "V4-N09",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-080",
+      "right": "V4-N10",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-080",
+      "right": "V4-N11",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-080",
+      "right": "V4-N12",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-081",
+      "right": "V4-090",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-081",
+      "right": "V4-091",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-081",
+      "right": "V4-100",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-081",
+      "right": "V4-101",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-081",
+      "right": "V4-110",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-081",
+      "right": "V4-111",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-081",
+      "right": "V4-120",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-081",
+      "right": "V4-121",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-081",
+      "right": "V4-N01",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-081",
+      "right": "V4-N02",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-081",
+      "right": "V4-N03",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-081",
+      "right": "V4-N04",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-081",
+      "right": "V4-N05",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-081",
+      "right": "V4-N06",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-081",
+      "right": "V4-N07",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-081",
+      "right": "V4-N08",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-081",
+      "right": "V4-N09",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-081",
+      "right": "V4-N10",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-081",
+      "right": "V4-N11",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-081",
+      "right": "V4-N12",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-090",
+      "right": "V4-091",
+      "same_case": true,
+      "stratum": "multilingual_same_episode"
+    },
+    {
+      "left": "V4-090",
+      "right": "V4-100",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-090",
+      "right": "V4-101",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-090",
+      "right": "V4-110",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-090",
+      "right": "V4-111",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-090",
+      "right": "V4-120",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-090",
+      "right": "V4-121",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-090",
+      "right": "V4-N01",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-090",
+      "right": "V4-N02",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-090",
+      "right": "V4-N03",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-090",
+      "right": "V4-N04",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-090",
+      "right": "V4-N05",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-090",
+      "right": "V4-N06",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-090",
+      "right": "V4-N07",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-090",
+      "right": "V4-N08",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-090",
+      "right": "V4-N09",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-090",
+      "right": "V4-N10",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-090",
+      "right": "V4-N11",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-090",
+      "right": "V4-N12",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-091",
+      "right": "V4-100",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-091",
+      "right": "V4-101",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-091",
+      "right": "V4-110",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-091",
+      "right": "V4-111",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-091",
+      "right": "V4-120",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-091",
+      "right": "V4-121",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-091",
+      "right": "V4-N01",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-091",
+      "right": "V4-N02",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-091",
+      "right": "V4-N03",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-091",
+      "right": "V4-N04",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-091",
+      "right": "V4-N05",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-091",
+      "right": "V4-N06",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-091",
+      "right": "V4-N07",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-091",
+      "right": "V4-N08",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-091",
+      "right": "V4-N09",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-091",
+      "right": "V4-N10",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-091",
+      "right": "V4-N11",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-091",
+      "right": "V4-N12",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-100",
+      "right": "V4-101",
+      "same_case": true,
+      "stratum": "multilingual_same_episode"
+    },
+    {
+      "left": "V4-100",
+      "right": "V4-110",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-100",
+      "right": "V4-111",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-100",
+      "right": "V4-120",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-100",
+      "right": "V4-121",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-100",
+      "right": "V4-N01",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-100",
+      "right": "V4-N02",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-100",
+      "right": "V4-N03",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-100",
+      "right": "V4-N04",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-100",
+      "right": "V4-N05",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-100",
+      "right": "V4-N06",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-100",
+      "right": "V4-N07",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-100",
+      "right": "V4-N08",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-100",
+      "right": "V4-N09",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-100",
+      "right": "V4-N10",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-100",
+      "right": "V4-N11",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-100",
+      "right": "V4-N12",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-101",
+      "right": "V4-110",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-101",
+      "right": "V4-111",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-101",
+      "right": "V4-120",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-101",
+      "right": "V4-121",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-101",
+      "right": "V4-N01",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-101",
+      "right": "V4-N02",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-101",
+      "right": "V4-N03",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-101",
+      "right": "V4-N04",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-101",
+      "right": "V4-N05",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-101",
+      "right": "V4-N06",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-101",
+      "right": "V4-N07",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-101",
+      "right": "V4-N08",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-101",
+      "right": "V4-N09",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-101",
+      "right": "V4-N10",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-101",
+      "right": "V4-N11",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-101",
+      "right": "V4-N12",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-110",
+      "right": "V4-111",
+      "same_case": true,
+      "stratum": "multilingual_same_episode"
+    },
+    {
+      "left": "V4-110",
+      "right": "V4-120",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-110",
+      "right": "V4-121",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-110",
+      "right": "V4-N01",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-110",
+      "right": "V4-N02",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-110",
+      "right": "V4-N03",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-110",
+      "right": "V4-N04",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-110",
+      "right": "V4-N05",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-110",
+      "right": "V4-N06",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-110",
+      "right": "V4-N07",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-110",
+      "right": "V4-N08",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-110",
+      "right": "V4-N09",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-110",
+      "right": "V4-N10",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-110",
+      "right": "V4-N11",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-110",
+      "right": "V4-N12",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-111",
+      "right": "V4-120",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-111",
+      "right": "V4-121",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-111",
+      "right": "V4-N01",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-111",
+      "right": "V4-N02",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-111",
+      "right": "V4-N03",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-111",
+      "right": "V4-N04",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-111",
+      "right": "V4-N05",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-111",
+      "right": "V4-N06",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-111",
+      "right": "V4-N07",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-111",
+      "right": "V4-N08",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-111",
+      "right": "V4-N09",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-111",
+      "right": "V4-N10",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-111",
+      "right": "V4-N11",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-111",
+      "right": "V4-N12",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-120",
+      "right": "V4-121",
+      "same_case": true,
+      "stratum": "multilingual_same_episode"
+    },
+    {
+      "left": "V4-120",
+      "right": "V4-N01",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-120",
+      "right": "V4-N02",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-120",
+      "right": "V4-N03",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-120",
+      "right": "V4-N04",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-120",
+      "right": "V4-N05",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-120",
+      "right": "V4-N06",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-120",
+      "right": "V4-N07",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-120",
+      "right": "V4-N08",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-120",
+      "right": "V4-N09",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-120",
+      "right": "V4-N10",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-120",
+      "right": "V4-N11",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-120",
+      "right": "V4-N12",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-121",
+      "right": "V4-N01",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-121",
+      "right": "V4-N02",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-121",
+      "right": "V4-N03",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-121",
+      "right": "V4-N04",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-121",
+      "right": "V4-N05",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-121",
+      "right": "V4-N06",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-121",
+      "right": "V4-N07",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-121",
+      "right": "V4-N08",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-121",
+      "right": "V4-N09",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-121",
+      "right": "V4-N10",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-121",
+      "right": "V4-N11",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-121",
+      "right": "V4-N12",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N01",
+      "right": "V4-N02",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N01",
+      "right": "V4-N03",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N01",
+      "right": "V4-N04",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N01",
+      "right": "V4-N05",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N01",
+      "right": "V4-N06",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N01",
+      "right": "V4-N07",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N01",
+      "right": "V4-N08",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N01",
+      "right": "V4-N09",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N01",
+      "right": "V4-N10",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N01",
+      "right": "V4-N11",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N01",
+      "right": "V4-N12",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N02",
+      "right": "V4-N03",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N02",
+      "right": "V4-N04",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N02",
+      "right": "V4-N05",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N02",
+      "right": "V4-N06",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N02",
+      "right": "V4-N07",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N02",
+      "right": "V4-N08",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N02",
+      "right": "V4-N09",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N02",
+      "right": "V4-N10",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N02",
+      "right": "V4-N11",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N02",
+      "right": "V4-N12",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N03",
+      "right": "V4-N04",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N03",
+      "right": "V4-N05",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N03",
+      "right": "V4-N06",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N03",
+      "right": "V4-N07",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N03",
+      "right": "V4-N08",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N03",
+      "right": "V4-N09",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N03",
+      "right": "V4-N10",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N03",
+      "right": "V4-N11",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N03",
+      "right": "V4-N12",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N04",
+      "right": "V4-N05",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N04",
+      "right": "V4-N06",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N04",
+      "right": "V4-N07",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N04",
+      "right": "V4-N08",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N04",
+      "right": "V4-N09",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N04",
+      "right": "V4-N10",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N04",
+      "right": "V4-N11",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N04",
+      "right": "V4-N12",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N05",
+      "right": "V4-N06",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N05",
+      "right": "V4-N07",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N05",
+      "right": "V4-N08",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N05",
+      "right": "V4-N09",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N05",
+      "right": "V4-N10",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N05",
+      "right": "V4-N11",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N05",
+      "right": "V4-N12",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N06",
+      "right": "V4-N07",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N06",
+      "right": "V4-N08",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N06",
+      "right": "V4-N09",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N06",
+      "right": "V4-N10",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N06",
+      "right": "V4-N11",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N06",
+      "right": "V4-N12",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N07",
+      "right": "V4-N08",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N07",
+      "right": "V4-N09",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N07",
+      "right": "V4-N10",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N07",
+      "right": "V4-N11",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N07",
+      "right": "V4-N12",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N08",
+      "right": "V4-N09",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N08",
+      "right": "V4-N10",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N08",
+      "right": "V4-N11",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N08",
+      "right": "V4-N12",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N09",
+      "right": "V4-N10",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N09",
+      "right": "V4-N11",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N09",
+      "right": "V4-N12",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N10",
+      "right": "V4-N11",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N10",
+      "right": "V4-N12",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    },
+    {
+      "left": "V4-N11",
+      "right": "V4-N12",
+      "same_case": false,
+      "stratum": "intentionally_distinct_or_identity_unestablished"
+    }
+  ]
+}

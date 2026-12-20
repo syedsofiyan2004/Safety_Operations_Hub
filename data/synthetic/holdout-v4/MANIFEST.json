@@ -1,0 +1,15 @@
+{
+  "dataset": "synthetic-holdout-v4",
+  "frozen": true,
+  "authorship": "Separately authored by a Codex agent without inspecting application code, evaluation results, or existing datasets. Not independent clinical validation.",
+  "record_count": 36,
+  "pair_count": 630,
+  "positive_pairs": 12,
+  "negative_pairs": 618,
+  "uncertainty": "The two anonymous reports are observationally indistinguishable on event/product/onset. Their false pair means duplicate identity is not established, not proof of different real people. They are intentionally not assigned a shared case. Other records use explicit identities, distinct episodes, denied events or distinct report contexts.",
+  "label_semantics": "signal is completeness of the four intake criteria, not clinical causality. Pair false includes no affirmative adverse-event case and insufficient patient identity. All unordered pairs are labeled.",
+  "files": {
+    "inputs.jsonl": "920f29722fe5c25bcb9f9280868f98e187a6aaf585be7e6b45d3bb19f26dbf0c",
+    "labels.json": "5c3b13143b39d5cbe7349873fdf99f99dc3952999259e2025c44028d73edb515"
+  }
+}
