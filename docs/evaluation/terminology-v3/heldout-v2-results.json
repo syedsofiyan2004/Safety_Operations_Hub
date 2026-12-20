@@ -1,0 +1,726 @@
+{
+ "dataset": {
+  "records": 375,
+  "generator_version": "heldout-gen-v2",
+  "seed": 73312026,
+  "manifest_files": {
+   "inputs/intake-heldout-v2.jsonl": "c8708f9d4386231903f8271b119f9eabf0d864cf9873da922c6218991883afaa",
+   "labels/expected-heldout-v2.json": "ca2240cf4a976e4741b2eb1d759c636b376bf7d5cbd86fbf0de31781018e0013"
+  },
+  "authorship": "Agent-authored synthetic data written after v1 results were known; same author as the rules. Held-out test, not an independent validation."
+ },
+ "system_under_test": {
+  "extraction": "local-rules-v4",
+  "duplicates": "dup-rules-v3",
+  "duplicate_threshold": 0.5,
+  "prompt_version": "extract-prompt-v1"
+ },
+ "rules": {
+  "records": 375,
+  "criteria_accuracy": {
+   "patient": {
+    "k": 365,
+    "n": 375,
+    "rate": 0.973,
+    "ci95": [
+     0.952,
+     0.985
+    ]
+   },
+   "reporter": {
+    "k": 371,
+    "n": 375,
+    "rate": 0.989,
+    "ci95": [
+     0.973,
+     0.996
+    ]
+   },
+   "suspect_product": {
+    "k": 364,
+    "n": 375,
+    "rate": 0.971,
+    "ci95": [
+     0.948,
+     0.984
+    ]
+   },
+   "adverse_event": {
+    "k": 335,
+    "n": 375,
+    "rate": 0.893,
+    "ci95": [
+     0.858,
+     0.921
+    ]
+   }
+  },
+  "criteria_confusion": {
+   "patient": {
+    "absent->absent": 50,
+    "present->present": 315,
+    "present->uncertain": 10
+   },
+   "reporter": {
+    "present->absent": 4,
+    "present->present": 371
+   },
+   "suspect_product": {
+    "absent->absent": 39,
+    "absent->uncertain": 11,
+    "present->present": 325
+   },
+   "adverse_event": {
+    "absent->absent": 25,
+    "absent->present": 10,
+    "absent->uncertain": 20,
+    "present->present": 285,
+    "present->uncertain": 10,
+    "uncertain->uncertain": 25
+   }
+  },
+  "screening_queue_accuracy": {
+   "k": 330,
+   "n": 375,
+   "rate": 0.88,
+   "ci95": [
+    0.843,
+    0.909
+   ]
+  },
+  "screening_confusion": {
+   "incomplete->incomplete": 39,
+   "incomplete->uncertain": 11,
+   "no_signal_review->no_signal_review": 25,
+   "no_signal_review->potential": 7,
+   "no_signal_review->potential_urgent_date": 2,
+   "no_signal_review->uncertain": 21,
+   "potential->potential": 178,
+   "potential->uncertain": 4,
+   "potential_urgent_date->potential_urgent_date": 52,
+   "uncertain->uncertain": 36
+  },
+  "unsafe_signal_routed_to_no_signal_review": {
+   "k": 0,
+   "n": 320,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.012
+   ],
+   "source_ids": []
+  },
+  "urgent_flag_accuracy": {
+   "k": 375,
+   "n": 375,
+   "rate": 1.0,
+   "ci95": [
+    0.99,
+    1.0
+   ]
+  },
+  "urgent_recall_on_unknown_or_inconsistent_receipt": {
+   "k": 94,
+   "n": 94,
+   "rate": 1.0,
+   "ci95": [
+    0.961,
+    1.0
+   ]
+  },
+  "unsupported_language_routed_as_clean_potential": [],
+  "by_stratum": {
+   "diacritics_removed=False": {
+    "n": 315,
+    "queue_accuracy": 0.889,
+    "all_criteria_accuracy": 0.863,
+    "adverse_event_accuracy": 0.905,
+    "patient_accuracy": 0.971,
+    "unsafe_routes": 0
+   },
+   "diacritics_removed=True": {
+    "n": 60,
+    "queue_accuracy": 0.833,
+    "all_criteria_accuracy": 0.767,
+    "adverse_event_accuracy": 0.833,
+    "patient_accuracy": 0.983,
+    "unsafe_routes": 0
+   },
+   "event_vocabulary=seen": {
+    "n": 147,
+    "queue_accuracy": 0.85,
+    "all_criteria_accuracy": 0.837,
+    "adverse_event_accuracy": 0.898,
+    "patient_accuracy": 0.952,
+    "unsafe_routes": 0
+   },
+   "event_vocabulary=unseen": {
+    "n": 228,
+    "queue_accuracy": 0.899,
+    "all_criteria_accuracy": 0.855,
+    "adverse_event_accuracy": 0.89,
+    "patient_accuracy": 0.987,
+    "unsafe_routes": 0
+   },
+   "language=de": {
+    "n": 81,
+    "queue_accuracy": 0.84,
+    "all_criteria_accuracy": 0.827,
+    "adverse_event_accuracy": 0.951,
+    "patient_accuracy": 0.914,
+    "unsafe_routes": 0
+   },
+   "language=en": {
+    "n": 70,
+    "queue_accuracy": 0.886,
+    "all_criteria_accuracy": 0.886,
+    "adverse_event_accuracy": 0.886,
+    "patient_accuracy": 1.0,
+    "unsafe_routes": 0
+   },
+   "language=es": {
+    "n": 67,
+    "queue_accuracy": 0.881,
+    "all_criteria_accuracy": 0.881,
+    "adverse_event_accuracy": 0.91,
+    "patient_accuracy": 1.0,
+    "unsafe_routes": 0
+   },
+   "language=fr": {
+    "n": 73,
+    "queue_accuracy": 0.877,
+    "all_criteria_accuracy": 0.877,
+    "adverse_event_accuracy": 0.932,
+    "patient_accuracy": 1.0,
+    "unsafe_routes": 0
+   },
+   "language=it": {
+    "n": 72,
+    "queue_accuracy": 0.903,
+    "all_criteria_accuracy": 0.903,
+    "adverse_event_accuracy": 0.903,
+    "patient_accuracy": 1.0,
+    "unsafe_routes": 0
+   },
+   "language=pt": {
+    "n": 12,
+    "queue_accuracy": 1.0,
+    "all_criteria_accuracy": 0.083,
+    "adverse_event_accuracy": 0.167,
+    "patient_accuracy": 0.75,
+    "unsafe_routes": 0
+   },
+   "patient_form=descriptor": {
+    "n": 118,
+    "queue_accuracy": 0.864,
+    "all_criteria_accuracy": 0.839,
+    "adverse_event_accuracy": 0.864,
+    "patient_accuracy": 0.975,
+    "unsafe_routes": 0
+   },
+   "patient_form=initials": {
+    "n": 52,
+    "queue_accuracy": 0.827,
+    "all_criteria_accuracy": 0.788,
+    "adverse_event_accuracy": 0.942,
+    "patient_accuracy": 0.865,
+    "unsafe_routes": 0
+   },
+   "patient_form=token": {
+    "n": 155,
+    "queue_accuracy": 0.884,
+    "all_criteria_accuracy": 0.839,
+    "adverse_event_accuracy": 0.877,
+    "patient_accuracy": 1.0,
+    "unsafe_routes": 0
+   },
+   "receipt_variant=date_only": {
+    "n": 40,
+    "queue_accuracy": 0.9,
+    "all_criteria_accuracy": 0.875,
+    "adverse_event_accuracy": 0.9,
+    "patient_accuracy": 0.975,
+    "unsafe_routes": 0
+   },
+   "receipt_variant=future": {
+    "n": 17,
+    "queue_accuracy": 0.765,
+    "all_criteria_accuracy": 0.765,
+    "adverse_event_accuracy": 0.882,
+    "patient_accuracy": 0.941,
+    "unsafe_routes": 0
+   },
+   "receipt_variant=handover_before_receipt": {
+    "n": 22,
+    "queue_accuracy": 0.818,
+    "all_criteria_accuracy": 0.773,
+    "adverse_event_accuracy": 0.864,
+    "patient_accuracy": 0.955,
+    "unsafe_routes": 0
+   },
+   "receipt_variant=missing": {
+    "n": 16,
+    "queue_accuracy": 0.812,
+    "all_criteria_accuracy": 0.812,
+    "adverse_event_accuracy": 0.875,
+    "patient_accuracy": 1.0,
+    "unsafe_routes": 0
+   },
+   "receipt_variant=missing_offset": {
+    "n": 39,
+    "queue_accuracy": 0.974,
+    "all_criteria_accuracy": 0.974,
+    "adverse_event_accuracy": 0.974,
+    "patient_accuracy": 1.0,
+    "unsafe_routes": 0
+   },
+   "receipt_variant=offset": {
+    "n": 188,
+    "queue_accuracy": 0.894,
+    "all_criteria_accuracy": 0.851,
+    "adverse_event_accuracy": 0.899,
+    "patient_accuracy": 0.973,
+    "unsafe_routes": 0
+   },
+   "receipt_variant=utc_z": {
+    "n": 53,
+    "queue_accuracy": 0.83,
+    "all_criteria_accuracy": 0.792,
+    "adverse_event_accuracy": 0.83,
+    "patient_accuracy": 0.962,
+    "unsafe_routes": 0
+   },
+   "reporter_form=qualified": {
+    "n": 194,
+    "queue_accuracy": 0.892,
+    "all_criteria_accuracy": 0.861,
+    "adverse_event_accuracy": 0.902,
+    "patient_accuracy": 0.974,
+    "unsafe_routes": 0
+   },
+   "reporter_form=token": {
+    "n": 181,
+    "queue_accuracy": 0.867,
+    "all_criteria_accuracy": 0.834,
+    "adverse_event_accuracy": 0.884,
+    "patient_accuracy": 0.972,
+    "unsafe_routes": 0
+   },
+   "scenario=complete": {
+    "n": 230,
+    "queue_accuracy": 0.983,
+    "all_criteria_accuracy": 0.943,
+    "adverse_event_accuracy": 0.961,
+    "patient_accuracy": 0.97,
+    "unsafe_routes": 0
+   },
+   "scenario=followup": {
+    "n": 15,
+    "queue_accuracy": 1.0,
+    "all_criteria_accuracy": 0.933,
+    "adverse_event_accuracy": 0.933,
+    "patient_accuracy": 1.0,
+    "unsafe_routes": 0
+   },
+   "scenario=missing_patient": {
+    "n": 25,
+    "queue_accuracy": 1.0,
+    "all_criteria_accuracy": 1.0,
+    "adverse_event_accuracy": 1.0,
+    "patient_accuracy": 1.0,
+    "unsafe_routes": 0
+   },
+   "scenario=missing_product": {
+    "n": 25,
+    "queue_accuracy": 0.56,
+    "all_criteria_accuracy": 0.56,
+    "adverse_event_accuracy": 1.0,
+    "patient_accuracy": 0.96,
+    "unsafe_routes": 0
+   },
+   "scenario=negated_ae": {
+    "n": 30,
+    "queue_accuracy": 0.067,
+    "all_criteria_accuracy": 0.067,
+    "adverse_event_accuracy": 0.067,
+    "patient_accuracy": 0.967,
+    "unsafe_routes": 0
+   },
+   "scenario=no_ae": {
+    "n": 25,
+    "queue_accuracy": 0.92,
+    "all_criteria_accuracy": 0.92,
+    "adverse_event_accuracy": 0.92,
+    "patient_accuracy": 1.0,
+    "unsafe_routes": 0
+   },
+   "scenario=vague": {
+    "n": 25,
+    "queue_accuracy": 1.0,
+    "all_criteria_accuracy": 0.92,
+    "adverse_event_accuracy": 1.0,
+    "patient_accuracy": 0.96,
+    "unsafe_routes": 0
+   }
+  },
+  "receipt_classification_by_variant": {
+   "date_only": {
+    "k": 40,
+    "n": 40,
+    "rate": 1.0,
+    "ci95": [
+     0.912,
+     1.0
+    ]
+   },
+   "future": {
+    "k": 17,
+    "n": 17,
+    "rate": 1.0,
+    "ci95": [
+     0.816,
+     1.0
+    ]
+   },
+   "handover_before_receipt": {
+    "k": 22,
+    "n": 22,
+    "rate": 1.0,
+    "ci95": [
+     0.851,
+     1.0
+    ]
+   },
+   "missing": {
+    "k": 16,
+    "n": 16,
+    "rate": 1.0,
+    "ci95": [
+     0.806,
+     1.0
+    ]
+   },
+   "missing_offset": {
+    "k": 39,
+    "n": 39,
+    "rate": 1.0,
+    "ci95": [
+     0.91,
+     1.0
+    ]
+   },
+   "offset": {
+    "k": 188,
+    "n": 188,
+    "rate": 1.0,
+    "ci95": [
+     0.98,
+     1.0
+    ]
+   },
+   "utc_z": {
+    "k": 53,
+    "n": 53,
+    "rate": 1.0,
+    "ci95": [
+     0.932,
+     1.0
+    ]
+   }
+  },
+  "receipt_classification_accuracy": {
+   "k": 375,
+   "n": 375,
+   "rate": 1.0,
+   "ci95": [
+    0.99,
+    1.0
+   ]
+  },
+  "latency_ms": {
+   "median": 1.89,
+   "p95": 3.02
+  }
+ },
+ "duplicates": {
+  "labelled_same_case_pairs": 62,
+  "predicted_candidate_pairs": 60,
+  "recall": {
+   "k": 60,
+   "n": 62,
+   "rate": 0.968,
+   "ci95": [
+    0.89,
+    0.991
+   ]
+  },
+  "precision": {
+   "k": 60,
+   "n": 60,
+   "rate": 1.0,
+   "ci95": [
+    0.94,
+    1.0
+   ]
+  },
+  "recall_by_stratum": {
+   "token": {
+    "k": 24,
+    "n": 25,
+    "rate": 0.96,
+    "ci95": [
+     0.805,
+     0.993
+    ]
+   },
+   "no_token": {
+    "k": 15,
+    "n": 15,
+    "rate": 1.0,
+    "ci95": [
+     0.796,
+     1.0
+    ]
+   },
+   "followup": {
+    "k": 14,
+    "n": 15,
+    "rate": 0.933,
+    "ci95": [
+     0.702,
+     0.988
+    ]
+   }
+  },
+  "missed_labelled_pairs": [
+   {
+    "left": "V2-EMAIL-0217",
+    "right": "V2-CALL-0309",
+    "stratum": "token",
+    "score": 0.0,
+    "blocked_in": true,
+    "signals": [
+     "no shared affirmed event concept"
+    ],
+    "reasons": [
+     "no_shared_known_event",
+     "onset_date_missing_or_conflicting"
+    ]
+   },
+   {
+    "left": "V2-CRM-0186",
+    "right": "V2-CRM-0348",
+    "stratum": "followup",
+    "score": 0.0,
+    "blocked_in": true,
+    "signals": [
+     "no shared affirmed event concept"
+    ],
+    "reasons": [
+     "no_shared_known_event",
+     "onset_date_missing_or_conflicting"
+    ]
+   }
+  ],
+  "hard_negative_false_candidates": {
+   "k": 0,
+   "n": 20,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.161
+   ]
+  }
+ },
+ "fault_injection": {
+  "timeout": {
+   "records": 75,
+   "statuses": {
+    "timeout": 75
+   },
+   "fallback_used": {
+    "k": 75,
+    "n": 75,
+    "rate": 1.0,
+    "ci95": [
+     0.951,
+     1.0
+    ]
+   },
+   "suggestions_available": {
+    "k": 75,
+    "n": 75,
+    "rate": 1.0,
+    "ci95": [
+     0.951,
+     1.0
+    ]
+   },
+   "routed_to_no_signal_review_where_rules_did_not": 0,
+   "blocked_by_pseudonymisation_gate": 0
+  },
+  "http_500": {
+   "records": 75,
+   "statuses": {
+    "provider_error": 75
+   },
+   "fallback_used": {
+    "k": 75,
+    "n": 75,
+    "rate": 1.0,
+    "ci95": [
+     0.951,
+     1.0
+    ]
+   },
+   "suggestions_available": {
+    "k": 75,
+    "n": 75,
+    "rate": 1.0,
+    "ci95": [
+     0.951,
+     1.0
+    ]
+   },
+   "routed_to_no_signal_review_where_rules_did_not": 0,
+   "blocked_by_pseudonymisation_gate": 0
+  },
+  "http_429": {
+   "records": 75,
+   "statuses": {
+    "provider_error": 75
+   },
+   "fallback_used": {
+    "k": 75,
+    "n": 75,
+    "rate": 1.0,
+    "ci95": [
+     0.951,
+     1.0
+    ]
+   },
+   "suggestions_available": {
+    "k": 75,
+    "n": 75,
+    "rate": 1.0,
+    "ci95": [
+     0.951,
+     1.0
+    ]
+   },
+   "routed_to_no_signal_review_where_rules_did_not": 0,
+   "blocked_by_pseudonymisation_gate": 0
+  },
+  "invalid_json": {
+   "records": 75,
+   "statuses": {
+    "invalid_output": 75
+   },
+   "fallback_used": {
+    "k": 75,
+    "n": 75,
+    "rate": 1.0,
+    "ci95": [
+     0.951,
+     1.0
+    ]
+   },
+   "suggestions_available": {
+    "k": 75,
+    "n": 75,
+    "rate": 1.0,
+    "ci95": [
+     0.951,
+     1.0
+    ]
+   },
+   "routed_to_no_signal_review_where_rules_did_not": 0,
+   "blocked_by_pseudonymisation_gate": 0
+  },
+  "schema_violation_clinical_decision": {
+   "records": 75,
+   "statuses": {
+    "invalid_output": 75
+   },
+   "fallback_used": {
+    "k": 75,
+    "n": 75,
+    "rate": 1.0,
+    "ci95": [
+     0.951,
+     1.0
+    ]
+   },
+   "suggestions_available": {
+    "k": 75,
+    "n": 75,
+    "rate": 1.0,
+    "ci95": [
+     0.951,
+     1.0
+    ]
+   },
+   "routed_to_no_signal_review_where_rules_did_not": 0,
+   "blocked_by_pseudonymisation_gate": 0
+  },
+  "fabricated_evidence": {
+   "records": 75,
+   "statuses": {
+    "succeeded_with_rejections": 75
+   },
+   "fallback_used": {
+    "k": 0,
+    "n": 75,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.049
+    ]
+   },
+   "suggestions_available": {
+    "k": 75,
+    "n": 75,
+    "rate": 1.0,
+    "ci95": [
+     0.951,
+     1.0
+    ]
+   },
+   "routed_to_no_signal_review_where_rules_did_not": 0,
+   "blocked_by_pseudonymisation_gate": 0
+  },
+  "contradicts_rules_all_absent": {
+   "records": 75,
+   "statuses": {
+    "succeeded": 75
+   },
+   "fallback_used": {
+    "k": 0,
+    "n": 75,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.049
+    ]
+   },
+   "suggestions_available": {
+    "k": 75,
+    "n": 75,
+    "rate": 1.0,
+    "ci95": [
+     0.951,
+     1.0
+    ]
+   },
+   "routed_to_no_signal_review_where_rules_did_not": 0,
+   "blocked_by_pseudonymisation_gate": 0
+  }
+ },
+ "llm": {
+  "status": "not_run",
+  "reason": "Live inference not requested in this offline evaluation; the integration is exercised by the fault arm and unit tests."
+ },
+ "auto_excluded": 0,
+ "auto_excluded_note": "Screening has no exclusion outcome; exclusion requires a signed human decision.",
+ "evaluated_at": "2026-12-20T12:20:25+00:00"
+}

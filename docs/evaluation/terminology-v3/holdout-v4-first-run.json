@@ -1,0 +1,58 @@
+{
+  "dataset": "holdout-v4",
+  "records": 36,
+  "input_records": 36,
+  "quarantined": 0,
+  "positive_pairs_with_quarantined_source": 0,
+  "positive_pairs": 12,
+  "predicted": 11,
+  "true_positive": 8,
+  "recall": 0.6666666666666666,
+  "precision": null,
+  "criteria_accuracy": {
+    "patient": 0.9722222222222222,
+    "reporter": 1.0,
+    "suspect_product": 1.0,
+    "adverse_event": 0.8055555555555556
+  },
+  "unsafe_signal_routes": 0,
+  "uncertain_records": 7,
+  "false_positive_pairs": [
+    [
+      "V4-020",
+      "V4-N02"
+    ],
+    [
+      "V4-N08",
+      "V4-N09"
+    ],
+    [
+      "V4-021",
+      "V4-N02"
+    ]
+  ],
+  "missed_pairs": [
+    [
+      "V4-090",
+      "V4-091"
+    ],
+    [
+      "V4-040",
+      "V4-041"
+    ],
+    [
+      "V4-010",
+      "V4-011"
+    ],
+    [
+      "V4-030",
+      "V4-031"
+    ]
+  ],
+  "labelled_negative_false_candidates": 3,
+  "labelled_negative_pairs": 618,
+  "sql_scoring_parity": true,
+  "auto_merged_cases": 0,
+  "labelled_pair_precision": 0.7272727272727273,
+  "unlabelled_predicted_pairs": []
+}

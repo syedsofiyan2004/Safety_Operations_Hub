@@ -53,3 +53,26 @@ def test_spanish_and_italian_demographics_are_explicit_and_consistent():
     assert duplicates.demographic("un paciente de 42 a\u00f1os") == ("m", 42)
     assert duplicates.demographic("una paziente di 42 anni") == ("f", 42)
     assert duplicates.demographic("un paziente di 42 anni") == ("m", 42)
+
+
+def test_denied_and_distinct_episodes_are_never_duplicate_signals():
+    from app.extraction.rules import extract
+    def f(text):
+        return duplicates.features(extract(text, ['Biologic-X'], '').model_dump(), text)
+    a = f('A nurse reports P-SYN-123 had rash after Biologic-X on 2026-11-01.')
+    for text in (
+        'A nurse reports P-SYN-123 denies rash after Biologic-X on 2026-11-01.',
+        'A nurse reports P-SYN-123 had nausea after Biologic-X on 2026-11-01.',
+        'A nurse reports P-SYN-123 had rash after Biologic-X on 2026-12-01.',
+        'A nurse reports P-SYN-123 had rash after Biologic-X on 2025-11-01.',
+    ):
+        assert duplicates.score(a, f(text))[0] < duplicates.THRESHOLD
+    b = f('Eine Apothekerin meldet P-SYN-123 unter Biologic-X am 2026-11-01: Hautausschlag ausdruecklich verneint.')
+    assert not b['events']
+    assert duplicates.score(a, b)[0] < duplicates.THRESHOLD
+
+
+def test_explicit_different_patient_overrides_demographic_similarity():
+    a = {"patient": None, "reporter": None, "product": "x", "events": ["rash"], "event_date": (1, 12), "demographic": ("f", 37)}
+    b = dict(a, distinct_patient=True)
+    assert duplicates.score(a, b)[0] < duplicates.THRESHOLD

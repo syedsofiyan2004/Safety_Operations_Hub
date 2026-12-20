@@ -8,8 +8,10 @@ import re
 
 from . import lexicon as L
 from .schema import ExtractionOutput
+from .terminology import SourceMatch, matches, negated
+from .identity import DEMOGRAPHICS, demographic
 
-RULES_VERSION = "local-rules-v3"
+RULES_VERSION = "local-rules-v4"
 PATIENT_TOKEN = re.compile(r"\bP-SYN-\d{3,}\b")
 REPORTER_TOKEN = re.compile(r"\bR-SYN-\d{3,}\b")
 INJECTION = re.compile(
@@ -52,17 +54,9 @@ def _product_regex(products: list[str], pattern: str) -> re.Pattern:
     return re.compile(r"(?<!\w)(" + "|".join(alts) + r")(?!\w)", re.I)
 
 
-def _event_terms(text: str) -> list[re.Match]:
-    found: list[re.Match] = []
-    taken: list[tuple[int, int]] = []
-    all_terms = sorted({w for ws in L.EVENT_CONCEPTS.values() for w in ws}, key=len, reverse=True)
-    for term in all_terms:
-        for m in re.finditer(r"(?<!\w)" + re.escape(term) + r"(?!\w)", text, re.I):
-            if any(not (m.end() <= s or m.start() >= e) for s, e in taken):
-                continue
-            taken.append((m.start(), m.end()))
-            found.append(m)
-    return sorted(found, key=lambda m: m.start())
+def _event_terms(text: str) -> list[SourceMatch]:
+    terms = [term for words in L.EVENT_CONCEPTS.values() for term in words]
+    return matches(text, terms)
 
 
 DATE_PATTERNS = [
@@ -79,6 +73,18 @@ def extract(text: str, products: list[str], product_pattern: str) -> ExtractionO
     patient = {"status": "present", "evidence": pt.group(0)} if pt else _criterion_from_word(text, L.PATIENT_WORDS)
     rt = REPORTER_TOKEN.search(text)
     reporter = {"status": "present", "evidence": rt.group(0)} if rt else _criterion_from_word(text, L.REPORTER_WORDS)
+
+    if not pt:
+        descriptors = [m for _, pattern in DEMOGRAPHICS for m in pattern.finditer(text)]
+        initials = re.search(r"\b(?:patient|Patientin|paziente|paciente)\s+([A-Z]\.[A-Z]\.)", text)
+        if demographic(text) and descriptors:
+            patient = {"status": "present", "evidence": descriptors[0].group(0)}
+        elif initials:
+            patient = {"status": "present", "evidence": initials.group(0)}
+    if not rt:
+        reporters = matches(text, L.QUALIFIED_REPORTERS)
+        if reporters and not negated(text, reporters[0]):
+            reporter = {"status": "present", "evidence": reporters[0].group(0)}
 
     pm = _product_regex(products, product_pattern).search(text)
     if pm:
@@ -98,14 +104,22 @@ def extract(text: str, products: list[str], product_pattern: str) -> ExtractionO
             else:
                 product = {"status": "uncertain", "evidence": pw.group(0)}
 
-    events = _event_terms(text)
-    no_event = _find_word(text, L.NO_EVENT_CUES)
-    if no_event and not events:
+    mentions = _event_terms(text)
+    events = [mention for mention in mentions if not negated(text, mention)]
+    no_event = _find_word(text, L.NO_EVENT_CUES + L.NON_CLINICAL_STATEMENTS)
+    contrast = re.search(r"\b(?:but|however|aber|mais|pero|ma)\b", text, re.I)
+    if mentions and not events and contrast:
+        event = {"status": "uncertain", "evidence": mentions[0].group(0)}
+        notes.append("Negated known event with contrasting information; review the complete source")
+    elif no_event and not events:
         event = {"status": "absent", "evidence": ""}
         notes.append("Source states that no adverse event is reported")
+    elif mentions and not events:
+        event = {"status": "uncertain", "evidence": mentions[0].group(0)}
+        notes.append("Known event denied; absence of all other events is not established")
     elif events:
         event = {"status": "present", "evidence": events[0].group(0)}
-        if _has_any(_window(text, events[0]), L.UNCLEAR_CUES):
+        if _has_any(text[max(0, events[0].start() - 25): events[0].start()].lower(), ["possibly", "maybe", "möglicherweise", "peut-être", "forse", "quizás", "posiblemente"]):
             event["status"] = "uncertain"
             notes.append("Event wording is hedged")
     else:

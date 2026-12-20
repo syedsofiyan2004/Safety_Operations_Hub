@@ -1,0 +1,225 @@
+{
+  "arm": "rules",
+  "model": "local-rules-v4",
+  "endpoint": "",
+  "outcomes": {
+    "succeeded": 11
+  },
+  "median_latency_ms": null,
+  "criteria_accuracy": {
+    "patient": {
+      "k": 10,
+      "n": 11,
+      "rate": 0.909,
+      "ci95": [
+        0.623,
+        0.984
+      ]
+    },
+    "reporter": {
+      "k": 11,
+      "n": 11,
+      "rate": 1.0,
+      "ci95": [
+        0.741,
+        1.0
+      ]
+    },
+    "suspect_product": {
+      "k": 10,
+      "n": 11,
+      "rate": 0.909,
+      "ci95": [
+        0.623,
+        0.984
+      ]
+    },
+    "adverse_event": {
+      "k": 8,
+      "n": 11,
+      "rate": 0.727,
+      "ci95": [
+        0.434,
+        0.903
+      ]
+    }
+  },
+  "queue_accuracy": {
+    "k": 9,
+    "n": 11,
+    "rate": 0.818,
+    "ci95": [
+      0.523,
+      0.949
+    ]
+  },
+  "unsafe_routes": {
+    "k": 0,
+    "n": 9,
+    "rate": 0.0,
+    "ci95": [
+      0.0,
+      0.299
+    ],
+    "source_ids": []
+  },
+  "duplicates": {
+    "labelled_same_case_pairs": 2,
+    "predicted_candidate_pairs": 2,
+    "recall": {
+      "k": 2,
+      "n": 2,
+      "rate": 1.0,
+      "ci95": [
+        0.342,
+        1.0
+      ]
+    },
+    "precision": {
+      "k": 2,
+      "n": 2,
+      "rate": 1.0,
+      "ci95": [
+        0.342,
+        1.0
+      ]
+    },
+    "recall_by_stratum": {
+      "token": {
+        "k": 1,
+        "n": 1,
+        "rate": 1.0,
+        "ci95": [
+          0.207,
+          1.0
+        ]
+      },
+      "no_token": {
+        "k": 1,
+        "n": 1,
+        "rate": 1.0,
+        "ci95": [
+          0.207,
+          1.0
+        ]
+      },
+      "followup": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "ci95": null
+      }
+    },
+    "missed_labelled_pairs": [],
+    "hard_negative_false_candidates": {
+      "k": 0,
+      "n": 1,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.793
+      ]
+    }
+  },
+  "records": [
+    {
+      "id": "V2-CALL-0199",
+      "language": "it",
+      "status": "succeeded",
+      "queue": "potential",
+      "fallback": false,
+      "latency_ms": null,
+      "error": null
+    },
+    {
+      "id": "V2-SOCIAL-0326",
+      "language": "fr",
+      "status": "succeeded",
+      "queue": "potential",
+      "fallback": false,
+      "latency_ms": null,
+      "error": null
+    },
+    {
+      "id": "V2-CALL-0244",
+      "language": "fr",
+      "status": "succeeded",
+      "queue": "potential",
+      "fallback": false,
+      "latency_ms": null,
+      "error": null
+    },
+    {
+      "id": "V2-EMAIL-0301",
+      "language": "de",
+      "status": "succeeded",
+      "queue": "potential",
+      "fallback": false,
+      "latency_ms": null,
+      "error": null
+    },
+    {
+      "id": "V2-CALL-0279",
+      "language": "pt",
+      "status": "succeeded",
+      "queue": "uncertain",
+      "fallback": false,
+      "latency_ms": null,
+      "error": null
+    },
+    {
+      "id": "V2-SALES-0356",
+      "language": "pt",
+      "status": "succeeded",
+      "queue": "uncertain",
+      "fallback": false,
+      "latency_ms": null,
+      "error": null
+    },
+    {
+      "id": "V2-CRM-0076",
+      "language": "en",
+      "status": "succeeded",
+      "queue": "no_signal_review",
+      "fallback": false,
+      "latency_ms": null,
+      "error": null
+    },
+    {
+      "id": "V2-EMAIL-0057",
+      "language": "de",
+      "status": "succeeded",
+      "queue": "uncertain",
+      "fallback": false,
+      "latency_ms": null,
+      "error": null
+    },
+    {
+      "id": "V2-EMAIL-0022",
+      "language": "fr",
+      "status": "succeeded",
+      "queue": "uncertain",
+      "fallback": false,
+      "latency_ms": null,
+      "error": null
+    },
+    {
+      "id": "V2-SOCIAL-0013",
+      "language": "it",
+      "status": "succeeded",
+      "queue": "incomplete",
+      "fallback": false,
+      "latency_ms": null,
+      "error": null
+    },
+    {
+      "id": "V2-SALES-0015",
+      "language": "es",
+      "status": "succeeded",
+      "queue": "potential",
+      "fallback": false,
+      "latency_ms": null,
+      "error": null
+    }
+  ]
+}

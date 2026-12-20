@@ -253,3 +253,15 @@ lack a shared recognized event concept, despite matching demographic, product an
 Per-pair scores and reasons are saved in `heldout-v2-results.json`. The threshold was retained.
 These are post-hoc results on synthetic templates with shared authorship. Safety routing remains
 0/320 signals in no-signal review and urgent recall 94/94. No fresh cloud inference was run.
+
+
+## Multilingual terminology and duplicate revision (20 Dec 2026)
+
+The latest results supersede the earlier stabilization figures for the revised implementation.
+Frozen v2 recall is **60/62 (96.8%)**, precision **60/60** and tokenless recall **15/15**. Real ingestion
+excludes 12 unsupported-language records into quarantine; all 60 eligible same-case pairs are recovered
+by the actual persisted candidate workflow. Fresh separately authored v3/v4 final reruns reach
+**19/20** and **12/12** recall with **19/19** and **12/12** precision. Initial fresh-set failures informed
+fixes, so these final results are post-hoc and do not establish independent generalization. See the
+[detailed evaluation and reproduction note](evaluation/terminology-v3/README.md) for first-run results,
+precision safeguards, baseline comparisons, uncertainty reduction and provider measurements.

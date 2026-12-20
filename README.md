@@ -76,7 +76,7 @@ Reset all local data: `docker compose down -v` (removes only this project's volu
 
 | `SOH_EXTRACTION_MODE` | Behaviour |
 |---|---|
-| `fixture` (default) | Deterministic local rules (`local-rules-v3`). No AI inference, no network. |
+| `fixture` (default) | Deterministic local rules (`local-rules-v4` on a new build). No AI inference, no network. |
 | `external_dev` | Anthropic, OpenAI-compatible APIs or Bedrock for synthetic development. Pseudonymised payload, fail-closed identifier gate and local-rules fallback. |
 | `local_ollama` | Local host Ollama with schema-constrained JSON and the same evidence checks. Selecting a cloud provider in this mode falls back to rules. |
 | `approved` | Fails closed (no external call) unless `SOH_LLM_PROVIDER_VERIFIED_FOR_CLIENT` is set after verification of EU hosting, retention and training terms. |

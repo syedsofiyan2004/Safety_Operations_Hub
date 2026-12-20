@@ -1,7 +1,7 @@
 """Local, explainable duplicate-candidate ranking. No external model is involved.
 
-Candidates are suggestions for human review. Confirming a candidate links source records to a case;
-nothing is merged, deleted or closed automatically, and clocks are never reset by a link.
+Candidates are suggestions for human review. Confirmation records a decision; source linkage is a
+separate human action. Nothing is merged, deleted or closed automatically.
 """
 import re
 import unicodedata
@@ -12,9 +12,11 @@ from sqlalchemy.orm import Session
 from .clock import utcnow
 from .extraction.lexicon import MONTHS, concept_for
 from .extraction.pseudonymise import TOKEN_PATTERNS
+from .extraction.terminology import matches, negated
+from .extraction.identity import demographic
 from .models import DuplicateCandidate, ExtractionRun, IntakeItem
 
-ALGORITHM_VERSION = "dup-rules-v2"
+ALGORITHM_VERSION = "dup-rules-v3"
 THRESHOLD = 0.5
 WEIGHTS = {"patient_match": 0.45, "patient_conflict": -0.5, "reporter_match": 0.15, "product_match": 0.15,
            "product_conflict": -0.2, "event_overlap": 0.2, "event_date_match": 0.1, "event_date_conflict": -0.1}
@@ -43,29 +45,17 @@ def _date_key(text: str | None) -> tuple[int, int] | None:
     return None
 
 
-# Explicit adjacent age/sex phrases in the pilot languages. A match is a weak signal,
-# and ambiguous reports with multiple descriptors stay out of this candidate path.
-DEMOGRAPHICS = (
-    ("f", re.compile(r"\b(?:(\d{1,3})[- ]year[- ]old woman|(\d{1,3})[- ]j[äa]hrige Patientin|"
-                     r"(?:une|una) (?:patiente?|paciente|paziente) (?:de|di) (\d{1,3}) (?:ans|anni|a[ñn]os))\b", re.I)),
-    ("m", re.compile(r"\b(?:(\d{1,3})[- ]year[- ]old man|(\d{1,3})[- ]j[äa]hriger Patient|"
-                     r"un (?:patient|paciente|paziente) (?:de|di) (\d{1,3}) (?:ans|anni|a[ñn]os))\b", re.I)),
-)
-
-
-def demographic(narrative: str) -> tuple[str, int] | None:
-    matches = {(sex, int(next(g for g in match.groups() if g is not None)))
-               for sex, pattern in DEMOGRAPHICS for match in pattern.finditer(narrative)}
-    if len(matches) != 1:
-        return None
-    sex, age = matches.pop()
-    return (sex, age) if age <= 120 else None
-
-
 def features(suggestions: dict | None, narrative: str = "") -> dict:
     s = suggestions or {}
     val = lambda k: ((s.get(k) or {}).get("value") or None)
-    events = {concept_for(t["value"]) for t in s.get("event_terms", [])} - {None}
+    events = set()
+    for term in s.get("event_terms", []):
+        value = term["value"]
+        if narrative and not any(not negated(narrative, mention) for mention in matches(narrative, [value])):
+            continue
+        concept = concept_for(value)
+        if concept:
+            events.add(concept)
     patient, reporter = val("patient_token"), val("reporter_token")
     descriptor = demographic(narrative)
     date_text = val("event_date")
@@ -78,6 +68,9 @@ def features(suggestions: dict | None, narrative: str = "") -> dict:
         "patient": patient if patient and TOKEN_PATTERNS["PATIENT"].fullmatch(patient) else None,
         "reporter": reporter if reporter and TOKEN_PATTERNS["REPORTER"].fullmatch(reporter) else None,
         "demographic": descriptor,
+        "distinct_patient": bool(re.search(r"\b(?:different patient|another patient|anderer patient|andere patientin|autre patient|altro paziente|altra paziente|otro paciente|otra paciente)\b", _fold(narrative))),
+        "followup": bool(re.search(r"\b(?:follow[- ]?up|nachtrag|suivi|aggiornamento|seguimiento|nachmeldung)\b", _fold(narrative))),
+        "event_status": s.get("criteria", {}).get("adverse_event", {}).get("status"),
         "event_year": int(year[0]) if year else None,
         "product": (val("suspect_product") or "").lower() or None,
         "events": sorted(events),
@@ -86,6 +79,17 @@ def features(suggestions: dict | None, narrative: str = "") -> dict:
 
 
 def score(a: dict, b: dict) -> tuple[float, list[str]]:
+    if a.get("distinct_patient") or b.get("distinct_patient"):
+        return -1.0, ["source explicitly describes a different patient"]
+    # Known conflicting identity or full event years must never be overcome by weak signals.
+    if a.get("event_year") and b.get("event_year") and a["event_year"] != b["event_year"]:
+        return -1.0, ["different explicit event years"]
+    shared = set(a["events"]) & set(b["events"])
+    if not shared or a.get("event_status") == "absent" or b.get("event_status") == "absent":
+        return 0.0, ["no shared affirmed event concept"]
+    if (a["event_date"] and b["event_date"] and a["event_date"] != b["event_date"]
+            and not (a.get("followup") or b.get("followup"))):
+        return 0.0, ["different explicit onset dates without a follow-up statement"]
     total, why = 0.0, []
 
     def add(key: str, text: str):
@@ -139,13 +143,13 @@ def generate_for(db: Session, item: IntakeItem) -> list[DuplicateCandidate]:
         conds.append(and_(IntakeItem.match_product == item.match_product,
                           IntakeItem.match_reporter == item.match_reporter))
     others = db.execute(
-        select(IntakeItem).where(IntakeItem.id != item.id, or_(*conds)).order_by(IntakeItem.id.desc()).limit(2000)
+        select(IntakeItem).where(IntakeItem.id != item.id, or_(*conds)).order_by(IntakeItem.id.desc())
     ).scalars().all() if conds else []
     if not mine["patient"] and mine["demographic"] and mine["product"] and mine["event_date"] and mine["events"]:
-        # Search the indexed product separately so weaker candidates cannot crowd out token matches.
+        # Search the indexed product separately; no recency cap may hide an older matching source.
         weak = db.execute(select(IntakeItem).where(
             IntakeItem.id != item.id, IntakeItem.match_product == mine["product"], IntakeItem.match_patient.is_(None)
-        ).order_by(IntakeItem.id.desc()).limit(2000)).scalars()
+        ).order_by(IntakeItem.id.desc())).scalars()
         seen = {other.id for other in others}
         others.extend(other for other in weak if other.id not in seen
                       and demographic(other.narrative) == mine["demographic"])

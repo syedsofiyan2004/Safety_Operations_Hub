@@ -4,6 +4,41 @@ Living note for the next implementer. Prefer this over rediscovering intent from
 Details of behaviour and limits live in `README.md`, `docs/architecture.md`, `docs/user-guide.md`,
 `docs/traceability.csv`, and `docs/validation-and-limitations.md`.
 
+## Multilingual extraction and duplicate improvement (20 Dec 2026)
+
+- Implemented `local-rules-v4`, `lexicon-v3` and `dup-rules-v3` with shared source-preserving
+  normalization, six additional event concepts, explicit patient descriptions/initials and qualified
+  reporter cues. Added scoped negation and explicit episode/identity conflicts. The threshold and
+  positive weights remain unchanged. Removed the SQL candidate recency cap and verified retrieval
+  past 2,000 intervening records. No embedding service, dependency or database migration was added.
+- Final frozen v2 scoring: **60/62 recall (96.8%)**, **60/60 precision**, all **15/15 tokenless** pairs,
+  **0/20** hard-negative candidates, **0/320** unsafe no-signal routes, **94/94** urgent flags. The two
+  remaining offline misses involve unsupported Portuguese sources. Real API ingestion quarantines
+  12 unsupported rows and has 60 eligible pairs: **60/60** persisted candidates versus 52/60 before.
+- Separately authored fresh v3/v4 datasets were frozen before evaluation in `a90a2bd` / `ab4c905`.
+  Final database outcomes are **19/20 recall and 19/19 precision** (v3), **12/12 and 12/12** (v4),
+  with zero candidates among their 20 / 618 labeled negatives. These final reruns are post-hoc:
+  first-run v3 had seven labeled false positives, and untouched v4 initially had only 8/12 recall
+  with three false positives. Those failures informed denial, episode and identity safeguards.
+  The results meet point targets on these synthetic samples, not independent clinical validation.
+- Accepted v2 uncertain routing fell from **303/363 to 60/363**. Patient/reporter criterion accuracy
+  rose from **54.5% / 47.9% to 98.1% / 100%** on accepted records. Source quotes, schema validation,
+  conservative unknown-event routing (denial of one symptom does not establish global absence), independent deadline alerts and human decisions are retained.
+- A bounded 11-record Bedrock comparison produced worse reporter/queue accuracy than revised rules
+  (8/11 vs 11/11 reporter, 8/11 vs 9/11 queue). Kept deterministic normalization as the default.
+  Ollama's previously interrupted CPU comparison provided no demonstrated benefit and was not rerun.
+- Full evidence, first-run limitations, baseline-code comparisons, transport adaptation for v3 receipt
+  references and reproduction commands are in [the evaluation note](evaluation/terminology-v3/README.md).
+  Database tests exercise upload, extraction, stored match keys, SQL blocking, candidate decisions and
+  their audit events. No automatic case creation or merging occurs.
+- Validation: full backend suite **128 passed**; production frontend build passed. Evaluation manifests
+  are checked in the database suite. Existing privacy, audit, human-review and reporting-clock
+  regressions remain passing. No browser workflow was run against the preserved application data.
+- Both running applications and their databases, including the isolated capstone instance, remain
+  unchanged. No containers were rebuilt/restarted and no active configuration or historical candidate
+  decision was rewritten. For rollout, use governed rules-version approval and the existing audited
+  extraction-rerun workflow. Demo fixture images remain the previously rehearsed versions.
+
 ## Capstone demonstration readiness (20 Dec 2026)
 
 The presentation instance is ready at **http://127.0.0.1:8081**. Use the detailed

@@ -1,5 +1,6 @@
 """Regression tests for the deterministic local-rules extractor (fixture mode)."""
 from types import SimpleNamespace
+import pytest
 
 from app.extraction import rules
 from app.screening import screen
@@ -84,3 +85,29 @@ def test_vague_generic_reaction_stays_uncertain():
     ae = _ae(text)
     assert ae.status == "uncertain"
     assert "reaction" in ae.evidence.lower()
+
+
+@pytest.mark.parametrize('text', [
+    'A nurse reports a 42-year-old woman had BLURRY VISION after Biologic-X on 3 December.',
+    'Une infirmière signale une patiente de 42 ans avec vision floue après Biologic-X le 3 décembre.',
+    'Una farmacéutica comunica una paciente de 42 años con visión borrosa tras Biologic-X el 3 de diciembre.',
+])
+def test_multilingual_concept_and_identifiable_roles(text):
+    from app.extraction.lexicon import concept_for
+    out = rules.extract(text, PRODUCTS, PATTERN)
+    assert out.criteria.patient.status == 'present'
+    assert out.criteria.reporter.status == 'present'
+    assert out.criteria.adverse_event.status == 'present'
+    assert any(concept_for(term.value) == 'blurred_vision' for term in out.event_terms)
+    assert all(term.evidence in text for term in out.event_terms)
+
+
+def test_negated_event_does_not_supply_duplicate_event_signal():
+    out = rules.extract('A nurse reports P-SYN-123 denies rash after Biologic-X.', PRODUCTS, PATTERN)
+    assert out.criteria.adverse_event.status == 'uncertain'
+    assert not out.event_terms
+    assert _ae('P-SYN-123 denies rash and reports persistent hiccups after Biologic-X.').status == 'uncertain'
+    assert _ae('P-SYN-123 denies rash but developed persistent hiccups after Biologic-X.').status == 'uncertain'
+    positive = rules.extract('A nurse reports P-SYN-123 denies rash but developed nausea after Biologic-X.', PRODUCTS, PATTERN)
+    assert positive.criteria.adverse_event.status == 'present'
+    assert [term.value for term in positive.event_terms] == ['nausea']

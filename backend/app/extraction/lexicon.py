@@ -4,7 +4,7 @@ Event terms map reported wording to a coarse concept key used only for local mat
 MedDRA codes and carry no clinical assessment.
 """
 
-LEXICON_VERSION = "lexicon-v2"
+LEXICON_VERSION = "lexicon-v3"
 
 EVENT_CONCEPTS: dict[str, list[str]] = {
     "rash": ["hautausschlag", "ausschlag", "éruption cutanée", "eruption cutanee", "éruption", "eruzione cutanea",
@@ -27,6 +27,23 @@ EVENT_CONCEPTS: dict[str, list[str]] = {
                                 "reazione nel sito di iniezione", "reacción en el lugar de inyección",
                                 "injection site reaction"],
 }
+
+# Local matching vocabulary, not regulatory coding or a clinical diagnosis.
+EVENT_CONCEPTS.update({
+    "palpitations": ["palpitations", "heart racing", "racing heartbeat", "Herzrasen", "Herzklopfen", "palpitazioni", "palpitaciones"],
+    "insomnia": ["insomnia", "sleeplessness", "inability to sleep", "Schlaflosigkeit", "insomnie", "insonnia", "insomnio"],
+    "hair_loss": ["hair loss", "loss of hair", "Haarausfall", "chute de cheveux", "perte de cheveux", "perdita di capelli", "caída del cabello"],
+    "tinnitus": ["tinnitus", "ringing in the ears", "ringing ears", "Ohrgeräusche", "Ohrensausen", "acouphènes", "ronzio alle orecchie", "zumbido en los oídos", "zumbido de oídos"],
+    "joint_pain": ["joint pain", "aching joints", "painful joints", "Gelenkschmerzen", "douleurs articulaires", "dolori articolari", "dolor articular", "dolores articulares"],
+    "blurred_vision": ["blurred vision", "blurry vision", "verschwommenes Sehen", "vision floue", "vista offuscata", "visione offuscata", "visión borrosa"],
+})
+
+QUALIFIED_REPORTERS = ["community pharmacist", "treating GP", "practice nurse", "pharmacist", "nurse", "physician", "doctor",
+    "Apothekerin", "Apotheker", "Hausärztin", "Hausarzt", "Pflegefachmann", "Pflegefachfrau",
+    "pharmacien d'officine", "pharmacien", "pharmacienne", "médecin traitant", "médecin", "infirmière", "infirmier",
+    "farmacista", "medico curante", "infermiera", "infermiere", "farmacéutica", "farmacéutico", "médico de cabecera", "enfermero", "enfermera"]
+NON_CLINICAL_STATEMENTS = ["no clinical information is given", "keine klinischen Angaben", "aucune information clinique",
+    "nessuna informazione clinica", "sin información clínica"]
 
 GENERIC_REACTION = ["reaktion", "réaction", "reaction", "reazione", "reacción", "reaccion", "nebenwirkung",
                     "effet indésirable", "effetto collaterale", "efecto secundario", "side effect", "felt unwell",
@@ -80,8 +97,9 @@ MONTHS = {
 
 
 def concept_for(term: str) -> str | None:
-    t = term.lower()
+    from .terminology import fold
+    t = fold(term)
     for concept, words in EVENT_CONCEPTS.items():
-        if t == concept or t in words:
+        if t == concept or t in {fold(word) for word in words}:
             return concept
     return None

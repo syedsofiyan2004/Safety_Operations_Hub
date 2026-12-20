@@ -1,0 +1,26 @@
+{
+  "dataset": "heldout-v2",
+  "records": 363,
+  "input_records": 375,
+  "quarantined": 12,
+  "positive_pairs_with_quarantined_source": 2,
+  "positive_pairs": 60,
+  "predicted": 60,
+  "true_positive": 60,
+  "recall": 1.0,
+  "precision": 1.0,
+  "criteria_accuracy": {
+    "patient": 0.9807162534435262,
+    "reporter": 1.0,
+    "suspect_product": 0.9696969696969697,
+    "adverse_event": 0.9173553719008265
+  },
+  "unsafe_signal_routes": 0,
+  "uncertain_records": 60,
+  "false_positive_pairs": [],
+  "missed_pairs": [],
+  "labelled_negative_false_candidates": 0,
+  "labelled_negative_pairs": 20,
+  "sql_scoring_parity": true,
+  "auto_merged_cases": 0
+}

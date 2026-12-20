@@ -1,0 +1,59 @@
+{
+  "dataset": "heldout-v2",
+  "records": 363,
+  "input_records": 375,
+  "quarantined": 12,
+  "positive_pairs_with_quarantined_source": 2,
+  "positive_pairs": 60,
+  "predicted": 52,
+  "true_positive": 52,
+  "recall": 0.8666666666666667,
+  "precision": 1.0,
+  "criteria_accuracy": {
+    "patient": 0.5454545454545454,
+    "reporter": 0.4793388429752066,
+    "suspect_product": 0.9696969696969697,
+    "adverse_event": 0.349862258953168
+  },
+  "unsafe_signal_routes": 0,
+  "uncertain_records": 303,
+  "false_positive_pairs": [],
+  "missed_pairs": [
+    [
+      "V2-CRM-0334",
+      "V2-SOCIAL-0193"
+    ],
+    [
+      "V2-SALES-0080",
+      "V2-SOCIAL-0338"
+    ],
+    [
+      "V2-CALL-0340",
+      "V2-CRM-0286"
+    ],
+    [
+      "V2-CRM-0337",
+      "V2-SALES-0140"
+    ],
+    [
+      "V2-CALL-0329",
+      "V2-SOCIAL-0038"
+    ],
+    [
+      "V2-CALL-0199",
+      "V2-SOCIAL-0326"
+    ],
+    [
+      "V2-CALL-0134",
+      "V2-CRM-0333"
+    ],
+    [
+      "V2-CRM-0335",
+      "V2-SALES-0160"
+    ]
+  ],
+  "labelled_negative_false_candidates": 0,
+  "labelled_negative_pairs": 20,
+  "sql_scoring_parity": true,
+  "auto_merged_cases": 0
+}
