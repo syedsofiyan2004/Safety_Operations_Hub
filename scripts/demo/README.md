@@ -1,5 +1,9 @@
 # Synthetic walkthrough dataset
 
+For the clean capstone presentation instance, use the
+[isolated demonstration runbook](../../docs/capstone-demonstration.md).
+The commands below add to the regular development instance.
+
 Start the fixture-mode stack, then run from the repository root:
 
 ```powershell

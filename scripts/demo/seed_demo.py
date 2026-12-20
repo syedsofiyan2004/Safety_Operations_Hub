@@ -35,7 +35,7 @@ class API:
                 return json.load(response)
         except HTTPError as exc:
             # Do not echo request bodies, cookies, passwords or server diagnostics.
-            raise RuntimeError(f"API {req.method} {path}: HTTP {exc.code}") from None
+            raise RuntimeError(f"API {req.get_method()} {path}: HTTP {exc.code}") from None
 
 
 def render(now, run):

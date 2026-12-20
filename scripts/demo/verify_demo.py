@@ -1,4 +1,5 @@
 """Run the full local synthetic walkthrough and verify its handoff and audit evidence."""
+import argparse
 import hashlib
 import io
 import json
@@ -6,18 +7,27 @@ import time
 import uuid
 import zipfile
 from datetime import datetime, timezone
+from pathlib import Path
 from urllib.request import Request
+from urllib.parse import urlsplit
 
 from seed_demo import API, ROOT, render, seed
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--base-url', default='http://127.0.0.1:8080')
+    parser.add_argument('--credentials', type=Path, default=ROOT / '.local/demo-credentials.txt')
+    args = parser.parse_args()
+    target = urlsplit(args.base_url)
+    if target.scheme != 'http' or target.hostname not in ('127.0.0.1', 'localhost') or target.username or target.password:
+        parser.error('Only a local demo stack is supported')
     credentials = {}
-    for line in (ROOT / '.local/demo-credentials.txt').read_text(encoding='utf8').splitlines():
+    for line in args.credentials.read_text(encoding='utf8').splitlines():
         if line and not line.startswith('#'):
             user, _, password = line.split('\t')
             credentials[user] = password
-    proc, med, sup = (API('http://127.0.0.1:8080', user, credentials)
+    proc, med, sup = (API(args.base_url, user, credentials)
                       for user in ('proc.anna', 'med.rhea', 'sup.lena'))
     assert proc.call('/api/system')['extraction']['mode'] == 'fixture'
     run = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S') + uuid.uuid4().hex[:4]

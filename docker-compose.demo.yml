@@ -1,0 +1,26 @@
+# Apply after docker-compose.yml with an explicit project name and local demo env file.
+services:
+  migrate:
+    volumes: !override
+      - ${CAPSTONE_LOCAL_DIR:?set demo directory}:/local
+    environment:
+      SOH_EXTRACTION_MODE: fixture
+      SOH_LLM_MODEL: ""
+  backend:
+    environment:
+      SOH_EXTRACTION_MODE: fixture
+      SOH_LLM_MODEL: ""
+  worker:
+    networks: !override [core]
+    environment:
+      SOH_EXTRACTION_MODE: fixture
+      SOH_LLM_MODEL: ""
+      AWS_BEARER_TOKEN_BEDROCK: ""
+      BEDROCK_API_KEY: ""
+      SOH_LLM_API_KEY: ""
+      ANTHROPIC_API_KEY: ""
+      OPENAI_API_KEY: ""
+  frontend:
+    image: safety-ops-hub-frontend:latest
+    ports: !override
+      - "127.0.0.1:${CAPSTONE_PORT:-8081}:8080"

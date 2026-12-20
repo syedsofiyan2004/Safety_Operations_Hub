@@ -21,6 +21,9 @@ XML handoff to a **local SafetyOne import simulator**.
 | Duplicate confirmation or rejection | Explainable local duplicate candidates |
 | Export release (supervisor signature) and configuration approval (independent supervisor signature) | Alerts, escalation, XML generation and XSD validation |
 
+For the capstone presentation with isolated data and offline startup, follow the
+[demonstration runbook](docs/capstone-demonstration.md).
+
 ## Quick start
 
 Requirements: Docker Desktop (Compose v2) and Python 3.10+ for the one-time environment script.

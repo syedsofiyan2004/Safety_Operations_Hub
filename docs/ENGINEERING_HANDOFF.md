@@ -4,6 +4,43 @@ Living note for the next implementer. Prefer this over rediscovering intent from
 Details of behaviour and limits live in `README.md`, `docs/architecture.md`, `docs/user-guide.md`,
 `docs/traceability.csv`, and `docs/validation-and-limitations.md`.
 
+## Capstone demonstration readiness (20 Dec 2026)
+
+The presentation instance is ready at **http://127.0.0.1:8081**. Use the detailed
+[capstone runbook](capstone-demonstration.md) for startup, role journeys and recovery.
+
+- Added a Compose demonstration override using existing images and services. The `soh-capstone`
+  project owns independent PostgreSQL/simulator volumes, accounts and ignored local configuration.
+  The original `safety-ops-hub` project and its data stay on port 8080. Rehearsal uses the separate
+  `soh-rehearsal` project on port 8082. No original volumes were removed or rebound.
+- Clean presentation baseline: one nine-row batch spanning all five channel labels, eight accepted,
+  one malformed row quarantined, five cases (IDs 1-5), zero exports and no accumulated browser test
+  records. Relative times were generated on 20 December. Case 4 is due at that day's Zurich end-of-day;
+  it will age naturally. Baseline decisions are explicitly labeled automated synthetic preparation.
+- `prepare_capstone.py --init` creates separate ignored env values without overwriting existing files.
+  Preparation refuses to reseed a populated instance. `--check` waits up to 60 seconds for API readiness
+  and checks baseline identity/counts, fixture mode, audit integrity and simulator reachability.
+- Offline startup and full down/up recovery passed with `--no-build --pull never`, without deleting
+  volumes. Baseline data and credentials survived. The worker has only the internal network, no
+  provider keys, and an actual TCP egress attempt was blocked. Ollama and AWS are unnecessary.
+- Rehearsal passed all **6 Playwright scenarios in 46.6 seconds**, exercising processor intake and
+  verification, medical reviewer assessment, supervisor release, simulated ACK, evidence downloads,
+  roles, quarantine recovery, assignment and governed configuration. API verification also passed
+  signed simulated handoff, duplicate confirmation, independent clocks, evidence ZIP hashes and the
+  audit chain. Rehearsal evidence is in ignored `.local/rehearsal/` files. Rehearsal services are
+  stopped after validation with their volumes retained; the presentation stack remains running.
+- The live upload file `.local/capstone/live-intake.jsonl` is ready but has not been imported into the
+  presentation instance. The exact file content was exercised in rehearsal: three accepted records,
+  German and French `potential` classifications, an explainable duplicate candidate, and an Italian
+  `no_signal_review` enquiry. Human disposition is required. Never infer seriousness from a rash alone;
+  use prepared case 4 for the expedited-clock demonstration.
+- Recovery rehearsal found a brief nginx/API startup race. Added the helper's bounded health wait and
+  fixed the API helper's error formatter to use `Request.get_method()` instead of a nonexistent
+  attribute. Re-tested offline cold start and clean-baseline checks successfully.
+- No current blocker to the synthetic capstone demonstration. Operational prerequisites are Docker
+  Desktop, existing local images and the ignored demo env/credentials files. Full independent clinical,
+  compliance, accessibility and duplicate-quality validation remains outside this demonstration.
+
 ## Final stabilization (20 Dec 2026)
 
 - Effective extraction status now reports deterministic rules when deployment mode or provider policy
