@@ -8,14 +8,15 @@ file for each instance. Passwords are generated locally and remain in ignored fi
 
 ## Start or resume
 
-Run from the repository root with Docker Desktop running. The local images must already exist.
-To build them during preparation, run the normal `docker compose build migrate frontend` while
-network access is available. The commands below reuse those images and never pull or build.
+Run from the repository root with Docker Desktop running. The pinned local images must already exist. The verified backend is `capstone-1a558c0` and the
+frontend is `enterprise-readiness`. The commands below reuse those images and never pull or build.
 The installed Compose 2.40.3 was used to verify the override syntax.
 
 ```powershell
 python scripts/demo/prepare_capstone.py --init
-docker compose -p soh-capstone --env-file .local/capstone/compose.env -f docker-compose.yml -f docker-compose.demo.yml up -d --no-build --pull never
+$env:SOH_RELEASE_BACKEND='safety-ops-hub-backend:capstone-1a558c0'
+$env:SOH_RELEASE_FRONTEND='safety-ops-hub-frontend:enterprise-readiness'
+docker compose -p soh-capstone --env-file .local/capstone/compose.env -f docker-compose.yml -f docker-compose.demo.yml -f docker-compose.release.yml up -d --no-build --pull never
 # First preparation only, on the empty instance:
 python scripts/demo/prepare_capstone.py
 # Before presenting or after restarting, verify the clean baseline:
@@ -58,7 +59,7 @@ They remain inspectable as evidence of the workflow. The live path below demonst
 2. **Live intake and triage, 4 minutes.** Import `.local/capstone/live-intake.jsonl` using `envelope_jsonl`.
    Wait for reconciliation and extraction. It contains one German rash report, one French report for
    the same synthetic patient/product/event and one Italian non-safety enquiry. Search for
-   `CAPSTONE-LIVE-INITIAL`, verify each suggestion against its source and create the case with a reason.
+   `CAPSTONE-LIVE-INITIAL`, verify each suggestion against its source, confirm the four criteria and case fields, then create the case with a reason.
    Record the case reference. Link `CAPSTONE-LIVE-DUPLICATE` as a duplicate source to that case, checking
    the case revision. Confirm the candidate separately if it is still open. Verify/sign the current
    case revision after linking. Exclude the service enquiry only after reviewing it and signing a reason.
@@ -85,8 +86,10 @@ fails after the live import, because the presentation instance then contains the
 A process restart retains records and audit evidence:
 
 ```powershell
-docker compose -p soh-capstone --env-file .local/capstone/compose.env -f docker-compose.yml -f docker-compose.demo.yml down
-docker compose -p soh-capstone --env-file .local/capstone/compose.env -f docker-compose.yml -f docker-compose.demo.yml up -d --no-build --pull never
+$env:SOH_RELEASE_BACKEND='safety-ops-hub-backend:capstone-1a558c0'
+$env:SOH_RELEASE_FRONTEND='safety-ops-hub-frontend:enterprise-readiness'
+docker compose -p soh-capstone --env-file .local/capstone/compose.env -f docker-compose.yml -f docker-compose.demo.yml -f docker-compose.release.yml down
+docker compose -p soh-capstone --env-file .local/capstone/compose.env -f docker-compose.yml -f docker-compose.demo.yml -f docker-compose.release.yml up -d --no-build --pull never
 python scripts/demo/prepare_capstone.py --check
 ```
 
@@ -107,8 +110,11 @@ Use the same override with `-p soh-rehearsal`, `.local/rehearsal/compose.env` an
 
 ```powershell
 python scripts/demo/prepare_capstone.py --init --instance rehearsal
-docker compose -p soh-rehearsal --env-file .local/rehearsal/compose.env -f docker-compose.yml -f docker-compose.demo.yml up -d --no-build --pull never
-python scripts/demo/prepare_capstone.py --instance rehearsal
+$env:SOH_RELEASE_BACKEND='safety-ops-hub-backend:capstone-1a558c0'
+$env:SOH_RELEASE_FRONTEND='safety-ops-hub-frontend:enterprise-readiness'
+docker compose -p soh-rehearsal --env-file .local/rehearsal/compose.env -f docker-compose.yml -f docker-compose.demo.yml -f docker-compose.release.yml up -d --no-build --pull never
+# Initial empty rehearsal only; current rehearsal already has data.
+# python scripts/demo/prepare_capstone.py --instance rehearsal
 python scripts/demo/verify_demo.py --base-url http://127.0.0.1:8082 --credentials .local/rehearsal/demo-credentials.txt
 $env:SOH_BASE_URL = 'http://127.0.0.1:8082'
 $env:SOH_DEMO_CREDENTIALS = (Resolve-Path .local/rehearsal/demo-credentials.txt).Path
@@ -121,5 +127,5 @@ first batch exists. The clean presentation baseline is checked separately. Clear
 environment variables before running tests against the original application again.
 
 The latest rehearsal uses the pinned candidate image through `docker-compose.release.yml` as described
-in the release preparation note. Rehearsal is stopped with its volumes retained. Use that override
+in the release preparation note. Rehearsal is running with its volumes retained. Use that override
 and tags when resuming rehearsal.

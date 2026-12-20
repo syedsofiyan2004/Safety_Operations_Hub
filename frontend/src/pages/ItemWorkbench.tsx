@@ -31,31 +31,34 @@ export function criteriaFrom(suggestions: Dict | null | undefined): CriteriaStat
   return out;
 }
 
-export function CriteriaEditor({ value, onChange, narrative }: {
+export function CriteriaEditor({ value, onChange, narrative, reviewed, onReview }: {
   value: CriteriaState;
   onChange: (v: CriteriaState) => void;
   narrative: string;
+  reviewed?: Partial<Record<(typeof CRITERIA)[number], boolean>>;
+  onReview?: (criterion: (typeof CRITERIA)[number], checked: boolean) => void;
 }) {
   return (
     <table className="compact criteria-editor">
       <thead>
         <tr>
           <th>Minimum criterion</th>
-          <th>Human decision</th>
+          <th>{reviewed ? "Draft decision" : "Human decision"}</th>
           <th>Evidence (exact quote from source)</th>
+          {reviewed && <th>Reviewed</th>}
         </tr>
       </thead>
       <tbody>
         {CRITERIA.map((c) => {
           const v = value[c];
-          const quoted = !v.evidence || narrative.includes(v.evidence);
+          const quoted = (!v.evidence || narrative.includes(v.evidence)) && (v.status !== "present" || !!v.evidence.trim());
           return (
             <tr key={c}>
               <th>{label(c)}</th>
               <td>
                 <select
                   value={v.status}
-                  data-testid={`crit-${c}`}
+                  aria-label={`${label(c)} decision`} data-testid={`crit-${c}`}
                   onChange={(e) => onChange({ ...value, [c]: { ...v, status: e.target.value as Criterion["status"] } })}
                 >
                   <option value="present">present</option>
@@ -68,11 +71,16 @@ export function CriteriaEditor({ value, onChange, narrative }: {
                   value={v.evidence}
                   maxLength={400}
                   className={quoted ? "" : "invalid"}
-                  data-testid={`crit-ev-${c}`}
+                  aria-label={`${label(c)} evidence`} data-testid={`crit-ev-${c}`}
                   onChange={(e) => onChange({ ...value, [c]: { ...v, evidence: e.target.value } })}
                 />
-                {!quoted && <div className="small danger-text">Not found verbatim in the source.</div>}
+                {!quoted && <div className="small danger-text">{v.evidence ? "Not found verbatim in the source." : "Present requires a source quote."}</div>}
               </td>
+              {reviewed && <td><label className="check">
+                <input type="checkbox" aria-label={`Confirm ${label(c)} review`} data-testid={`review-${c}`}
+                  checked={!!reviewed[c]} disabled={!quoted} onChange={e => onReview?.(c, e.target.checked)} />
+                {reviewed[c] ? "Confirmed" : "Unconfirmed"}
+              </label></td>}
             </tr>
           );
         })}
@@ -264,6 +272,7 @@ export function StartNextTimedTask() {
 }
 
 function SuggestionPanel({ run, item, manual }: { run: Dict | null; item: Dict; manual: boolean }) {
+  const { system } = useAuth();
   if (manual) return <Empty>Hidden during your manual timed task.</Empty>;
   if (!run) return <Empty>No extraction run yet (status: {label(item.extraction_status)}).</Empty>;
   const s = run.suggestions;
@@ -272,7 +281,8 @@ function SuggestionPanel({ run, item, manual }: { run: Dict | null; item: Dict; 
       <div className="suggestion-head">
         <Badge value={run.status} />
         <span className="small">
-          {run.provider === "local" ? `Local rules (no AI) · ${run.model}` : `${run.provider} · ${run.model}`}
+          {run.provider === "local" ? `Local rules (no AI) · Run version: ${run.model}` : `${run.provider} · Run model: ${run.model}`}
+          {run.provider === "local" && system?.extraction?.local_rules_version && run.model !== system.extraction.local_rules_version && <Badge value={`historical run; current ${system.extraction.local_rules_version}`} tone="neutral" />}
           {run.development_only && <Badge value="development only" tone="warn" />}
           {run.fallback_used && <Badge value={`external ${run.external_status}: local-rules fallback`} tone="warn" />}
           {run.agreement && !run.agreement.all_agree && <Badge value="model/rules disagreement" tone="warn" />}
@@ -335,6 +345,8 @@ function Disposition({ d, reload }: { d: Dict; reload: () => void }) {
   const [tab, setTab] = useState<"create" | "link" | "info" | "exclude">("create");
   const [criteria, setCriteria] = useState<CriteriaState>(criteriaFrom(run?.suggestions));
   const [fields, setFields] = useState<FieldsState>(fieldsFrom(run?.suggestions));
+  const [reviewed, setReviewed] = useState<Partial<Record<(typeof CRITERIA)[number], boolean>>>({});
+  const [fieldsReviewed, setFieldsReviewed] = useState(false);
   const [reason, setReason] = useState("");
   const [password, setPassword] = useState("");
   const [caseId, setCaseId] = useState<string>("");
@@ -342,13 +354,18 @@ function Disposition({ d, reload }: { d: Dict; reload: () => void }) {
   const cases = useResource<Dict[]>(tab === "link" ? "/api/cases" : null);
   const act = useAction();
 
-  useEffect(() => {
-    setCriteria(criteriaFrom(run?.suggestions));
-    setFields(fieldsFrom(run?.suggestions));
-  }, [run?.id]);
+  const criteriaReady = CRITERIA.every(c => reviewed[c] && (!criteria[c].evidence || item.narrative.includes(criteria[c].evidence))
+    && (criteria[c].status !== "present" || criteria[c].evidence.trim()));
+  const needsReview = tab === "create" || tab === "link";
+  const reviewReady = !needsReview || (criteriaReady && (tab !== "create" || fieldsReviewed));
+  const changeCriteria = (next: CriteriaState) => {
+    setReviewed(previous => Object.fromEntries(CRITERIA.map(c => [c, !!previous[c] && next[c].status === criteria[c].status && next[c].evidence === criteria[c].evidence])));
+    setCriteria(next);
+  };
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
+    if (!reviewReady) return act.setError("Confirm each criterion and case fields against the source before submitting.");
     const v = item.version;
     if (tab === "create") {
       const r = await act.run(() =>
@@ -396,7 +413,7 @@ function Disposition({ d, reload }: { d: Dict; reload: () => void }) {
   };
 
   return (
-    <Card title="Human disposition" className="disposition">
+    <Card title={<span id="human-disposition">Human disposition · draft</span>} className="disposition">
       <div className="segmented">
         <button type="button" className={tab === "create" ? "active" : ""} onClick={() => setTab("create")}>
           Create case
@@ -420,13 +437,18 @@ function Disposition({ d, reload }: { d: Dict; reload: () => void }) {
         {(tab === "create" || tab === "link") && (
           <>
             <h3>Minimum criteria for this source</h3>
-            <CriteriaEditor value={criteria} onChange={setCriteria} narrative={item.narrative} />
+            <details className="review-source" open><summary>Source evidence for review</summary><EvidenceText text={item.narrative} suggestions={run?.suggestions} /></details>
+            <p className="small muted" data-testid="review-progress">Review each draft decision and exact source evidence. {CRITERIA.filter(c => reviewed[c]).length}/4 confirmed.</p>
+            <CriteriaEditor value={criteria} onChange={changeCriteria} narrative={item.narrative}
+              reviewed={reviewed} onReview={(c, checked) => setReviewed(prev => ({ ...prev, [c]: checked }))} />
           </>
         )}
         {tab === "create" && (
           <>
             <h3>Case fields (must appear in source)</h3>
-            <FieldsEditor value={fields} onChange={setFields} />
+            <FieldsEditor value={fields} onChange={v => { setFields(v); setFieldsReviewed(false); }} />
+            <label className="check"><input type="checkbox" checked={fieldsReviewed} data-testid="review-fields"
+              onChange={e => setFieldsReviewed(e.target.checked)} /> I reviewed the case fields against the source.</label>
           </>
         )}
         {tab === "link" && (
@@ -472,7 +494,8 @@ function Disposition({ d, reload }: { d: Dict; reload: () => void }) {
         </label>
         {tab === "exclude" && <SignatureFields meaning="intake_exclusion" password={password} setPassword={setPassword} />}
         <ErrorBox error={act.error} />
-        <button type="submit" disabled={act.busy} data-testid="disposition-submit">
+        {!reviewReady && <p className="small muted">Confirm all four criteria{tab === "create" ? " and case fields" : ""} to enable submission.</p>}
+        <button type="submit" disabled={act.busy || !reviewReady} data-testid="disposition-submit">
           {tab === "create"
             ? "Create case"
             : tab === "link"
@@ -667,9 +690,10 @@ export default function ItemWorkbench() {
         <div className="alert alert-muted">Extraction and screening pending in the background worker.</div>
       )}
 
+      {open && can("intake.review") && <div className="priority-links"><a href="#human-disposition">Go to human disposition</a><a href="#source-evidence">Review source evidence</a></div>}
       <div className="workbench">
-        <div className="stack">
-          <Card title="Source evidence (verbatim)">
+        <div className="stack workbench-source">
+          <Card title={<span id="source-evidence">Source evidence (verbatim)</span>} className="source-card">
             <EvidenceText text={item.narrative} suggestions={run?.suggestions} />
             <details>
               <summary className="small">Raw source record</summary>
@@ -699,7 +723,7 @@ export default function ItemWorkbench() {
           <Card title="Extraction suggestions">
             <SuggestionPanel run={run} item={item} manual={!!d.manual_timing} />
           </Card>
-          {open && can("intake.review") && <Disposition d={d} reload={() => void res.reload()} />}
+          {open && can("intake.review") && <Disposition key={`${item.id}:${item.version}:${run?.id}:${!!d.manual_timing}`} d={d} reload={() => void res.reload()} />}
         </div>
       </div>
 

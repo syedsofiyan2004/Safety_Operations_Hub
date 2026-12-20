@@ -68,3 +68,43 @@ test("Intake explains why upload is unavailable and displays adapter guidance", 
   await expect(page.getByText("Choose a non-empty source file.")).toBeVisible();
   await expect(page.getByRole("button", { name: "Import batch" })).toBeDisabled();
 });
+
+test("personal alert navigation and duplicate pages preserve context", async ({ page }) => {
+  await login(page, "sup.lena");
+  await page.goto("/governance");
+  const alert = page.getByTestId("alert-summary");
+  await expect(alert).toBeVisible();
+  // Rehearsal contains open synthetic alerts from the workflow tests.
+  await expect(alert).toHaveAttribute("href", "/?alerts=mine#operations-alerts");
+  await alert.click();
+  await expect(page).toHaveURL(/alerts=mine#operations-alerts/);
+  await expect(page.getByTestId("alert-views").getByRole("button", { name: "For me" })).toHaveClass("active");
+  await expect(page.locator("#operations-alerts")).toBeInViewport();
+  await page.goto("/duplicates");
+  await expect(page.locator(".dup").first()).toBeVisible();
+  const count = await page.locator(".dup").count();
+  expect(count).toBeLessThanOrEqual(8);
+  const pager = page.getByTestId("duplicate-pager");
+  if (await pager.isVisible()) {
+    const first = await page.locator(".dup").first().getAttribute("data-testid");
+    await pager.getByRole("button", { name: "Next" }).click();
+    await expect(page.locator(".dup").first()).not.toHaveAttribute("data-testid", first!);
+  }
+  await page.getByLabel("Search duplicate references").fill("no-such-synthetic-reference");
+  await expect(page.getByText("No candidates in this view.")).toBeVisible();
+});
+
+test("all six adapter examples can be downloaded", async ({ page }) => {
+  await login(page, "proc.anna");
+  await page.goto("/intake");
+  await page.getByText("Format example and required source metadata").click();
+  for (const [adapter, extension] of [
+    ["envelope_jsonl", ".jsonl"], ["email_eml", ".eml"], ["call_transcript_txt", ".txt"],
+    ["crm_csv", ".csv"], ["social_vendor_json", ".json"], ["sales_form_csv", ".csv"],
+  ]) {
+    await page.getByTestId("adapter-select").selectOption(adapter);
+    const download = page.waitForEvent("download");
+    await page.getByTestId("adapter-example").click();
+    expect((await download).suggestedFilename()).toBe(`synthetic-example${extension}`);
+  }
+});

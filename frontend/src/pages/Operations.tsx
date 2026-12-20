@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { api, withParams, type Dict } from "../api";
 import { AssignControl } from "../Assign";
 import { useAuth } from "../auth";
@@ -78,6 +78,7 @@ const ALERT_PAGE = 10;
 
 export default function Operations() {
   const { can, me } = useAuth();
+  const location = useLocation();
   const overview = useResource<Dict>("/api/ops/overview");
   const metrics = useResource<Dict>("/api/ops/metrics");
   const evalAct = useAction();
@@ -94,6 +95,13 @@ export default function Operations() {
 
   const [alertView, setAlertView] = useState("mine");
   const [aPage, setAPage] = useState(1);
+  useEffect(() => {
+    if (new URLSearchParams(location.search).get("alerts") === "mine") {
+      setAlertView("mine");
+      setAPage(1);
+    }
+
+  }, [location.key, location.search, location.hash]);
   const alerts = usePaged<Dict>(withParams("/api/alerts", {
     status: alertView === "resolved" ? "resolved" : "active",
     mine: alertView === "mine",
@@ -101,6 +109,14 @@ export default function Operations() {
     page: aPage,
     page_size: ALERT_PAGE,
   }));
+
+  const scrolledFor = useRef<string | null>(null);
+  useEffect(() => {
+    if (location.hash !== "#operations-alerts" || scrolledFor.current === location.key ||
+        overview.loading || queue.loading || alerts.loading) return;
+    scrolledFor.current = location.key;
+    requestAnimationFrame(() => document.getElementById("operations-alerts")?.scrollIntoView());
+  }, [location.key, location.hash, overview.loading, queue.loading, alerts.loading]);
 
   const reloadAll = () => {
     void overview.reload();

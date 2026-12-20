@@ -42,6 +42,18 @@ const ADAPTER_FORMAT: Record<string, { extension: string; description: string }>
   sales_form_csv: { extension: ".csv", description: "Sales form export with the documented synthetic CSV headers." },
 };
 
+// One synthetic record per format, using the same headers/keys as the intake adapters.
+const sampleText = "Reporter R-SYN-901 reports patient P-SYN-901 had rash after Biologic-X.";
+const sampleReceipt = "2026-12-15T10:00:00+01:00";
+const samples: Record<string, string> = {
+  envelope_jsonl: JSON.stringify({ source_id: "SAMPLE-ENV-901", channel: "email", language: "en", company_received_at: sampleReceipt, narrative: sampleText, synthetic: true, receipt_evidence: { kind: "synthetic_source_metadata", reference: "SAMPLE-ENV-901" } }) + "\n",
+  email_eml: `Message-ID: <SAMPLE-EMAIL-901@synthetic.invalid>\nX-Source-Id: SAMPLE-EMAIL-901\nX-Company-Received: ${sampleReceipt}\nX-Synthetic: true\nContent-Language: en\nContent-Type: text/plain; charset=utf-8\n\n${sampleText}\n`,
+  call_transcript_txt: `=== CALL SAMPLE-CALL-901 ===\nCall-Started: ${sampleReceipt}\nLanguage: en\nSynthetic: true\n\nAgent: ${sampleText}\n`,
+  crm_csv: `crm_record_id,created_at,forwarded_to_safety_at,language,request_text,synthetic\nSAMPLE-CRM-901,${sampleReceipt},,en,"${sampleText}",true\n`,
+  social_vendor_json: JSON.stringify({ vendor: "Synthetic vendor", delivery_id: "SAMPLE-DELIVERY-901", posts: [{ post_id: "SAMPLE-SOC-901", delivered_to_company_at: sampleReceipt, lang: "en", text: sampleText, synthetic: true }] }, null, 2),
+  sales_form_csv: `form_id,rep_contact_at,submitted_to_safety_at,language,report_text,synthetic\nSAMPLE-SALES-901,${sampleReceipt},,en,"${sampleText}",true\n`,
+};
+
 function Upload({ onDone }: { onDone: () => void }) {
   const adapters = useResource<string[]>("/api/intake/adapters");
   const [adapter, setAdapter] = useState("envelope_jsonl");
@@ -88,6 +100,12 @@ function Upload({ onDone }: { onDone: () => void }) {
         {act.busy ? "Uploading…" : "Import batch"}
       </button>
       <div className="upload-help" id="adapter-help"><strong>Expected format: {format?.extension ?? "select adapter"}</strong> · {format?.description} The server validates each row and retains malformed rows in quarantine.</div>
+      <details className="upload-help">
+        <summary>Format example and required source metadata</summary>
+        <p className="small">Use a unique source reference, narrative, supported language (en, de, fr, it, es) and explicit synthetic marker. Supply the original company receipt with an offset when known; unknown receipt stays reviewable. Envelope channels: {CHANNELS.join(", ")}.</p>
+        {format && samples[adapter] && <><a href={`data:text/plain;charset=utf-8,${encodeURIComponent(samples[adapter])}`} download={`synthetic-example${format.extension}`} data-testid="adapter-example">Download synthetic example</a><pre className="raw">{samples[adapter]}</pre></>}
+      </details>
+      {file && format && !file.name.toLowerCase().endsWith(format.extension) && <p className="upload-help warn-text" role="status">File extension differs from the selected format ({format.extension}). Check the adapter before importing; the server validates actual content.</p>}
       <div id="import-help" className="small muted" role="status">{disabledReason ?? (file ? `Ready to import ${file.name} · ${Math.ceil(file.size / 1024)} KB` : "")}</div>
       {adapters.error && <ResourceFeedback error={adapters.error} retry={() => void adapters.reload()} />}
       <ErrorBox error={act.error} />

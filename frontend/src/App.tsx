@@ -46,7 +46,7 @@ function AlertSummary() {
     return <span className="alert-chip alert-chip-ok" data-testid="alert-summary">No open alerts for you</span>;
   }
   return (
-    <Link to="/" className={`alert-chip ${s.critical_for_me || escalated ? "alert-chip-danger" : "alert-chip-warn"}`}
+    <Link to="/?alerts=mine#operations-alerts" className={`alert-chip ${s.critical_for_me || escalated ? "alert-chip-danger" : "alert-chip-warn"}`}
           data-testid="alert-summary">
       {s.open_for_me} open alert{s.open_for_me === 1 ? "" : "s"} for you
       {s.critical_for_me ? ` (${s.critical_for_me} critical)` : ""}

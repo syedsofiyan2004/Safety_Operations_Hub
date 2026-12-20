@@ -884,3 +884,16 @@ button:active:not(:disabled) { transform: translateY(1px); }
   .next-action { align-items: flex-start; }
 }
 @media (max-width: 700px) { .clocks { grid-template-columns: minmax(0, 1fr); } }
+
+/* Keep evidence next to the review; the inline copy serves narrow and long-source layouts. */
+#source-evidence, #human-disposition { scroll-margin-top: 1rem; }
+.criteria-editor td { min-width: 0; }
+.criteria-editor input:not([type="checkbox"]) { width: 100%; min-width: 7rem; }
+.criteria-editor .check { white-space: nowrap; }
+@media (min-width: 1101px) {
+  .workbench-source { position: sticky; top: .75rem; max-height: calc(100vh - 1.5rem); overflow-y: auto; }
+  .review-source { display: none; }
+}
+@media (max-width: 1100px) {
+  .review-source { border: 1px solid var(--line); padding: .65rem; border-radius: var(--radius); }
+}

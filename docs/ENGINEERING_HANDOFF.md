@@ -1,5 +1,44 @@
 # Engineering handoff — Safety Operations Hub
 
+## Enterprise usability release and presentation deployment (20 Dec 2026)
+
+- Addressed the high-impact findings in `ENTERPRISE_USABILITY_REVIEW_2026-12-20.txt`.
+  Assisted values remain editable drafts. Create and link require an explicit review acknowledgement
+  for each of the four criteria, with a non-empty exact quote for present criteria. Editing status
+  or evidence invalidates its confirmation; create also requires case-field confirmation. New item
+  versions or extraction runs reset the draft acknowledgement. Manual timing still hides suggestions.
+  This is a frontend interaction gate; existing server-side evidence checks, revision checks,
+  attribution, signatures and clinical controls remain authoritative.
+- Case review links scope gateway by case ID or exact export ID, returning to the case, with
+  global simulator history and fault-injection controls reserved for the all-cases view. Completed
+  clocks display the historical due time and completion evidence without live countdowns; timestamps
+  use date-aware Zurich GMT offsets.
+- Personal alert badge navigates directly to the personal alert panel after the overview and queue
+  load. Duplicate review now searches case/intake/source/candidate references, sorts by score or age
+  and paginates eight candidates at a time. This bounds rendered records using the existing list
+  endpoint; server retrieval remains unchanged. Six downloadable synthetic adapter examples,
+  metadata guidance and extension warnings assist import; malformed records remain quarantineable.
+  Evidence sticks alongside desktop review and is available inline on narrower layouts. Extraction
+  cards distinguish run provenance from the current local engine.
+- **10 Playwright workflows passed (1.1 min)** on rehearsal 8082; tests include review acknowledgement
+  invalidation for edited evidence, case-specific ACK and return links, completed-clock display,
+  personal alerts, duplicate pagination and all six downloads. All six generated sample files parsed
+  as one valid envelope using the actual six adapters without import. **60 targeted backend
+  regressions passed in 70.99 s** (one existing Starlette/httpx warning), including clocks, signatures,
+  import/quarantine, simulated retries and timing. Production Docker TypeScript/Vite build passed.
+- Deployed frontend only to presentation 8081 via release override with `--no-deps --no-build
+  --pull never`, using the verified `safety-ops-hub-frontend:enterprise-readiness` image
+  (`e1c7285b3a20`). Baseline before and after: one batch, five cases, eight accepted, one quarantined,
+  zero exports, valid audit chain, simulator reachable, fixture mode. Read-only browser smoke
+  verified sign-in, Operations, scoped empty gateway and return to case. Backend, worker, simulator
+  and DB image IDs and startup timestamps matched pre-cutover. 8080/8083 were not targeted.
+  Retained previous frontend `capstone-rollback-0f67796` (`9bdd1a8230a4`) and existing private
+  presentation backup. Updated release and startup instructions to pin current image on resume.
+- No human effort result was fabricated. Independent UX/clinical validation remains pending.
+  A dedicated severity-only filter across all pages would need a server filter or broader retrieval;
+  personal alert navigation was prioritized. Login orientation and expanded audit discoverability
+  remain lower-priority follow-ups.
+
 ## Focused UI readiness improvements (20 Dec 2026)
 
 - Addressed the read-only review in `UI_READINESS_REVIEW_2026-12-20.txt`. Operations now shows

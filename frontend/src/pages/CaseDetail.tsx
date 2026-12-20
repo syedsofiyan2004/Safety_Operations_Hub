@@ -59,8 +59,8 @@ function ClockCard({ clk }: { clk: Dict }) {
           ["Day zero calendar date (pilot TZ)", fmtDate(clk.day_zero_local_date)],
           ["Due date", fmtDate(clk.due_date)],
           [
-            "Due by",
-            clk.due_at ? `end of ${clk.due_date} (Europe/Zurich) = ${fmtTime(clk.due_at)} (${relative(clk.due_at)})` : "—",
+            clk.completed_at ? "Historical due time" : "Due by",
+            clk.due_at ? `end of ${clk.due_date} (Europe/Zurich) = ${fmtTime(clk.due_at)}${clk.completed_at ? "" : ` (${relative(clk.due_at)})`}` : "—",
           ],
           ["Rule version", clk.rule_version],
           ["Governing medical assessment", assessmentBasis(b)],
@@ -354,11 +354,12 @@ export default function CaseDetail() {
     (s) => s.meaning === "case_verification" && s.applies_to_current_revision,
   );
   const validAssessment = (d.assessments as Dict[]).find((a) => a.applies_to_current_revision);
+  const gatewayPath = `/gateway?case=${c.id}`;
   const blockers: string[] = d.export_blockers ?? [];
   const receiptBlocked = blockers.some(b => /receipt|handover|minimum criteria|essential fields/.test(b));
   const currentExport = (d.exports as Dict[]).find(e => e.case_revision === c.current_revision && ["validated", "released"].includes(e.status));
   const nextAction = c.status === "import_accepted"
-    ? { title: "Monitor the acknowledged handoff", role: "Case owner", target: "/gateway" }
+    ? { title: "Monitor the acknowledged handoff", role: "Case owner", target: gatewayPath }
     : receiptBlocked
       ? { title: "Resolve source evidence and missing criteria", role: "Processor", target: "#case-content" }
       : (d.pending_followups ?? []).length
@@ -370,9 +371,9 @@ export default function CaseDetail() {
             : blockers.length
               ? { title: "Resolve the handoff blockers", role: "Case owner", target: "#reviewed-exports" }
               : currentExport?.status === "validated"
-                ? { title: "Review and sign export release", role: "Supervisor", target: "/gateway" }
+                ? { title: "Review and sign export release", role: "Supervisor", target: gatewayPath }
                 : c.status === "released"
-                  ? { title: "Review simulated import status or submit", role: "Processor or supervisor", target: "/gateway" }
+                  ? { title: "Review simulated import status or submit", role: "Processor or supervisor", target: gatewayPath }
                   : { title: "Generate the reviewed export", role: "Processor or supervisor", target: "#reviewed-exports" };
 
   return (
@@ -406,7 +407,7 @@ export default function CaseDetail() {
       <section className="review-path" aria-label="Case review progress" data-testid="case-progress">
         <div><span>1 · Verification</span><strong>{verifiedNow ? "Signed for this revision" : "Processor verification required"}</strong></div>
         <div><span>2 · Medical review</span><strong>{validAssessment ? "Assessment recorded" : verifiedNow ? "Medical reviewer action required" : "Awaiting verification"}</strong></div>
-        <div><span>3 · SafetyOne handoff</span><strong>{label(c.status)}</strong><Link to="/gateway">Open gateway</Link></div>
+        <div><span>3 · SafetyOne handoff</span><strong>{label(c.status)}</strong><Link to={gatewayPath}>Open gateway</Link></div>
       </section>
       <section className="next-action" aria-label="Next action" data-testid="case-next-action">
         <div><span className="small muted">Next action · {nextAction.role}</span><strong>{nextAction.title}</strong></div>
@@ -613,7 +614,7 @@ export default function CaseDetail() {
               {d.exports.map((e: Dict) => (
                 <tr key={e.id}>
                   <td>
-                    <Link to="/gateway">{e.export_ref}</Link>
+                    <Link to={`${gatewayPath}&export=${e.id}`}>{e.export_ref}</Link>
                   </td>
                   <td>{e.case_revision}</td>
                   <td>

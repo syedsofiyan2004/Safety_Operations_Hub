@@ -10,13 +10,14 @@ const dtf = new Intl.DateTimeFormat("en-GB", {
   hour: "2-digit",
   minute: "2-digit",
   hour12: false,
+  timeZoneName: "longOffset",
 });
 
 export function fmtTime(v: string | null | undefined): string {
   if (!v) return "—";
   const d = new Date(v);
   if (Number.isNaN(d.getTime())) return v;
-  return `${dtf.format(d)} CET/CEST`;
+  return dtf.format(d);
 }
 
 export function fmtDate(v: string | null | undefined): string {

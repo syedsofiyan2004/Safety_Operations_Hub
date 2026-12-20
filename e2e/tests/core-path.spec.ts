@@ -54,6 +54,23 @@ test("intake to simulated SafetyOne ACK, with signatures, RBAC and audit", async
   }
   await capture(page, "02-triage-workbench");
   await page.getByTestId("disposition-reason").fill("All four minimum criteria verified against the source text.");
+  await expect(page.getByTestId("disposition-submit")).toBeDisabled();
+  for (const c of ["patient", "reporter", "suspect_product", "adverse_event"]) {
+    await expect(page.getByTestId(`review-${c}`)).not.toBeChecked();
+    await page.getByTestId(`review-${c}`).check();
+  }
+  await expect(page.getByTestId("disposition-submit")).toBeDisabled();
+  await page.getByTestId("review-fields").check();
+  await expect(page.getByTestId("disposition-submit")).toBeEnabled();
+  // Edits invalidate the affected acknowledgement while leaving the assisted values in place.
+  const evidence = page.getByTestId("crit-ev-patient");
+  const originalQuote = await evidence.inputValue();
+  await evidence.fill("not a source quote");
+  await expect(page.getByTestId("review-patient")).not.toBeChecked();
+  await expect(page.getByTestId("review-patient")).toBeDisabled();
+  await expect(page.getByTestId("disposition-submit")).toBeDisabled();
+  await evidence.fill(originalQuote);
+  await page.getByTestId("review-patient").check();
   await page.getByTestId("disposition-submit").click();
   await expect(page).toHaveURL(/\/cases\/\d+$/);
   const caseUrl = page.url();
@@ -100,7 +117,12 @@ test("intake to simulated SafetyOne ACK, with signatures, RBAC and audit", async
   await login(page, "sup.lena");
   await page.goto(caseUrl);
   const caseRef = (await page.getByRole("heading", { level: 1 }).innerText()).match(/SOH-\d+/)![0];
-  await page.goto("/gateway");
+  await page.getByTestId("case-progress").getByRole("link", { name: "Open gateway" }).click();
+  await expect(page).toHaveURL(/gateway\?case=\d+/);
+  await expect(page.getByTestId("gateway-case-context")).toContainText(caseRef);
+  await expect(page.locator(".export")).toHaveCount(1);
+  await expect(page.getByTestId("scoped-simulator-note")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Simulator status" })).toHaveCount(0);
   await expect(page.getByText("E2B(R3) validation")).toBeVisible();
   const exp = page.locator(".export", { hasText: caseRef }).first();
   await exp.getByRole("button", { name: "Release…" }).click();
@@ -120,6 +142,14 @@ test("intake to simulated SafetyOne ACK, with signatures, RBAC and audit", async
   await page.goto(caseUrl);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("import accepted");
   await expect(page.getByTestId("clock-initial")).toContainText("simulated import ack");
+  await expect(page.getByTestId("clock-initial")).toContainText("Historical due time");
+  await expect(page.getByTestId("clock-initial")).not.toContainText(/\(in \d|\d+[hd] ago/);
+  const exportLink = page.getByRole("link", { name: /^EXP-/ }).first();
+  await exportLink.click();
+  await expect(page).toHaveURL(/gateway\?case=\d+&export=\d+/);
+  await expect(page.locator(".export")).toHaveCount(1);
+  await page.getByRole("link", { name: "Return to case" }).click();
+  await expect(page).toHaveURL(caseUrl);
   const caseDownload = page.waitForEvent("download");
   await page.getByTestId("case-evidence-pack").click();
   const casePack = await caseDownload;

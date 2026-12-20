@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { api, type Dict } from "../api";
 import { useAuth } from "../auth";
 import { Badge, Card, Empty, ErrorBox, Notice, ResourceFeedback, SignatureFields, fmtTime, label } from "../components";
@@ -154,13 +154,18 @@ function ExportRow({ e, onDone }: { e: Dict; onDone: () => void }) {
 
 export default function Gateway() {
   const { can } = useAuth();
+  const [params] = useSearchParams();
+  const caseId = params.get("case");
+  const exportId = params.get("export");
   const exports = useResource<Dict>("/api/gateway/exports");
-  const sim = useResource<Dict>("/api/gateway/simulator");
+  const scoped = !!caseId || !!exportId;
+  const sim = useResource<Dict>(scoped ? null : "/api/gateway/simulator");
   const ctl = useAction();
   const reload = () => {
     void exports.reload();
     void sim.reload();
   };
+  const shown = ((exports.data?.exports ?? []) as Dict[]).filter(e => (!caseId || String(e.case_id) === caseId) && (!exportId || String(e.id) === exportId));
   const inFlight = ((exports.data?.exports ?? []) as Dict[]).some((e) =>
     (e.attempts ?? []).some((a: Dict) => a.status === "sending" || a.status === "queued"),
   );
@@ -178,14 +183,20 @@ export default function Gateway() {
         E2B(R3) validation: <strong>{label(exports.data?.e2b_r3_validation ?? "not_performed")}</strong>. The target is a
         local SafetyOne import simulator — not a live safety database and not a regulatory submission.
       </div>
-      <Card title="Exports">
-        {exports.error || !exports.data ? <ResourceFeedback error={exports.error} retry={() => void exports.reload()} /> : (exports.data.exports ?? []).length === 0 ? (
-          <Empty>No exports yet. Generate one from an assessed case.</Empty>
+      {caseId && <div className="alert alert-info" data-testid="gateway-case-context">
+        <strong>Case-specific gateway {shown[0]?.case_ref ?? `#${caseId}`}</strong>{" · "}
+        <Link to={`/cases/${encodeURIComponent(caseId)}`}>Return to case</Link>{" · "}
+        {exportId && <><Link to={`/gateway?case=${encodeURIComponent(caseId)}`}>All exports for this case</Link>{" · "}</>}
+        <Link to="/gateway">All cases</Link>
+      </div>}
+      <Card title={caseId ? "Matching case exports" : "Exports"}>
+        {exports.error || !exports.data ? <ResourceFeedback error={exports.error} retry={() => void exports.reload()} /> : shown.length === 0 ? (
+          <Empty>{caseId ? "No matching exports for this case and selection." : "No exports yet. Generate one from an assessed case."}</Empty>
         ) : (
-          (exports.data?.exports as Dict[]).map((e) => <ExportRow key={e.id} e={e} onDone={reload} />)
+          shown.map((e) => <ExportRow key={e.id} e={e} onDone={reload} />)
         )}
       </Card>
-      <Card
+      {scoped ? <p className="small muted" data-testid="scoped-simulator-note">Only matching export attempts and ACKs are shown above. <Link to="/gateway">Open the all-cases gateway</Link> for global simulator activity and controls.</p> : <Card
         title="Simulator status"
         actions={
           can("simulator.control") &&
@@ -249,7 +260,7 @@ export default function Gateway() {
             )}
           </>
         )}
-      </Card>
+      </Card>}
     </div>
   );
 }

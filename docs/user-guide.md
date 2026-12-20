@@ -3,7 +3,7 @@
 The banner at the top of every page states the data mode (synthetic only), the extraction mode and
 that the gateway is a local simulator. On the local workstation it identifies presentation, rehearsal
 or timing study by port. Expand **Environment details** for the demonstrator and validation limits.
-Times are shown in Europe/Zurich (CET/CEST).
+Times are shown in Europe/Zurich with the actual GMT offset for the date.
 
 ## Operations (everyone)
 
@@ -26,13 +26,14 @@ Times are shown in Europe/Zurich (CET/CEST).
   reason. Alerts follow the owner. At-risk work with no owner escalates to supervisors 24 h before due.
   A new case is owned by the processor who created it.
 - **Alert views**: *For me* (assigned to you, or to your role when unowned), *Escalated*, *All active*,
-  *Resolved*. The header shows your open alert count and refreshes every 30 s.
+  *Resolved*. The header shows your open alert count, links directly to personal alerts and refreshes every 30 s.
 
 ## Intake & triage (processor, supervisor)
 
 1. **Import a source batch**: choose the adapter (envelope JSONL, e-mail .eml, call transcript text,
    CRM CSV, social-vendor JSON, sales form CSV) and upload a synthetic file. The selected adapter
-   displays the expected format and the upload control explains missing or empty files. The upload is queued and the
+   displays the expected format and a downloadable synthetic example. The upload control explains missing
+   or empty files and warns about a mismatched extension. Malformed rows still reach quarantine. The upload is queued and the
    worker imports it in the background; the batch table shows live progress and then the
    reconciliation. A failed batch shows where it stopped; **Retry import** (with a reason) resumes from
    the last committed row without duplicating earlier rows. Click a batch reference to list its items.
@@ -51,8 +52,9 @@ Times are shown in Europe/Zurich (CET/CEST).
    dependent clocks without deleting earlier calculations.
 6. Review the **screening** category and the **extraction suggestions**. They are suggestions only.
 7. **Human disposition**:
-   - **Create case**: confirm each minimum criterion (present / absent / uncertain) with an exact quote
-     from the source, and the case fields. Fields must appear in the source.
+   - **Create case**: review the assisted draft for each minimum criterion (present / absent / uncertain),
+     confirm its source evidence and confirm the case fields. Editing a criterion or its evidence
+     clears that confirmation. The create and link actions require all four confirmations. Fields must appear in the source.
    - **Link to existing case**: as follow-up (separate follow-up clock if a medical reviewer confirms
      it changes seriousness), duplicate source, or additional information.
    - **Request information**: records the request and reason; the item stays open.
@@ -65,8 +67,9 @@ Times are shown in Europe/Zurich (CET/CEST).
 - **Reporting clocks**: initial and follow-up clocks with day zero, the source that established each
   criterion, due date and due time (end of the due day in Europe/Zurich), rule version and status
   (`awaiting_criteria`, `unknown_start`, `provisional`, `verified`, `no_pilot_rule`). Superseded
-  calculations stay in the clock history. Each clock states which medical assessment governs it: the
-  initial clock uses the assessment of the initial report, a follow-up clock the assessment made after
+  calculations stay in the clock history. Completed clocks retain their historical due time and
+  completion evidence without a live countdown. Each clock states which medical assessment governs it.
+  The initial clock uses the assessment of the initial report, a follow-up clock the assessment made after
   that follow-up, so a later reassessment never changes an earlier obligation.
 - **Revise** (processor): change fields or criteria evidence with a reason. Every change creates a new
   revision; earlier signatures no longer apply.
@@ -84,12 +87,17 @@ Times are shown in Europe/Zurich (CET/CEST).
 
 Each candidate shows both sources side by side, the score, the signals and the algorithm version
 that generated it. The current threshold and matcher version are separately displayed. A historical
-candidate retains its original provenance; the score is weighted evidence rather than a probability. Record
+candidate retains its original provenance; the score is weighted evidence rather than a probability.
+Search case, intake, source or #candidate references and sort by score or candidate age; eight candidates
+are shown per page. Record
 **Same case**, **Not the same case** or **Defer** with a reason. Confirming does not merge anything;
 link the newer source to the case from its triage page.
 
 ## SafetyOne gateway (simulator)
 
+- Case detail opens the gateway scoped to that case. An export reference opens only the matching export,
+  with a return link and a link to all cases. Case-specific views show matching attempts and ACKs.
+  Global simulator activity and fault-injection controls are on the all-cases gateway.
 - **Release…** (supervisor): signature bound to the export hash; refused if the case changed since the
   export was generated.
 - **Submit to simulator** / **Retry simulated import**: queued for the worker. Accepted imports show the

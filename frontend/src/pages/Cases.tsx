@@ -87,7 +87,7 @@ export default function Cases() {
                         {c.initial_clock.completed_at && <Badge value="completed" />}
                         <div className="small">
                           {c.initial_clock.due_at
-                            ? `${fmtTime(c.initial_clock.due_at)} (${relative(c.initial_clock.due_at)})`
+                            ? `${c.initial_clock.completed_at ? "Historical due: " : ""}${fmtTime(c.initial_clock.due_at)}${c.initial_clock.completed_at ? "" : ` (${relative(c.initial_clock.due_at)})`}`
                             : "no due date"}
                         </div>
                       </>

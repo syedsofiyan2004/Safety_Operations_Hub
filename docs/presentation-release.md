@@ -1,5 +1,25 @@
 # Presentation release preparation
 
+## Current frontend-only release (20 Dec 2026)
+
+Presentation and rehearsal now use `safety-ops-hub-frontend:enterprise-readiness` (image
+`e1c7285b3a20`) with backend `capstone-1a558c0`. For a normal resume use the updated capstone
+runbook. To roll back only the presentation frontend, set the following tags and run:
+
+```powershell
+$env:SOH_RELEASE_BACKEND='safety-ops-hub-backend:capstone-1a558c0'
+$env:SOH_RELEASE_FRONTEND='safety-ops-hub-frontend:capstone-rollback-0f67796'
+docker compose -p soh-capstone --env-file .local/capstone/compose.env -f docker-compose.yml -f docker-compose.demo.yml -f docker-compose.release.yml up -d --no-deps --no-build --pull never frontend
+python scripts/demo/prepare_capstone.py --check
+```
+
+The previous frontend image `9bdd1a8230a4` is retained. Restore the enterprise-readiness tag to
+resume the current release. The backend, worker, database and simulator require no change for a
+frontend rollback. Existing baseline data and private backup remain intact. The original 8080 and
+study 8083 projects were left on their previous images.
+
+## Historical backend release preparation
+
 Candidate backend `safety-ops-hub-backend:capstone-1a558c0` was built from commit `1a558c0`.
 The frontend source is unchanged since the prior demonstration build, and the exact frontend image
 was reused in rehearsal. Existing presentation images were retained under local rollback tags:
