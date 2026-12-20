@@ -54,15 +54,26 @@ def mode_description(cfg: dict | None = None) -> dict:
                       "(fail closed, local-rules fallback)")
     else:
         label = "Fixture mode: deterministic local rules, no AI inference, no network"
-    out = {"mode": mode, "label": label, "provider": name if mode != "fixture" else "local",
+    configured_model = (cfg or {}).get("external_model") or s.llm_model or "unset"
+    permitted = (mode == "external_dev" and name != "ollama") or (mode == "local_ollama" and name == "ollama") or (
+        mode == "approved" and s.llm_provider_verified_for_client and name not in ("bedrock", "ollama"))
+    endpoint = provider.resolve_base_url(name, (cfg or {}).get("external_base_url") or s.llm_base_url)
+    configured = configured_model != "unset" and bool(endpoint)
+    use_model = permitted and configured
+    out = {"mode": mode, "label": label,
+           "provider": name if use_model else "local",
+           "model": configured_model if use_model else rules.RULES_VERSION,
+           "configured_provider": name, "configured_model": configured_model,
+           "inference_enabled": use_model,
+           "status": "configured_for_inference" if use_model else "deterministic_rules",
+           "status_note": "Per-report outcomes record success, policy blocks and fallback; runtime connectivity is not probed here.",
            "credential": "worker environment only; never stored, logged or shown",
            "fallback": "deterministic local rules on any external failure",
-           "provider_verified_for_client": s.llm_provider_verified_for_client}
-    if cfg:
-        out["local_rules_version"] = cfg.get("local_rules_version", rules.RULES_VERSION)
-    if cfg and mode != "fixture":
-        out |= {"model": cfg.get("external_model") or "unset",
-                "endpoint": provider.resolve_base_url(name, cfg.get("external_base_url") or s.llm_base_url)}
+           "provider_verified_for_client": s.llm_provider_verified_for_client,
+           "local_rules_version": rules.RULES_VERSION,
+           "configured_local_rules_version": (cfg or {}).get("local_rules_version")}
+    if use_model:
+        out["endpoint"] = endpoint
     return out
 
 

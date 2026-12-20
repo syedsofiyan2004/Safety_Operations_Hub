@@ -241,3 +241,15 @@ The new matcher was designed after v2 results were available. These measurements
 an independently authored test with age/sex collisions and cross-language paraphrases. The live model
 sample's tokenless pair uses blurred-vision wording outside the configured event concepts, so the new
 tier still requires a human to recognize that pair.
+
+
+## Final stabilization rerun (20 Dec 2026)
+
+The frozen v2 manifest was verified and all 375 records re-evaluated offline. With the Spanish/Italian
+explicit descriptor fix from the previous iteration, duplicate recall is **54/62 (87.1%)**, precision
+**54/54**, token pairs **25/25**, tokenless pairs **7/15** and follow-ups **15/15**. The labeled hard
+negative result is **0/20**. The 95% duplicate target remains unmet. All eight missed labeled pairs
+lack a shared recognized event concept, despite matching demographic, product and onset evidence.
+Per-pair scores and reasons are saved in `heldout-v2-results.json`. The threshold was retained.
+These are post-hoc results on synthetic templates with shared authorship. Safety routing remains
+0/320 signals in no-signal review and urgent recall 94/94. No fresh cloud inference was run.

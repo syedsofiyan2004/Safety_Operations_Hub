@@ -21,7 +21,7 @@ function Banner() {
     <div className="banner" data-testid="mode-banner">
       <span className="banner-strong">{system?.data_mode ?? "SYNTHETIC DATA ONLY"}</span>
       <span className={`banner-chip ${ext?.mode === "fixture" ? "" : "banner-chip-warn"}`}>
-        Extraction: {ext ? `${ext.mode === "fixture" ? "Deterministic rules" : label(ext.provider)} · ${ext.model ?? ext.local_rules_version ?? "loading model"}` : "loading"}
+        Extraction: {ext ? `${ext.provider === "local" ? "Deterministic rules" : label(ext.provider)} · ${ext.model ?? ext.local_rules_version ?? "loading model"}` : "loading"}
       </span>
       <span className="banner-chip">Gateway: local SafetyOne import simulator (demonstrator contract, not E2B(R3))</span>
       <span className="banner-chip">Prototype — not a validated GxP system</span>

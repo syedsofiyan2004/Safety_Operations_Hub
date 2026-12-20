@@ -2,19 +2,19 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { api, type Page } from "./api";
 
 export function useResource<T>(path: string | null) {
-  const [data, setData] = useState<T | null>(null);
+  const [result, setResult] = useState<{ path: string; value: T } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
   const generation = useRef(0);
   const reload = useCallback(async () => {
     const request = ++generation.current;
-    if (!path) return;
+    if (!path) { setLoading(false); return; }
     setLoading(true);
     try {
       const result = await api.get<T>(path);
       if (request !== generation.current) return;
-      setData(result);
+      setResult({ path, value: result });
       setError(null);
     } catch (e) {
       if (request === generation.current) setError((e as Error).message);
@@ -24,31 +24,31 @@ export function useResource<T>(path: string | null) {
   }, [path]);
 
   useEffect(() => {
-    setData(null);
+    setResult(null);
     setError(null);
     setLoading(true);
     void reload();
     return () => { generation.current++; };
   }, [reload]);
 
-  return { data, error, loading, reload };
+  return { data: result?.path === path ? result.value : null, error, loading: !!path && (loading || result?.path !== path && !error), reload };
 }
 
 /** A list endpoint that reports its total in X-Total-Count. */
 export function usePaged<T>(path: string | null) {
-  const [page, setPage] = useState<Page<T> | null>(null);
+  const [page, setPage] = useState<{ path: string; value: Page<T> } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
   const generation = useRef(0);
   const reload = useCallback(async () => {
     const request = ++generation.current;
-    if (!path) return;
+    if (!path) { setLoading(false); return; }
     setLoading(true);
     try {
       const result = await api.getPage<T>(path);
       if (request !== generation.current) return;
-      setPage(result);
+      setPage({ path, value: result });
       setError(null);
     } catch (e) {
       if (request === generation.current) setError((e as Error).message);
@@ -65,7 +65,8 @@ export function usePaged<T>(path: string | null) {
     return () => { generation.current++; };
   }, [reload]);
 
-  return { data: page?.rows ?? null, total: page?.total ?? 0, error, loading, reload };
+  const current = page?.path === path ? page.value : null;
+  return { data: current?.rows ?? null, total: current?.total ?? 0, error, loading: !!path && (loading || !current && !error), reload };
 }
 
 /** Call fn every `ms` while `active` is true (stops when the tab is hidden). */

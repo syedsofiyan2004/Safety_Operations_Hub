@@ -4,7 +4,40 @@ Living note for the next implementer. Prefer this over rediscovering intent from
 Details of behaviour and limits live in `README.md`, `docs/architecture.md`, `docs/user-guide.md`,
 `docs/traceability.csv`, and `docs/validation-and-limitations.md`.
 
-## Current iteration (enterprise workspace UX, 18 Dec 2026)
+## Final stabilization (20 Dec 2026)
+
+- Effective extraction status now reports deterministic rules when deployment mode or provider policy
+  blocks model inference, and reports the running rules version instead of stale configuration metadata.
+  Configured provider/model remain separately visible. Permitted model status means configured for
+  inference; connectivity and per-record fallback remain evidenced by actual extraction runs.
+- Governance rejects null, arrays, scalars and malformed JSON with inline feedback. Provider controls
+  disable until the editor contains an object, and submission retains server-side schema validation and
+  independent approval. Added browser regression coverage for invalid editor input and recovery.
+- Resource hooks store the response path alongside data, reject stale responses and stop loading for
+  disabled/null paths. Case lists distinguish initial load, error and empty results. Production build
+  and the full backend suite passed: **118 tests**, one upstream deprecation warning.
+- Frozen v2 reevaluation passed manifest checks. Current duplicate recall is **54/62**, precision
+  **54/54**, tokenless **7/15**, hard negatives **0/20**. The eight missed labeled pairs all lack a
+  shared recognized event concept. Diagnostic pair IDs, scores and reasons are committed in the
+  evaluation JSON. Retained the candidate threshold and human decisions; the 95% target remains unmet.
+- `python scripts/demo/verify_demo.py` passed against nginx/API in fixture mode, creating batch 24
+  (9 rows, 8 accepted, 1 quarantined), cases 18-22, duplicate decision 59 and export 8. It verifies
+  incomplete-to-complete criteria, duplicate sources, independent follow-up/initial clocks, unknown
+  receipt, serious unexpected assessment, signed release, simulated ACK, case/inspection ZIP manifest
+  hashes and audit-chain integrity. IDs describe this local run. All signing actions are explicitly
+  labeled automated synthetic demo actions.
+- Refreshed startup/demo instructions, traceability and screenshots. Browser suite covers the full
+  processor/reviewer/supervisor path, evidence downloads, RBAC, quarantine recovery, assignment,
+  timing, responsive navigation, governed provider fields and invalid JSON. Initial browser capture
+  overlapped a stack rebuild and interrupted sign-in; repeated on the stable final stack with
+  **6/6 browser scenarios passing in 1.0 minute**. The two workspace checks then passed again
+  in 17.3 seconds with captures waiting for loaded data. Refreshed screenshots 01-10 are committed.
+- Outstanding: independent WCAG/screen-reader audit, independent duplicate evaluation with demographic
+  collisions, real timing participants, client provider qualification and the documented procedure for
+  correcting an initial medical assessment once follow-ups exist. External model availability and
+  performance were not re-probed in this offline stabilization pass.
+
+## Previous iteration (enterprise workspace UX, 18 Dec 2026)
 
 - Reviewed the approved R01-R16 acceptance matrix and scope, then improved the existing React/CSS
   interface without additional packages. Navigation now has a clear active section, a keyboard skip

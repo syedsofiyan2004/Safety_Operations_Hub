@@ -185,6 +185,30 @@ def duplicate_eval(feats, labels, pairs_doc):
         fa, fb = feats[a], feats[b]
         if duplicates.blocked(fa, fb) and duplicates.score(fa, fb)[0] >= duplicates.THRESHOLD:
             predicted.add(frozenset((a, b)))
+    missed = []
+    for pair in pairs_doc:
+        if pair["stratum"] == "hard_negative":
+            continue
+        left, right = pair["left"], pair["right"]
+        if frozenset((left, right)) in predicted:
+            continue
+        a, b = feats[left], feats[right]
+        score, signals = duplicates.score(a, b)
+        reasons = []
+        if not a["patient"] or not b["patient"]:
+            if not a.get("demographic") or not b.get("demographic"):
+                reasons.append("missing_explicit_demographic")
+            elif a["demographic"] != b["demographic"]:
+                reasons.append("demographic_conflict")
+        if not a["product"] or not b["product"] or a["product"] != b["product"]:
+            reasons.append("product_missing_or_conflicting")
+        if not set(a["events"]) & set(b["events"]):
+            reasons.append("no_shared_known_event")
+        if not a["event_date"] or not b["event_date"] or a["event_date"] != b["event_date"]:
+            reasons.append("onset_date_missing_or_conflicting")
+        missed.append({"left": left, "right": right, "stratum": pair["stratum"],
+                       "score": score, "blocked_in": duplicates.blocked(a, b),
+                       "signals": signals, "reasons": reasons})
     tp = len(predicted & positives)
     by_stratum = {}
     for stratum in ("token", "no_token", "followup"):
@@ -193,7 +217,7 @@ def duplicate_eval(feats, labels, pairs_doc):
     hard = [frozenset((p["left"], p["right"])) for p in pairs_doc if p["stratum"] == "hard_negative"]
     return {"labelled_same_case_pairs": len(positives), "predicted_candidate_pairs": len(predicted),
             "recall": prop(tp, len(positives)), "precision": prop(tp, len(predicted)),
-            "recall_by_stratum": by_stratum,
+            "recall_by_stratum": by_stratum, "missed_labelled_pairs": missed,
             "hard_negative_false_candidates": prop(sum(p in predicted for p in hard), len(hard))}
 
 
@@ -266,7 +290,7 @@ def llm_arm(inputs, labels, cfg):
     if os.environ.get("SOH_EVAL_LLM") != "1":
         return {"status": "not_run",
                 "reason": os.environ.get("SOH_EVAL_LLM_NOTE",
-                                         "Not requested. No valid permitted provider key was available for this "
+                                         "Live inference not requested in this offline "
                                          "evaluation; the integration is exercised by the fault arm and unit tests.")}
     if name in ("bedrock", "ollama"):
         return {"status": "not_run", "reason": "Use compare_providers.py for the bounded Bedrock and Ollama benchmark"}

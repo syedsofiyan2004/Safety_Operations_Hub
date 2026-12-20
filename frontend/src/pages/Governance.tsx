@@ -263,10 +263,21 @@ function ProposeForm({ k, active, onDone }: { k: string; active: Dict | undefine
   const [rationale, setRationale] = useState("");
   const act = useAction();
   let proposed: Dict = {};
-  try { proposed = JSON.parse(text); } catch { /* JSON editor reports errors on submission. */ }
+  let jsonError: string | null = null;
+  try {
+    const parsed: unknown = JSON.parse(text);
+    if (parsed === null || typeof parsed !== "object" || Array.isArray(parsed)) {
+      jsonError = "Configuration must be a JSON object.";
+    } else {
+      proposed = parsed;
+    }
+  } catch {
+    jsonError = "Enter valid JSON to edit or propose this configuration.";
+  }
   const updateProvider = (changes: Dict) => {
     try {
-      setText(JSON.stringify({ ...JSON.parse(text), ...changes }, null, 2));
+      if (jsonError) return act.setError(jsonError);
+      setText(JSON.stringify({ ...proposed, ...changes }, null, 2));
     } catch {
       act.setError("Correct the JSON before changing provider settings");
     }
@@ -276,6 +287,7 @@ function ProposeForm({ k, active, onDone }: { k: string; active: Dict | undefine
       className="stack"
       onSubmit={async (e) => {
         e.preventDefault();
+        if (jsonError) return act.setError(jsonError);
         let content: unknown;
         try {
           content = JSON.parse(text);
@@ -289,7 +301,7 @@ function ProposeForm({ k, active, onDone }: { k: string; active: Dict | undefine
       {k === "extraction" && <fieldset className="provider-form"><legend>Extraction provider and model</legend>
         <p className="small muted">Fixture mode uses deterministic rules. Local Ollama mode blocks cloud providers. Bedrock requires synthetic development mode. Deployment mode is managed by the operator.</p>
         <label>Provider
-          <select data-testid="config-provider" value={proposed.external_provider ?? ""}
+          <select data-testid="config-provider" disabled={!!jsonError} value={typeof proposed.external_provider === "string" ? proposed.external_provider : ""}
             onChange={e => updateProvider({ external_provider: e.target.value, external_base_url: "" })}>
             <option value="anthropic">Anthropic</option>
             <option value="openai_compatible">OpenAI-compatible</option>
@@ -298,21 +310,22 @@ function ProposeForm({ k, active, onDone }: { k: string; active: Dict | undefine
           </select>
         </label>
         <label>Model or inference profile
-          <input data-testid="config-model" value={proposed.external_model ?? ""}
+          <input data-testid="config-model" disabled={!!jsonError} value={typeof proposed.external_model === "string" ? proposed.external_model : ""}
             onChange={e => updateProvider({ external_model: e.target.value })} />
         </label>
         <p className="small muted">Use a full installed Ollama tag or Bedrock model/profile ID. Rules provide fallback. Activation requires passing checks and an independent signature.</p>
       </fieldset>}
       <label>
         Proposed content (JSON, validated against the strict schema)
-        <textarea className="code" rows={12} value={text} onChange={(e) => setText(e.target.value)} />
+        <textarea aria-invalid={!!jsonError} aria-describedby="config-json-error" className="code" rows={12} value={text} onChange={(e) => setText(e.target.value)} />
       </label>
+      <div id="config-json-error" role="status" className="small danger-text">{jsonError}</div>
       <label>
         Rationale
         <textarea value={rationale} onChange={(e) => setRationale(e.target.value)} required minLength={10} />
       </label>
       <ErrorBox error={act.error} />
-      <button type="submit" disabled={act.busy}>
+      <button type="submit" disabled={act.busy || !!jsonError}>
         Propose revision
       </button>
     </form>
@@ -445,6 +458,9 @@ export default function Governance() {
                 "Extraction provider",
                 [system.extraction.provider, system.extraction.model, system.extraction.endpoint].filter(Boolean).join(" · "),
               ],
+              ["Inference status", label(system.extraction.status)],
+              ["Configured provider / model", [system.extraction.configured_provider, system.extraction.configured_model].filter(Boolean).join(" / ")],
+              ["Status basis", system.extraction.status_note],
               ["Fallback", system.extraction.fallback],
               ["Provider credential", system.extraction.credential],
               ["Provider verified for client", String(system.extraction.provider_verified_for_client)],

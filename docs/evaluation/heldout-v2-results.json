@@ -11,7 +11,7 @@
  },
  "system_under_test": {
   "extraction": "local-rules-v3",
-  "duplicates": "dup-rules-v1",
+  "duplicates": "dup-rules-v2",
   "duplicate_threshold": 0.5,
   "prompt_version": "extract-prompt-v1"
  },
@@ -442,28 +442,28 @@
    ]
   },
   "latency_ms": {
-   "median": 0.9,
-   "p95": 1.59
+   "median": 1.19,
+   "p95": 2.12
   }
  },
  "duplicates": {
   "labelled_same_case_pairs": 62,
-  "predicted_candidate_pairs": 47,
+  "predicted_candidate_pairs": 54,
   "recall": {
-   "k": 47,
+   "k": 54,
    "n": 62,
-   "rate": 0.758,
+   "rate": 0.871,
    "ci95": [
-    0.638,
-    0.848
+    0.766,
+    0.933
    ]
   },
   "precision": {
-   "k": 47,
-   "n": 47,
+   "k": 54,
+   "n": 54,
    "rate": 1.0,
    "ci95": [
-    0.924,
+    0.934,
     1.0
    ]
   },
@@ -478,12 +478,12 @@
     ]
    },
    "no_token": {
-    "k": 0,
+    "k": 7,
     "n": 15,
-    "rate": 0.0,
+    "rate": 0.467,
     "ci95": [
-     0.0,
-     0.204
+     0.248,
+     0.699
     ]
    },
    "followup": {
@@ -496,6 +496,120 @@
     ]
    }
   },
+  "missed_labelled_pairs": [
+   {
+    "left": "V2-CALL-0199",
+    "right": "V2-SOCIAL-0326",
+    "stratum": "no_token",
+    "score": 0.25,
+    "blocked_in": true,
+    "signals": [
+     "same suspect product (+0.15)",
+     "same event day/month (+0.10)"
+    ],
+    "reasons": [
+     "no_shared_known_event"
+    ]
+   },
+   {
+    "left": "V2-SOCIAL-0038",
+    "right": "V2-CALL-0329",
+    "stratum": "no_token",
+    "score": 0.25,
+    "blocked_in": true,
+    "signals": [
+     "same suspect product (+0.15)",
+     "same event day/month (+0.10)"
+    ],
+    "reasons": [
+     "no_shared_known_event"
+    ]
+   },
+   {
+    "left": "V2-CALL-0134",
+    "right": "V2-CRM-0333",
+    "stratum": "no_token",
+    "score": 0.25,
+    "blocked_in": true,
+    "signals": [
+     "same suspect product (+0.15)",
+     "same event day/month (+0.10)"
+    ],
+    "reasons": [
+     "no_shared_known_event"
+    ]
+   },
+   {
+    "left": "V2-SOCIAL-0193",
+    "right": "V2-CRM-0334",
+    "stratum": "no_token",
+    "score": 0.25,
+    "blocked_in": true,
+    "signals": [
+     "same suspect product (+0.15)",
+     "same event day/month (+0.10)"
+    ],
+    "reasons": [
+     "no_shared_known_event"
+    ]
+   },
+   {
+    "left": "V2-SALES-0160",
+    "right": "V2-CRM-0335",
+    "stratum": "no_token",
+    "score": 0.25,
+    "blocked_in": true,
+    "signals": [
+     "same suspect product (+0.15)",
+     "same event day/month (+0.10)"
+    ],
+    "reasons": [
+     "no_shared_known_event"
+    ]
+   },
+   {
+    "left": "V2-SALES-0140",
+    "right": "V2-CRM-0337",
+    "stratum": "no_token",
+    "score": 0.25,
+    "blocked_in": true,
+    "signals": [
+     "same suspect product (+0.15)",
+     "same event day/month (+0.10)"
+    ],
+    "reasons": [
+     "no_shared_known_event"
+    ]
+   },
+   {
+    "left": "V2-SALES-0080",
+    "right": "V2-SOCIAL-0338",
+    "stratum": "no_token",
+    "score": 0.25,
+    "blocked_in": true,
+    "signals": [
+     "same suspect product (+0.15)",
+     "same event day/month (+0.10)"
+    ],
+    "reasons": [
+     "no_shared_known_event"
+    ]
+   },
+   {
+    "left": "V2-CRM-0286",
+    "right": "V2-CALL-0340",
+    "stratum": "no_token",
+    "score": 0.25,
+    "blocked_in": true,
+    "signals": [
+     "same suspect product (+0.15)",
+     "same event day/month (+0.10)"
+    ],
+    "reasons": [
+     "no_shared_known_event"
+    ]
+   }
+  ],
   "hard_negative_false_candidates": {
    "k": 0,
    "n": 20,
@@ -692,9 +806,9 @@
  },
  "llm": {
   "status": "not_run",
-  "reason": "Not requested. No valid permitted provider key was available for this evaluation; the integration is exercised by the fault arm and unit tests."
+  "reason": "Live inference not requested in this offline evaluation; the integration is exercised by the fault arm and unit tests."
  },
  "auto_excluded": 0,
  "auto_excluded_note": "Screening has no exclusion outcome; exclusion requires a signed human decision.",
- "evaluated_at": "2026-12-17T03:24:27+00:00"
+ "evaluated_at": "2026-12-20T06:40:43+00:00"
 }

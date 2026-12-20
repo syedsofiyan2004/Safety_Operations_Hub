@@ -318,3 +318,26 @@ def test_provider_and_model_selection_through_change_control(login, name, model)
     }).status_code == 200
     assert proposer.post(path + "/activate").json()["status"] == "active"
     assert proposer.get("/api/config").json()["extraction"][0]["content"] == revision
+
+
+@pytest.mark.parametrize("mode,name,verified,effective", [
+    ("fixture", "bedrock", False, "local"),
+    ("local_ollama", "bedrock", False, "local"),
+    ("external_dev", "ollama", False, "local"),
+    ("approved", "bedrock", True, "local"),
+    ("approved", "anthropic", False, "local"),
+    ("external_dev", "bedrock", False, "bedrock"),
+    ("local_ollama", "ollama", False, "ollama"),
+])
+def test_effective_model_reports_policy_permitted_provider(monkeypatch, mode, name, verified, effective):
+    from app.extraction import service, rules
+    settings = get_settings()
+    monkeypatch.setattr(settings, "extraction_mode", mode)
+    monkeypatch.setattr(settings, "llm_provider_verified_for_client", verified)
+    monkeypatch.setenv("SOH_BEDROCK_REGION", "us-east-1")
+    cfg = {"external_provider": name, "external_model": "configured-model", "local_rules_version": "stale-metadata"}
+    result = service.mode_description(cfg)
+    assert result["provider"] == effective
+    assert result["model"] == (rules.RULES_VERSION if effective == "local" else "configured-model")
+    assert result["local_rules_version"] == rules.RULES_VERSION
+    assert result["configured_model"] == "configured-model"

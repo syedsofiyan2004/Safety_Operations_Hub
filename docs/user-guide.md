@@ -100,3 +100,25 @@ link the newer source to the case from its triage page.
   tests** → independent supervisor **Sign approval** (not the proposer) → **Activate**. Superseded
   versions offer **Propose rollback**, which follows the same path.
 - **Users**: roles and lock state; administrators unlock with a reason.
+
+
+## Extraction status and configuration
+
+The header shows the provider/model permitted by the deployment policy. A blocked model selection
+shows deterministic rules. Governance → System lists configured provider/model separately from the
+permitted inference status. A configured model is not a live health check. Review the outcome and
+fallback reason in each intake item's extraction panel before acting on suggestions.
+
+In Configuration control, use the labeled provider and model fields or the JSON editor. JSON must be
+an object. Invalid input displays an inline message and disables provider editing until corrected.
+Proposals still require schema validation, regression checks and independent signed approval.
+
+## Refreshed walkthrough images
+
+See [Operations](screenshots/01-operations-queue.png), [triage](screenshots/02-triage-workbench.png),
+[medical review](screenshots/03-case-after-medical-assessment.png),
+[simulated handoff](screenshots/04-gateway-simulated-ack.png),
+[audit evidence](screenshots/05-audit-chain-verified.png),
+[governed extraction](screenshots/08-governed-extraction.png),
+[duplicate review](screenshots/09-duplicate-review.png) and
+[mobile workspace](screenshots/10-mobile-workspace.png).

@@ -30,6 +30,15 @@ python scripts/init_env.py          # writes .env with random local DB passwords
 docker compose up -d --build        # db, migrate+seed, backend, worker, simulator, frontend
 ```
 
+Confirm Docker Desktop is running before starting. Existing installs retain their database and active
+controlled configuration. For the offline demonstration, set `SOH_EXTRACTION_MODE=fixture` in the
+repo-local ignored `.env` before starting the stack. Provider setup is in
+[extraction providers](docs/extraction-providers.md).
+
+Run `python scripts/demo/verify_demo.py` after startup to create and verify a fresh synthetic
+walkthrough through the real API, including signed simulator handoff and ZIP evidence hashes.
+It adds records with unique source IDs and prints only synthetic references and validation results.
+
 Open http://127.0.0.1:8080. Demo accounts and their generated passwords are written to
 `.local/demo-credentials.txt` (git-ignored) on first start.
 
@@ -78,7 +87,7 @@ and the Bedrock credentials and region settings.
 ```powershell
 docker compose --profile test run --rm tests                 # backend tests (pytest)
 cd frontend; npm ci; npm run build                           # type-check and production build
-cd e2e; npm ci; npx playwright test                          # browser path against the running stack (uses local Edge)
+cd e2e; npm ci; npx playwright test                          # browser workflows against the running stack (uses local Edge)
 ```
 
 Evaluation and load scripts (results are in [docs/evaluation.md](docs/evaluation.md)):
@@ -111,3 +120,7 @@ docs/                   Architecture, user guide, security, evaluation, validati
 - [Validation status and known limitations](docs/validation-and-limitations.md)
 - [Requirement traceability](docs/traceability.csv)
 - [AI-assisted development disclosure](docs/ai-assisted-development.md)
+
+Refresh the application screenshots against the running fixture stack from `e2e` with
+`$env:SOH_CAPTURE='1'; npx playwright test`. Images are written to `docs/screenshots`.
+The tests read generated demo passwords from the ignored credentials file.

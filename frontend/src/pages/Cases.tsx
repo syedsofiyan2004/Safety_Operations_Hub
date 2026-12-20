@@ -49,7 +49,7 @@ export default function Cases() {
             <option value="unassigned">Unassigned</option>
           </select>
         </div>
-        {rows.length === 0 ? (
+        {!cases.data ? (<Empty>{cases.error ? "Cases could not be loaded. Refresh to retry." : "Loading cases…"}</Empty>) : rows.length === 0 ? (
           <Empty>No cases in this view.</Empty>
         ) : (
           <table data-testid="cases-table">
