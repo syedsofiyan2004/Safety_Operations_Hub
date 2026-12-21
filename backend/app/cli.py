@@ -14,7 +14,7 @@ DEMO_USERS = [
     ("med.rhea", "Dr. Rhea Patel", "medical_reviewer"),
     ("sup.lena", "Lena Costa", "supervisor"),
     ("sup.marco", "Marco Rossi", "supervisor"),
-    ("admin.omar", "Omar Haddad", "admin"),
+    ("admin.omar", "Dr. Lukas Brenner", "admin"),
     ("audit.ida", "Ida Svensson", "auditor"),
 ]
 
@@ -40,6 +40,7 @@ def seed(owner_url: str, credentials_path: str | None) -> list[tuple[str, str, s
     with Session(engine) as db:
         if db.execute(select(User.id).limit(1)).first() is None:
             for username, name, role in DEMO_USERS:
+                username = ("admin.lukas" if username == "admin.omar" else username) + "@pharmacovigilance.com"
                 pw = secrets.token_urlsafe(12)
                 db.add(User(username=username, display_name=name, role=role, password_hash=hash_password(pw),
                             active=True, failed_attempts=0, created_at=utcnow()))

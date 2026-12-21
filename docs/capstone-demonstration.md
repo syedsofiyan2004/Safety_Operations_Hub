@@ -8,14 +8,14 @@ file for each instance. Passwords are generated locally and remain in ignored fi
 
 ## Start or resume
 
-Run from the repository root with Docker Desktop running. The pinned local images must already exist. The verified backend is `capstone-1a558c0` and the
-frontend is `enterprise-readiness`. The commands below reuse those images and never pull or build.
+Run from the repository root with Docker Desktop running. The pinned local images must already exist. The verified backend is `user-administration-v2` and the
+frontend is `user-administration-v2`. The commands below reuse those images and never pull or build.
 The installed Compose 2.40.3 was used to verify the override syntax.
 
 ```powershell
 python scripts/demo/prepare_capstone.py --init
-$env:SOH_RELEASE_BACKEND='safety-ops-hub-backend:capstone-1a558c0'
-$env:SOH_RELEASE_FRONTEND='safety-ops-hub-frontend:enterprise-readiness'
+$env:SOH_RELEASE_BACKEND='safety-ops-hub-backend:user-administration-v2'
+$env:SOH_RELEASE_FRONTEND='safety-ops-hub-frontend:user-administration-v2'
 docker compose -p soh-capstone --env-file .local/capstone/compose.env -f docker-compose.yml -f docker-compose.demo.yml -f docker-compose.release.yml up -d --no-build --pull never
 # First preparation only, on the empty instance:
 python scripts/demo/prepare_capstone.py
@@ -28,9 +28,9 @@ of reseeding. Database volumes are `soh-capstone_pgdata` and `soh-capstone_simda
 the fixed baseline map are in `.local/capstone/`. Worker mode is forced to fixture, provider keys are
 empty and the worker only joins the internal core network. Ollama and AWS are unnecessary for this demo.
 
-Use `proc.anna`, `med.rhea` and `sup.lena` with passwords from
-`.local/capstone/demo-credentials.txt`. `sup.marco` is available for independent configuration approval.
-Keep this file private. To show two roles side by side, use separate browser profiles or private windows.
+Use `proc.anna@pharmacovigilance.com`, `med.rhea@pharmacovigilance.com` and `sup.lena@pharmacovigilance.com` with passwords from
+`.local/capstone/demo-credentials.txt`. `sup.marco@pharmacovigilance.com` is available for independent configuration approval.
+Administrator: `admin.lukas@pharmacovigilance.com` (Dr. Lukas Brenner). Existing passwords were retained for the renamed accounts. Keep this file private. To show two roles side by side, use separate browser profiles or private windows.
 
 ## Clean starting state
 
@@ -63,12 +63,12 @@ They remain inspectable as evidence of the workflow. The live path below demonst
    Record the case reference. Link `CAPSTONE-LIVE-DUPLICATE` as a duplicate source to that case, checking
    the case revision. Confirm the candidate separately if it is still open. Verify/sign the current
    case revision after linking. Exclude the service enquiry only after reviewing it and signing a reason.
-3. **Medical reviewer, 2 minutes.** Sign in as `med.rhea`. Open the new verified case. Record the synthetic
+3. **Medical reviewer, 2 minutes.** Sign in as `med.rhea@pharmacovigilance.com`. Open the new verified case. Record the synthetic
    medical assessment with a clear synthetic rationale, expectedness and causality, and sign it.
    The live rash records contain no hospitalization evidence. Use a non-serious assessment for that
    path and show its clock outcome. Use prepared case 4 to demonstrate a serious unexpected reporting
    obligation and the corresponding gateway path.
-4. **Processor and supervisor, 3 minutes.** Generate XML from the assessed case. Sign in as `sup.lena`,
+4. **Processor and supervisor, 3 minutes.** Generate XML from the assessed case. Sign in as `sup.lena@pharmacovigilance.com`,
    open Gateway, review the case revision and XML validation, sign release and submit to the simulator.
    Refresh until ACK. Return to the case and show the clock's simulated completion basis. The simulator
    must be in normal mode. Rejections or errors remain outstanding and can be retried from the gateway.
@@ -86,8 +86,8 @@ fails after the live import, because the presentation instance then contains the
 A process restart retains records and audit evidence:
 
 ```powershell
-$env:SOH_RELEASE_BACKEND='safety-ops-hub-backend:capstone-1a558c0'
-$env:SOH_RELEASE_FRONTEND='safety-ops-hub-frontend:enterprise-readiness'
+$env:SOH_RELEASE_BACKEND='safety-ops-hub-backend:user-administration-v2'
+$env:SOH_RELEASE_FRONTEND='safety-ops-hub-frontend:user-administration-v2'
 docker compose -p soh-capstone --env-file .local/capstone/compose.env -f docker-compose.yml -f docker-compose.demo.yml -f docker-compose.release.yml down
 docker compose -p soh-capstone --env-file .local/capstone/compose.env -f docker-compose.yml -f docker-compose.demo.yml -f docker-compose.release.yml up -d --no-build --pull never
 python scripts/demo/prepare_capstone.py --check
@@ -110,8 +110,8 @@ Use the same override with `-p soh-rehearsal`, `.local/rehearsal/compose.env` an
 
 ```powershell
 python scripts/demo/prepare_capstone.py --init --instance rehearsal
-$env:SOH_RELEASE_BACKEND='safety-ops-hub-backend:capstone-1a558c0'
-$env:SOH_RELEASE_FRONTEND='safety-ops-hub-frontend:enterprise-readiness'
+$env:SOH_RELEASE_BACKEND='safety-ops-hub-backend:user-administration-v2'
+$env:SOH_RELEASE_FRONTEND='safety-ops-hub-frontend:user-administration-v2'
 docker compose -p soh-rehearsal --env-file .local/rehearsal/compose.env -f docker-compose.yml -f docker-compose.demo.yml -f docker-compose.release.yml up -d --no-build --pull never
 # Initial empty rehearsal only; current rehearsal already has data.
 # python scripts/demo/prepare_capstone.py --instance rehearsal

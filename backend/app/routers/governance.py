@@ -1,11 +1,12 @@
 from datetime import datetime
+from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Response
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field, SecretStr, field_validator
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from .. import audit, config_control, evidence
+from .. import audit, config_control, evidence, user_admin
 from ..config import get_settings
 from ..db import get_db
 from ..extraction.service import mode_description
@@ -140,11 +141,75 @@ def rollback(rev_id: int, body: RollbackIn, user: User = Depends(require("config
     return row(r)
 
 
+class AccountAction(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    admin_password: SecretStr
+    reason: str = Field(min_length=10, max_length=2000)
+
+    @field_validator("reason")
+    @classmethod
+    def actual_reason(cls, value):
+        if len(value.strip()) < 10:
+            raise ValueError("Enter a meaningful reason (at least 10 characters)")
+        return value.strip()
+
+
+class AccountDetails(AccountAction):
+    display_name: str = Field(min_length=1, max_length=128)
+    role: Literal["processor", "medical_reviewer", "supervisor", "admin", "auditor"]
+
+    @field_validator("display_name")
+    @classmethod
+    def actual_name(cls, value):
+        if not value.strip():
+            raise ValueError("Display name is required")
+        return value.strip()
+
+
+class CreateUserIn(AccountDetails):
+    username: str = Field(min_length=3, max_length=64, pattern=r"^[a-z0-9][a-z0-9._-]*@pharmacovigilance\.com$")
+    password: SecretStr
+
+
+class EditUserIn(AccountDetails):
+    username: str | None = Field(default=None, max_length=64, pattern=r"^[a-z0-9][a-z0-9._-]*@pharmacovigilance\.com$")
+    active: bool
+
+
+class ResetUserPasswordIn(AccountAction):
+    password: SecretStr
+
+
 @router.get("/users")
-def users(_: User = Depends(require("read")), db: Session = Depends(get_db)):
-    return [{"id": u.id, "username": u.username, "display_name": u.display_name, "role": u.role, "active": u.active,
-             "locked": u.failed_attempts >= get_settings().reauth_max_failures}
-            for u in db.execute(select(User).order_by(User.id)).scalars()]
+def users(_: User = Depends(require("user.admin")), db: Session = Depends(get_db)):
+    return [user_admin.view(u) for u in db.execute(select(User).order_by(User.id)).scalars()]
+
+
+@router.post("/users")
+def create_user(body: CreateUserIn, admin: User = Depends(require("user.admin")), db: Session = Depends(get_db)):
+    user_admin.authorize(db, admin, body.admin_password.get_secret_value())
+    result = user_admin.create(db, admin, body.username, body.display_name, body.role,
+                               body.password.get_secret_value(), body.reason)
+    db.commit()
+    return result
+
+
+@router.put("/users/{user_id}")
+def edit_user(user_id: int, body: EditUserIn, admin: User = Depends(require("user.admin")),
+              db: Session = Depends(get_db)):
+    user_admin.authorize(db, admin, body.admin_password.get_secret_value())
+    result = user_admin.edit(db, admin, user_id, body.display_name, body.role, body.active, body.reason, body.username)
+    db.commit()
+    return result
+
+
+@router.post("/users/{user_id}/reset-password")
+def reset_user_password(user_id: int, body: ResetUserPasswordIn, admin: User = Depends(require("user.admin")),
+                        db: Session = Depends(get_db)):
+    user_admin.authorize(db, admin, body.admin_password.get_secret_value())
+    result = user_admin.reset(db, admin, user_id, body.password.get_secret_value(), body.reason)
+    db.commit()
+    return result
 
 
 @router.post("/users/{user_id}/unlock")

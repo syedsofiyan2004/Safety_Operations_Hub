@@ -50,8 +50,7 @@ supervisor reassignment with a reason.
   different features (initials, age, sex, dates, reporter details) and a new evaluation.
 
 **Signatures and identity**
-- Password re-entry only; no second factor, no corporate identity provider, no password policy beyond
-  generated demo passwords, no session concurrency limits.
+- Password re-entry only; no second factor, no corporate identity provider, 12-character minimum for administrator-created or reset passwords, no session concurrency limits.
 - Clinical, disposition, quarantine and export-release signatures bind a canonical decision payload
   into the content hash (`signatures.decision_payload`).
 - Database triggers reject mutation of intake narrative/raw_record/checksum/source_id and quarantine

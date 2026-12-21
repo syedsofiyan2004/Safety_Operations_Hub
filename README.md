@@ -47,11 +47,11 @@ Open http://127.0.0.1:8080. Demo accounts and their generated passwords are writ
 
 | Account | Role |
 |---|---|
-| `proc.anna`, `proc.ben` | Case processor |
-| `med.rhea` | Medical reviewer |
-| `sup.lena`, `sup.marco` | Supervisor (two, so configuration approval can be independent) |
-| `admin.omar` | Administrator |
-| `audit.ida` | Auditor (read-only) |
+| `proc.anna@pharmacovigilance.com`, `proc.ben@pharmacovigilance.com` | Case processor |
+| `med.rhea@pharmacovigilance.com` | Medical reviewer |
+| `sup.lena@pharmacovigilance.com`, `sup.marco@pharmacovigilance.com` | Supervisor (two, so configuration approval can be independent) |
+| `admin.lukas@pharmacovigilance.com` | Administrator (Dr. Lukas Brenner) |
+| `audit.ida@pharmacovigilance.com` | Auditor (read-only) |
 
 Load the synthetic sample batches (development envelope file plus one file per channel adapter):
 

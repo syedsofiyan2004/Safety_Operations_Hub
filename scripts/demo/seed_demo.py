@@ -21,6 +21,9 @@ ROOT = Path(__file__).resolve().parents[2]
 class API:
     def __init__(self, base, username, credentials):
         self.base = base.rstrip("/")
+        if username not in credentials:
+            alias = ("admin.lukas" if username == "admin.omar" else username) + "@pharmacovigilance.com"
+            username = alias if alias in credentials else username
         self.password = credentials[username]
         self.opener = build_opener(HTTPCookieProcessor(http.cookiejar.CookieJar()))
         self.csrf = ""

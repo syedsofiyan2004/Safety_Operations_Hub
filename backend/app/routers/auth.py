@@ -34,7 +34,7 @@ def user_view(user: User) -> dict:
 @router.post("/login")
 def login(body: LoginIn, response: Response, db: Session = Depends(get_db)):
     settings = get_settings()
-    user = db.execute(select(User).where(User.username == body.username)).scalar_one_or_none()
+    user = db.execute(select(User).where(User.username == body.username).with_for_update()).scalar_one_or_none()
     if user is None:
         raise HTTPException(401, "Invalid username or password")
     if not user.active or user.failed_attempts >= settings.reauth_max_failures:

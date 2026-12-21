@@ -14,8 +14,11 @@ const creds = new Map(
     }),
 );
 
+const loginName = (user: string) => creds.has(user) ? user :
+  `${user === "admin.omar" ? "admin.lukas" : user}@pharmacovigilance.com`;
+
 export const pw = (user: string) => {
-  const v = creds.get(user);
+  const v = creds.get(loginName(user));
   if (!v) throw new Error(`no demo credential for ${user}`);
   return v;
 };
@@ -27,7 +30,7 @@ export async function capture(page: Page, name: string) {
 
 export async function login(page: Page, user: string) {
   await page.goto("/");
-  await page.getByLabel("Username").fill(user);
+  await page.getByLabel("Username").fill(loginName(user));
   await page.getByLabel("Password").fill(pw(user));
   await page.getByRole("button", { name: "Sign in" }).click();
   await expect(page.getByTestId("current-user")).toBeVisible();

@@ -117,7 +117,14 @@ link the newer source to the case from its triage page.
 - **Configuration control**: propose a change (JSON validated against a strict schema) → **Run regression
   tests** → independent supervisor **Sign approval** (not the proposer) → **Activate**. Superseded
   versions offer **Propose rollback**, which follows the same path.
-- **Users**: roles and lock state; administrators unlock with a reason.
+- **Users** (administrator only): view/search the account directory, add accounts with an email-style
+  username (such as `proc.anna@pharmacovigilance.com`), set display name and role, edit access,
+  deactivate/reactivate, reset passwords and unlock with a reason. Creation, edits and resets require
+  the administrator's password and a reason. New passwords require at least 12 characters and are
+  never redisplayed. Username, role, active-state and password changes revoke the affected sessions.
+  Existing account IDs, cases, source evidence and signed audit history are retained. Reassign open
+  incompatible work through the supervisor before changing access. Administrators cannot remove
+  their own administrator status.
 
 
 ## Extraction status and configuration

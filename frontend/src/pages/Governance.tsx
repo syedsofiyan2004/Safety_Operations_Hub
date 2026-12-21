@@ -376,50 +376,121 @@ function ConfigTab() {
   );
 }
 
+const ACCOUNT_ROLES = ["processor", "medical_reviewer", "supervisor", "admin", "auditor"];
+
+function AccountForm({ user, mode, onDone, onCancel }: {
+  user?: Dict;
+  mode: "create" | "edit" | "reset";
+  onDone: () => void;
+  onCancel: () => void;
+}) {
+  const { me } = useAuth();
+  const [username, setUsername] = useState(user?.username ?? "");
+  const [displayName, setDisplayName] = useState(user?.display_name ?? "");
+  const [role, setRole] = useState(user?.role ?? "");
+  const [active, setActive] = useState(user?.active ?? true);
+  const [password, setPassword] = useState("");
+  const [adminPassword, setAdminPassword] = useState("");
+  const [reason, setReason] = useState("");
+  const act = useAction();
+  const self = me?.id === user?.id;
+  const submit = async (e: FormEvent) => {
+    e.preventDefault();
+    const approval = { reason, admin_password: adminPassword };
+    const result = await act.run(() => mode === "create"
+      ? api.post("/api/users", { ...approval, username, display_name: displayName, role, password })
+      : mode === "edit"
+        ? api.put(`/api/users/${user!.id}`, { ...approval, username, display_name: displayName, role, active })
+        : api.post(`/api/users/${user!.id}/reset-password`, { ...approval, password }));
+    setAdminPassword("");
+    if (result) {
+      setPassword("");
+      onDone();
+    }
+  };
+  return <form className="stack account-form" onSubmit={submit} data-testid="account-form">
+    <h3>{mode === "create" ? "Create local account" : mode === "edit" ? `Edit ${user?.username}` : `Reset password for ${user?.username}`}</h3>
+    {mode !== "reset" && <div className="fields-grid">
+      <label>Username (email format)
+        <input value={username} onChange={e => setUsername(e.target.value)}
+          required minLength={3} maxLength={64} placeholder="proc.name@pharmacovigilance.com" autoComplete="off" />
+      </label>
+      <label>Display name
+        <input value={displayName} onChange={e => setDisplayName(e.target.value)} required maxLength={128} autoComplete="off" />
+      </label>
+      <label>Role
+        <select value={role} onChange={e => setRole(e.target.value)} required disabled={self && mode === "edit"}
+          data-testid="account-role">
+          <option value="" disabled>Select role…</option>
+          {ACCOUNT_ROLES.map(r => <option key={r} value={r}>{label(r)}</option>)}
+        </select>
+      </label>
+      {mode === "edit" && <label className="check"><input type="checkbox" checked={active}
+        disabled={self} onChange={e => setActive(e.target.checked)} /> Active account</label>}
+    </div>}
+    {mode === "edit" && <p className="small muted">Username, role or access changes end the user's existing sessions. Reassign incompatible open work with a supervisor first. Account IDs and historical evidence are retained.</p>}
+    {self && mode === "edit" && <p className="small muted">Your own administrator access cannot be removed.</p>}
+    {mode !== "edit" && <label>New password (at least 12 characters)
+      <input type="password" value={password} onChange={e => setPassword(e.target.value)}
+        required minLength={12} maxLength={256} autoComplete="new-password" />
+      <span className="small muted">Share privately with the user. Passwords cannot be retrieved after saving.</span>
+    </label>}
+    {mode === "reset" && <p className="small muted">Resetting credentials ends existing sessions and clears the account lock.</p>}
+    <label>Reason
+      <textarea value={reason} onChange={e => setReason(e.target.value)} required minLength={10} maxLength={2000} />
+    </label>
+    <label>Administrator password
+      <input type="password" value={adminPassword} onChange={e => setAdminPassword(e.target.value)} required autoComplete="current-password" />
+    </label>
+    <ErrorBox error={act.error} />
+    <div className="toolbar">
+      <button type="submit" disabled={act.busy}>{act.busy ? "Saving…" : mode === "create" ? "Create user" : mode === "edit" ? "Save account" : "Reset password"}</button>
+      <button type="button" className="btn-ghost" disabled={act.busy} onClick={onCancel}>Cancel</button>
+    </div>
+  </form>;
+}
+
 function UsersTab() {
-  const { can } = useAuth();
   const users = useResource<Dict[]>("/api/users");
   const act = useAction();
+  const [editor, setEditor] = useState<{ mode: "create" | "edit" | "reset"; user?: Dict } | null>(null);
+  const [message, setMessage] = useState("");
+  const [query, setQuery] = useState("");
+  const filtered = (users.data ?? []).filter(u => [u.username, u.display_name, u.role].some(value => String(value).toLowerCase().includes(query.trim().toLowerCase())));
   return (
-    <Card title="Users and roles">
-      <ErrorBox error={users.error || act.error} />
-      <Notice message={act.message} />
-      <table className="compact">
-        <thead>
-          <tr>
-            <th>User</th>
-            <th>Role</th>
-            <th>State</th>
-            <th />
-          </tr>
-        </thead>
+    <Card title="Users and roles" actions={<button onClick={() => { setMessage(""); setEditor({ mode: "create" }); }} disabled={!users.data || !!users.error}>Add user</button>}>
+      <Notice message={message || act.message} />
+      {editor && <AccountForm key={`${editor.mode}-${editor.user?.id ?? "new"}`} mode={editor.mode} user={editor.user}
+        onCancel={() => setEditor(null)} onDone={() => {
+          setMessage(editor.mode === "create" ? "User created." : editor.mode === "edit" ? "Account updated." : "Password reset. Existing sessions revoked.");
+          setEditor(null); void users.reload();
+        }} />}
+      <ErrorBox error={act.error} />
+      <div className="filters"><input aria-label="Search users" placeholder="Search username, name or role" value={query} onChange={e => setQuery(e.target.value)} /></div>
+      {users.error || !users.data ? <ResourceFeedback error={users.error} retry={() => void users.reload()} message="Loading users…" /> : filtered.length === 0 ? <Empty>No matching users.</Empty> :
+      <table className="compact" data-testid="users-table">
+        <thead><tr><th>User</th><th>Role</th><th>State</th><th>Actions</th></tr></thead>
         <tbody>
-          {(users.data ?? []).map((u) => (
-            <tr key={u.id}>
-              <td>
-                {u.display_name} <span className="muted small">{u.username}</span>
-              </td>
+          {filtered.map(u => (
+            <tr key={u.id} data-testid={`user-${u.username}`}>
+              <td>{u.display_name} <span className="muted small">{u.username}</span></td>
               <td>{label(u.role)}</td>
+              <td><Badge value={u.locked ? "locked" : u.active ? "active" : "inactive"} tone={u.locked ? "danger" : u.active ? "ok" : "muted"} /></td>
               <td>
-                <Badge value={u.locked ? "locked" : u.active ? "active" : "inactive"} tone={u.locked ? "danger" : "ok"} />
-              </td>
-              <td>
-                {u.locked && can("user.admin") && (
-                  <ReasonForm
-                    label="Unlock reason"
-                    button="Unlock"
-                    busy={act.busy}
-                    onSubmit={async (reason) => {
-                      const r = await act.run(() => api.post(`/api/users/${u.id}/unlock`, { reason }), "Unlocked.");
-                      if (r) void users.reload();
-                    }}
-                  />
-                )}
+                <div className="toolbar">
+                  <button className="btn-ghost" onClick={() => { setMessage(""); setEditor({ mode: "edit", user: u }); }}>Edit</button>
+                  <button className="btn-ghost" onClick={() => { setMessage(""); setEditor({ mode: "reset", user: u }); }}>Reset password…</button>
+                </div>
+                {u.locked && <ReasonForm label="Unlock reason" button="Unlock" busy={act.busy}
+                  onSubmit={async reason => {
+                    const r = await act.run(() => api.post(`/api/users/${u.id}/unlock`, { reason }), "Unlocked.");
+                    if (r) void users.reload();
+                  }} />}
               </td>
             </tr>
           ))}
         </tbody>
-      </table>
+      </table>}
     </Card>
   );
 }
@@ -429,8 +500,8 @@ export default function Governance() {
   const tabs: [string, string][] = [
     ["system", "System"],
     ["config", "Configuration control"],
-    ["users", "Users"],
   ];
+  if (can("user.admin")) tabs.push(["users", "Users"]);
   if (can("audit.read")) tabs.splice(1, 0, ["audit", "Audit trail"], ["signatures", "Signatures"]);
   const [tab, setTab] = useState(can("audit.read") ? "audit" : "system");
   return (
@@ -479,7 +550,7 @@ export default function Governance() {
       {tab === "audit" && <AuditTab />}
       {tab === "signatures" && <SignaturesTab />}
       {tab === "config" && <ConfigTab />}
-      {tab === "users" && <UsersTab />}
+      {tab === "users" && can("user.admin") && <UsersTab />}
     </div>
   );
 }

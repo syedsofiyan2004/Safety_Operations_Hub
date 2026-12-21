@@ -1,5 +1,19 @@
 # Presentation release preparation
 
+## Current account administration release (21 Dec 2026)
+
+The verified backend and frontend both use the local tag `user-administration-v2`. Resume with
+these tags using the capstone runbook and release override. Migrations 0005/0006 only grant narrow
+user-column privileges; historic account IDs, case data and signatures are preserved. The seven
+accounts were renamed through audited admin operations and existing passwords retained. Read the
+updated private credential file. Previous images `capstone-1a558c0` and `enterprise-readiness` and
+the pre-cutover DB backup are retained. If rollback is needed, retain volumes and account IDs,
+set both previous tags and recreate `backend worker simulator frontend` with `up -d --no-deps
+--no-build --pull never`, then restart frontend. Keep the current migration container and schema
+revision because the older migration image cannot recognize 0006. An older API does not contain
+the admin-only directory restriction, so use only as a temporary recovery measure. Do not restore the database merely to
+rollback code. Account renames remain valid with the prior login implementation.
+
 ## Current frontend-only release (20 Dec 2026)
 
 Presentation and rehearsal now use `safety-ops-hub-frontend:enterprise-readiness` (image

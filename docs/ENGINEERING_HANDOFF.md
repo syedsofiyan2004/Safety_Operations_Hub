@@ -1,5 +1,40 @@
 # Engineering handoff — Safety Operations Hub
 
+## Administrator account management and client naming (21 Dec 2026)
+
+- Added admin-only Users tab and server-side account directory and management endpoints. Create,
+  rename, edit display name/role, deactivate/reactivate, reset password and unlock are supported.
+  Creation, edit and reset require reason and administrator re-authentication; passwords are stored
+  as Argon2 hashes, never returned or recorded in audit. Username, role, access and password changes
+  revoke affected sessions. Own admin demotion/deactivation is blocked; incompatible open work
+  must be reassigned by a supervisor before access changes. Historical account identities are retained.
+- Migrations 0005 and 0006 grant only INSERT and narrow UPDATE privileges on users, keeping existing
+  append-only and no-delete controls. No public table/column change or data reset. All non-admin
+  roles receive 403 for the directory and management API; supervisor's eligible work-assignee list
+  remains available for operational routing.
+- Rehearsal initial implementation: 134/134 full backend tests and 15/15 browser tests passed.
+  After email-style username support, **25 targeted security/account tests passed** and all
+  **15 Playwright workflows passed** in 1.9 min on renamed rehearsal identities. Both Docker
+  builds passed. Admin directory/create/edit/deactivate and negative RBAC were exercised in browser;
+  credential reset, session revocation, audit, rename and self-access protection were verified in
+  backend tests.
+- Deployed backend and frontend tags `user-administration-v2` to 8082 and then 8081, retaining
+  database volumes and previous release images. Ran the audited rename helper in both instances.
+  Presentation has seven accounts with existing IDs and passwords; usernames use
+  `@pharmacovigilance.com`. Admin is **Dr. Lukas Brenner**, `admin.lukas@pharmacovigilance.com`.
+  Existing processor, reviewer, supervisor and auditor display names remain. Rehearsal also retains
+  its inactive synthetic test accounts. The local private credential files were updated and
+  previous copies retained. Original 8080 and timing study 8083 were outside this deployment.
+- Presentation pre/post baseline: one batch, five cases, eight accepted, one quarantined, zero
+  exports, valid audit chain, reachable simulator, fixture mode. Read-only browser check verified
+  administrator display name, seven email-style accounts, processor's hidden Users tab and
+  HTTP 403. Private pre-cutover DB dump: `.local/capstone/user-admin-precutover-20261221-103155.dump`.
+  Current startup pins `user-administration-v2` images. Previous backend/frontend tags
+  `capstone-1a558c0` and `enterprise-readiness` remain available for rollback.
+- New bootstrap accounts use the same email-style format. Old usernames are retained in historical
+  signed records and audit entries. Existing passwords were not changed. Use the current local
+  credential file for each environment; never commit passwords or backups.
+
 ## Final synthetic acceptance against approved discovery (20 Dec 2026)
 
 - Complete **128 backend tests passed** in 329.18 s (one existing third-party warning), and

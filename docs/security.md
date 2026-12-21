@@ -36,7 +36,7 @@ boundary for production use and have not been independently penetration-tested.
 ## Authentication, sessions and signatures
 
 - Unique accounts, Argon2id password hashes, random per-installation demo passwords.
-- Session cookie `HttpOnly`, `SameSite=Strict`, 8-hour expiry, server-side revocation on logout.
+- Session cookie `HttpOnly`, `SameSite=Strict`, 8-hour expiry, server-side revocation on logout, username/role/state change and password reset.
 - CSRF: double-submit token (`soh_csrf` cookie and `x-csrf-token` header) on every state-changing call.
 - Account lockout after 5 failed logins or re-authentications; unlock by an administrator with a reason.
 - Electronic signatures require password re-entry and are bound to record type, id, revision, content
@@ -56,15 +56,18 @@ boundary for production use and have not been independently penetration-tested.
 | Propose / test / activate configuration | | | ✓ | ✓ | |
 | Approve configuration (not own proposal) | | | ✓ | | |
 | Read audit trail and signatures | | | ✓ | ✓ | ✓ |
-| Unlock users | | | | ✓ | |
+| View account directory, create/edit/deactivate/reactivate, reset passwords, unlock users | | | | ✓ | |
 | Reopen excluded item | | | ✓ | | |
 
-Every denial returns 403 and is audited.
+Every denial returns 403 and is audited. Administrator account changes require password re-entry
+and a reason. Passwords and hashes are omitted from directory responses and audit events. Supervisor
+assignment retains its operational eligible-owner list; login identities and historical evidence are separate.
 
 ## Database
 
 - Runtime role `soh_app`: no DDL, no DELETE anywhere, INSERT/SELECT only on append-only tables,
-  column-level UPDATE on `users.failed_attempts`. Owner role used for migrations only.
+  column-level UPDATE on `users.failed_attempts`, username, display name, role, active state and password hash,
+  and INSERT on users (migrations 0005/0006). No account deletion. Owner role used for migrations only.
 - Triggers reject UPDATE/DELETE/TRUNCATE on append-only tables for every role.
 - Partial unique index: one active configuration per key.
 
